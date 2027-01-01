@@ -62,7 +62,8 @@ section HJBVerification
 if `u` satisfies the HJB supersolution inequality `H_u(s) + f(s) ≤ 0` along an admissible
 controlled trajectory, dominates the terminal payoff `g_T ≤ u_T`, and obeys the Itô–Dynkin
 identity `u_T - u_0 = ∫₀ᵀ H_u(s) ds`, then the expected objective `∫₀ᵀ f(s) ds + g_T` is
-bounded above by `u_0`! -/
+bounded above by `u_0`!
+Adapted from [flemingrishel1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite flemingrishel1975 "Chapter VI, stochastic HJB verification theorem"
   (relation := adapted)]
 theorem hjb_verification_subopt {T u₀ uT gT : ℝ} (hT : 0 ≤ T) {Hu f : ℝ → ℝ}
@@ -427,7 +428,8 @@ private theorem merton_taylor2 {r μ σ γ : ℝ} (hγ0 : 0 < γ)
 
 /-- **Merton (1969) solves the parabolic HJB equation in the exact `IsParaVisc2Solution`
 viscosity sense** on `(0, T) × {x : Fin 1 → ℝ | 0 < x 0}` (proved via `paraVisc2_of_classical`
-from `SecondOrderParabolic.lean`!) whenever `|π*| ≤ R`. -/
+from `SecondOrderParabolic.lean`!) whenever `|π*| ≤ R`.
+Adapted from [flemingrishel1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite flemingrishel1975 "Chapter VI, Merton optimal portfolio HJB solution"
   (relation := adapted)]
 theorem merton_solves_paraVisc2 {R r μ σ γ T : ℝ}
@@ -521,7 +523,8 @@ for `0 < γ < 1`, `σ ≠ 0`, and `κ = ρ / (1 - γ) ≠ 0`, let
 Then `h(τ) > 0` for all `τ ≥ 0`, `h(0) = 1`, `W(0, x) = x^γ / γ`, and `W` satisfies the exact
 coupled portfolio–consumption HJB PDE for all `τ ≥ 0`, `x > 0`:
 `W_τ = sup_{π ∈ ℝ} { x (r + π (μ - r)) W_x + ½ (x π σ)² W_{xx} } + sup_{c ≥ 0} { c^γ / γ - c W_x }`
-with exact optimal controls `π* = mertonFraction r μ σ γ` and `c*(τ, x) = x / h(τ)`! -/
+with exact optimal controls `π* = mertonFraction r μ σ γ` and `c*(τ, x) = x / h(τ)`!
+Adapted from [flemingrishel1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite flemingrishel1975
   "Chapter VI, Merton portfolio–consumption HJB closed-form solution" (relation := adapted)]
 theorem merton_consumption_finite_horizon_pde {r μ σ γ : ℝ}

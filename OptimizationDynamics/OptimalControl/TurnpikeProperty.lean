@@ -60,7 +60,8 @@ section RiccatiDecoupling
 /-- **Exact turnpike convolution integral bound**:
 for `ω > 0` and `0 ≤ t ≤ T`,
 `∫₀ᵗ exp(-ω (t - s)) * exp(-ω (T - s)) ds = (exp(-ω (T - t)) - exp(-ω (T + t))) / (2 ω)
-  ≤ exp(-ω (T - t)) / (2 ω)`. -/
+  ≤ exp(-ω (T - t)) / (2 ω)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem turnpike_convolution_bound {ω t T : ℝ} (hω : 0 < ω) (ht : 0 ≤ t) (htT : t ≤ T) :
     ∫ s in (0 : ℝ)..t, Real.exp (-ω * (t - s)) * Real.exp (-ω * (T - s)) ≤
@@ -90,7 +91,8 @@ stability constant `M ≥ 1`, decay rate `ω > 0`, control norm bound `b ≥ 0`,
 `pN ≥ 0`, and strict contraction margin `q := pN * M² * b² / (2 ω) < 1`:
 there exists an explicit horizon-independent constant `K` such that for ALL `T ≥ 0` and ALL
 `t ∈ [0, T]`:
-`‖δx t‖ + ‖δu t‖ + ‖δp t‖ ≤ K * (exp(-ω * t) + exp(-ω * (T - t))) * (‖δx 0‖ + ‖p̄‖)`. -/
+`‖δx t‖ + ‖δu t‖ + ‖δp t‖ ≤ K * (exp(-ω * t) + exp(-ω * (T - t))) * (‖δx 0‖ + ‖p̄‖)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem turnpike_of_riccati_decoupling {H U : Type*}
     [NormedAddCommGroup H] [NormedAddCommGroup U]
@@ -253,7 +255,8 @@ lemma turnpike_exp_window_integral_le {ω T : ℝ} (hω : 0 < ω) (hT : 0 ≤ T)
 
 /-- **`O(1 / T)` ergodic value-function convergence** from the exponential turnpike estimate:
 if `|J(t) - J_s| ≤ C * (exp(-ω t) + exp(-ω (T - t)))`, then
-`|(1 / T) ∫₀ᵀ J(t) dt - J_s| ≤ (2 * C / ω) / T` for all `T > 0`. -/
+`|(1 / T) ∫₀ᵀ J(t) dt - J_s| ≤ (2 * C / ω) / T` for all `T > 0`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem turnpike_ergodic_cost_rate {C ω T J_s : ℝ} (hC : 0 ≤ C) (hω : 0 < ω) (hT : 0 < T)
     {J : ℝ → ℝ} (hJ_c : ContinuousOn J (Icc 0 T))
@@ -294,7 +297,8 @@ section HeatInstantiationAndCounterexample
 `C = I`, `R = I`):
 `P_k = √(λ_k² + 1) - λ_k` is strictly positive, satisfies the algebraic Riccati equation
 `-2 λ_k P_k - P_k² + 1 = 0`, has closed-loop decay rate `ω_k = λ_k + P_k = √(λ_k² + 1) ≥ 1`,
-and satisfies the **uniform contraction ratio** `P_k / (2 ω_k) ≤ 1 / 2 < 1` for ALL `λ_k ≥ 0`. -/
+and satisfies the **uniform contraction ratio** `P_k / (2 ω_k) ≤ 1 / 2 < 1` for ALL `λ_k ≥ 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem heat1D_riccati_exact {lam : ℝ} (hlam : 0 ≤ lam) :
     let ω := Real.sqrt (lam ^ 2 + 1)
@@ -314,7 +318,8 @@ theorem heat1D_riccati_exact {lam : ℝ} (hlam : 0 ≤ lam) :
 
 /-- **Uniform-in-mode, uniform-in-horizon parabolic turnpike bound** for any 1D heat mode
 `x_k' = -λ_k x_k + u_k` (`λ_k ≥ 0`, `C = I`, `R = I`), invoking `turnpike_of_riccati_decoupling`
-with `M = 1`, `b = 1`, `ω = √(λ_k² + 1) ≥ 1`, `q ≤ 1/2 < 1`. -/
+with `M = 1`, `b = 1`, `ω = √(λ_k² + 1) ≥ 1`, `q ≤ 1/2 < 1`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem heat1D_turnpike_uniform {lam T : ℝ} (hlam : 0 ≤ lam) (hT : 0 ≤ T)
     {δx h δp δu : ℝ → ℝ} {pBar : ℝ}
@@ -372,7 +377,8 @@ theorem heat1D_turnpike_uniform {lam T : ℝ} (hlam : 0 ≤ lam) (hT : 0 ≤ T)
 /-- **Sharp counterexample — loss of exponential turnpike without detectability**:
 for the scalar integrator `x' = u`, `x(0) = x₀ ≠ 0` with zero state observation `C = 0`
 (pure control energy `J_T(u) = ½ ∫₀ᵀ u(t)² dt`), the unique optimal trajectory is
-`u^T ≡ 0, x^T ≡ x₀` for ALL `T > 0`, which admits NO exponential turnpike bound toward `0`. -/
+`u^T ≡ 0, x^T ≡ x₀` for ALL `T > 0`, which admits NO exponential turnpike bound toward `0`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem no_turnpike_without_detectability {x₀ : ℝ} (hx₀ : x₀ ≠ 0) :
     ¬ ∃ (K ω : ℝ), 0 < ω ∧ ∀ T > 0,

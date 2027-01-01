@@ -130,7 +130,8 @@ theorem heatGroup1D_add {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (a : HeatState
   simp only [heatGroup1D_apply, ← mul_assoc, ← Real.exp_add]
   congr 2; ring
 
-/-- Sharp exponential decay of the 1D Dirichlet heat semigroup: `‖S(t) a‖ ≤ exp(-t) * ‖a‖`. -/
+/-- Sharp exponential decay of the 1D Dirichlet heat semigroup: `‖S(t) a‖ ≤ exp(-t) * ‖a‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7, analytic parabolic decay" (relation := adapted)]
 theorem heatGroup1D_norm_le {t : ℝ} (ht : 0 ≤ t) (a : HeatState1D) :
     ‖heatGroup1D t ht a‖ ≤ Real.exp (-t) * ‖a‖ :=

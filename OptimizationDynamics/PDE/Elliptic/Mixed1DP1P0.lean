@@ -146,7 +146,8 @@ in scaled `H¹₀ × L²₀` coordinates `(v_k' := √h · p1Deriv h v k, q̃_k 
 2. for every zero-mean `q : Fin (N + 1) → ℝ`, the explicit `P1` lift `v = liftP0 h q` achieves
    `‖v'‖_{L²} = ‖q‖_{L²}` and `b_h(v, q) = ‖q‖_{L²}²`,
 3. hence the discrete divergence bilinear form `b_h : V_h →L[ℝ] Q_h →L[ℝ] ℝ` satisfies
-   **`SatisfiesInfSup b_h.flip 1`** with constant **`β_h = 1`**, independent of `N` and `a < b`! -/
+   **`SatisfiesInfSup b_h.flip 1`** with constant **`β_h = 1`**, independent of `N` and `a < b`!
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Section 8.1, 1D P1–P0 mesh-independent inf-sup"
   (relation := adapted)]
 theorem mixed1D_p1p0_discrete_infSup {a b : ℝ} (hab : a < b) (N : ℕ) :

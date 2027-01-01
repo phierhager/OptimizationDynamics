@@ -70,7 +70,7 @@ noncomputable def kl {d : ℕ} (p x : Fin d → ℝ) : ℝ :=
 
 /-- **Exact general Fenchel-coupling derivative** on a zero-sum game `xᵀ A y`:
 with `d/dt F₁ = ⟨x - p, -A y⟩` and `d/dt F₂ = ⟨y - q, Aᵀ x⟩`, the `xᵀ A y` cross-terms
-cancel identically, leaving **`d/dt (F₁ + F₂) = pᵀ A y - xᵀ A q`**! -/
+cancel identically, leaving **`d/dt (F₁ + F₂) = pᵀ A y - xᵀ A q`**! Ref: [mertikopoulos2018]. -/
 @[main_result, cite mertikopoulos2018 "Theorem 2.1 (Fenchel-coupling derivative)"]
 theorem ftrl_fenchel_deriv {m n : ℕ} (A : Fin m → Fin n → ℝ)
     (p : Fin m → ℝ) (q : Fin n → ℝ)
@@ -99,7 +99,8 @@ theorem ftrl_fenchel_deriv {m n : ℕ} (A : Fin m → Fin n → ℝ)
 
 /-- **Mertikopoulos–Papadimitriou–Piliouras (2018) Exact Hamiltonian Conservation**:
 at any interior Nash equilibrium `(x*, y*)` (`A y* = v 1`, `Aᵀ x* = v 1`, with simplex
-invariance `∑ x_i(t) = ∑ y_j(t) = 1`), **`d/dt (F₁ + F₂) = 0`** identically! -/
+invariance `∑ x_i(t) = ∑ y_j(t) = 1`), **`d/dt (F₁ + F₂) = 0`** identically!
+Ref: [mertikopoulos2018]. -/
 @[main_result, cite mertikopoulos2018 "Theorem 2.1 (Hamiltonian conservation in zero-sum FTRL)"]
 theorem ftrl_hamiltonian_conserved {m n : ℕ} (A : Fin m → Fin n → ℝ)
     {xStar : Fin m → ℝ} {yStar : Fin n → ℝ} {v : ℝ}
@@ -187,7 +188,8 @@ theorem euclidean_ftrl_circle_conserved {m n : ℕ} (A : Fin m → Fin n → ℝ
 
 /-- **Multiplicative-Weights / Replicator exact KL conservation** for zero-sum matrix games:
 along any interior replicator orbit `x_i' = x_i ((xᵀ A y) - (A y)_i)`,
-`y_j' = y_j ((Aᵀ x)_j - (xᵀ A y))`, **`d/dt (KL(x* ‖ x) + KL(y* ‖ y)) = 0`** identically! -/
+`y_j' = y_j ((Aᵀ x)_j - (xᵀ A y))`, **`d/dt (KL(x* ‖ x) + KL(y* ‖ y)) = 0`** identically!
+Ref: [mertikopoulos2018]. -/
 @[main_result, cite mertikopoulos2018 "Corollary 2.2 (KL conservation for replicator dynamics)"]
 theorem mw_ftrl_kl_conserved {m n : ℕ} (A : Fin m → Fin n → ℝ)
     {xStar : Fin m → ℝ} {yStar : Fin n → ℝ} {v : ℝ}
@@ -263,7 +265,7 @@ theorem ftrl_ergodic_duality_gap_rate {T D₁ D₂ F₁_0 F₁_T F₂_0 F₂_T g
 
 /-- **No last-iterate convergence under Hamiltonian conservation**:
 if `H(t) = H(0) > 0` for all `t`, then `H(t)` **never** converges to `0` (hence the trajectory
-**never** converges to the equilibrium where `H = 0`!). -/
+**never** converges to the equilibrium where `H = 0`!). Ref: [mertikopoulos2018]. -/
 @[main_result, cite mertikopoulos2018 "Theorem 3.1 (Non-convergence of last iterate)"]
 theorem ftrl_no_last_iterate_convergence {H : ℝ → ℝ} (h0 : 0 < H 0)
     (hconst : ∀ t : ℝ, H t = H 0) :

@@ -234,6 +234,7 @@ lemma setIntegral_homothety {d : ℕ} (x : Fin d → ℝ) {t : ℝ} (ht : 0 < t)
 /-- **Unconditional `d`-D Morrey pointwise-to-average cube oscillation bound**
 (Evans §5.6.2, Theorem 4; cube version for ALL `d ≥ 1`, ALL `p > d`, and ALL `r > 0`):
 `|u x - cubeAvg x₀ r u| ≤ (p / (p - d)) * r ^ (1 - d / p) * (∫ w in Q, (gradL1 u w) ^ p) ^ p⁻¹`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope.
 -/
 @[main_result, cite evans2010 "Section 5.6.2, Theorem 4 (Morrey's inequality)"
   (relation := adapted)]
@@ -424,7 +425,8 @@ theorem morrey_pointwise_sub_avg_cube {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d 
 /-- **Unconditional Global `d`-D Morrey Hölder Inequality** (`W^{1,p}(ℝ^d) ↪ C^{0, 1 - d/p}(ℝ^d)`):
 for ALL `d ≥ 1`, ALL `p > d`, ALL `C¹` `u : (Fin d → ℝ) → ℝ` with `(gradL1 u)^p ∈ L¹(ℝ^d)`,
 and ALL `x, y : Fin d → ℝ`:
-**`|u x - u y| ≤ (2 * p / (p - d)) * ‖x - y‖ ^ (1 - d / p) * (∫ w, (gradL1 u w) ^ p) ^ p⁻¹`**. -/
+**`|u x - u y| ≤ (2 * p / (p - d)) * ‖x - y‖ ^ (1 - d / p) * (∫ w, (gradL1 u w) ^ p) ^ p⁻¹`**.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6.2, Theorem 4 (Morrey's inequality)"
   (relation := adapted)]
 theorem morrey_holder_le {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
@@ -489,7 +491,8 @@ theorem morrey_holder_le {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
 /-- **Unconditional Global `d`-D `W^{1,p}(ℝ^d) ↪ L^∞(ℝ^d)` Sobolev Embedding** (`p > d`):
 for ALL `d ≥ 1`, ALL `p > d`, ALL `C¹` `u : (Fin d → ℝ) → ℝ` with `|u|^p, (gradL1 u)^p ∈ L¹(ℝ^d)`,
 and ALL `x : Fin d → ℝ`:
-**`|u x| ≤ (∫ w, |u w| ^ p) ^ p⁻¹ + (p / (p - d)) * (∫ w, (gradL1 u w) ^ p) ^ p⁻¹`**. -/
+**`|u x| ≤ (∫ w, |u w| ^ p) ^ p⁻¹ + (p / (p - d)) * (∫ w, (gradL1 u w) ^ p) ^ p⁻¹`**.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.12, Morrey–Sobolev embedding"
   (relation := adapted)]
 theorem morrey_linfty_le {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
@@ -798,7 +801,7 @@ private lemma gradL1_mollify_le {d : ℕ} (φ : ContDiffBump (0 : Fin d → ℝ)
 (Evans §5.6.2, Theorem 4; Brezis, Theorem 9.12 — **ALL `d ≥ 1`, ALL `p > d`, NO `ContDiff`
 assumption!**): every `u ∈ W^{1,p}(ℝ^d)` with weak gradient `g` admits a **unique** continuous
 representative `uTilde =ᵐ[volume] u` defined everywhere on `ℝ^d` obeying both the global Morrey
-`L^∞` bound and the global `(1 - d/p)`-Hölder estimate! -/
+`L^∞` bound and the global `(1 - d/p)`-Hölder estimate! Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Theorem 9.12 (W^{1,p}(R^d) -> C^{0, 1-d/p} Morrey–Sobolev)"]
 theorem morrey_sobolev_w1p_representative {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
     {u : (Fin d → ℝ) → ℝ} {g : Fin d → (Fin d → ℝ) → ℝ} (hu : MemW1p p u g) :

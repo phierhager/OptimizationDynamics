@@ -161,7 +161,8 @@ lemma inghamCosSq_fourier_zero {T : ℝ} (hT : 0 < T) :
 /-- **Exact closed form of the Ingham `cos²` Fourier transform**:
 for `T > 0` and `|ξ| > 2 π / T`,
 `∫_{-T/2}^{T/2} cos²(π t / T) cos(ξ t) dt =
-  (T / 2) sin(T ξ / 2) / ((T ξ / 2) (1 - (T ξ / (2 π))²))`. -/
+  (T / 2) sin(T ξ / 2) / ((T ξ / 2) (1 - (T ξ / (2 π))²))`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem inghamCosSq_fourier_eq {T ξ : ℝ} (hT : 0 < T) (hξ : 2 * Real.pi / T < |ξ|) :
     ∫ t in (-T / 2)..(T / 2), inghamWeight T t * Real.cos (ξ * t) =
@@ -568,7 +569,8 @@ private lemma ingham_weighted_energy_eq {N : ℕ} (T : ℝ) (ω : Fin N → ℝ)
 
 /-- **Ingham's weighted two-sided inequality** (`R = T γ / (2 π) > 1`, `η = 4 / (π R (R² - 1))`):
 `(T / 2) (1 - η) ∑ ‖c_k‖² ≤ ∫_{-T/2}^{T/2} cos²(π t / T) ‖∑ c_k e^{i ω_k t}‖² dt
-  ≤ (T / 2) (1 + η) ∑ ‖c_k‖²`. -/
+  ≤ (T / 2) (1 + η) ∑ ‖c_k‖²`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem ingham_weighted_two_sided {N : ℕ} {T γ : ℝ} (hT : 0 < T) (hγ : 0 < γ)
     (hR : 1 < T * γ / (2 * Real.pi))
@@ -684,7 +686,8 @@ theorem ingham_weighted_two_sided {N : ℕ} {T γ : ℝ} (hT : 0 < T) (hγ : 0 <
   constructor <;> linarith
 
 /-- **Ingham's (1936) unweighted lower bound** (exact observability for nonharmonic spectra):
-`(T / 2) (1 - η(R)) ∑ ‖c_k‖² ≤ ∫_{-T/2}^{T/2} ‖∑ c_k e^{i ω_k t}‖² dt`. -/
+`(T / 2) (1 - η(R)) ∑ ‖c_k‖² ≤ ∫_{-T/2}^{T/2} ‖∑ c_k e^{i ω_k t}‖² dt`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem ingham_lower_bound {N : ℕ} {T γ : ℝ} (hT : 0 < T) (hγ : 0 < γ)
     (hR : 1 < T * γ / (2 * Real.pi))
@@ -708,7 +711,8 @@ theorem ingham_lower_bound {N : ℕ} {T γ : ℝ} (hT : 0 < T) (hγ : 0 < γ)
   exact mul_le_of_le_one_left (sq_nonneg _) (inghamWeight_le_one T t)
 
 /-- **Ingham's (1936) unweighted upper bound** (admissibility for nonharmonic spectra):
-`∫_{-T/2}^{T/2} ‖∑ c_k e^{i ω_k t}‖² dt ≤ 2 T (1 + η(2 R)) ∑ ‖c_k‖²`. -/
+`∫_{-T/2}^{T/2} ‖∑ c_k e^{i ω_k t}‖² dt ≤ 2 T (1 + η(2 R)) ∑ ‖c_k‖²`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem ingham_upper_bound {N : ℕ} {T γ : ℝ} (hT : 0 < T) (hγ : 0 < γ)
     (hR : 1 < T * γ / (2 * Real.pi))
@@ -769,7 +773,8 @@ end InghamInequality
 section EulerBernoulliBeam
 
 /-- **1D Euler–Bernoulli beam energy conservation** for hinged (simply supported) BCs
-`u_t(t, a) = u_t(t, b) = 0`, `u_{xx}(t, a) = u_{xx}(t, b) = 0`. -/
+`u_t(t, a) = u_t(t, b) = 0`, `u_{xx}(t, a) = u_{xx}(t, b) = 0`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem beam1D_energy_conserved_hinged {a b T : ℝ}
     {u_t u_xx u_tx u_xxx : ℝ → ℝ → ℝ}
@@ -810,7 +815,8 @@ theorem beam1D_energy_conserved_hinged {a b T : ℝ}
 
 /-- **1D Euler–Bernoulli beam boundary damping**: clamped at `a` (`u_t = u_{tx} = 0`) with
 dissipative shear/moment feedback at `b` (`u_t = k₁ u_{xxx}`, `u_{tx} = -k₂ u_{xx}`,
-`k₁, k₂ ≥ 0`) yields monotone energy decay `E(t) ≤ E(0)`. -/
+`k₁, k₂ ≥ 0`) yields monotone energy decay `E(t) ≤ E(0)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem beam1D_boundary_damping_antitone {a b T k₁ k₂ : ℝ}
     (hk₁ : 0 ≤ k₁) (hk₂ : 0 ≤ k₂)
@@ -879,7 +885,8 @@ lemma beam1D_quadratic_gap (N₀ : ℕ) {i j : ℕ} (hi : N₀ ≤ i) (hj : N₀
 for EVERY `T > 0`, there exists a cutoff `N₀ : ℕ` such that every finite beam mode packet
 supported on frequencies `ω_k = (N₀ + k + 1)² π²` satisfies exact observability on `[-T/2, T/2]`
 with uniform constant `(3 / 8) T`:
-`(3 / 8) T ∑ ‖c_k‖² ≤ ∫_{-T/2}^{T/2} ‖∑ c_k e^{i (N₀ + k + 1)² π² t}‖² dt`. -/
+`(3 / 8) T ∑ ‖c_k‖² ≤ ∫_{-T/2}^{T/2} ‖∑ c_k e^{i (N₀ + k + 1)² π² t}‖² dt`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem beam1D_short_time_high_freq_observability {T : ℝ} (hT : 0 < T) :
     ∃ N₀ : ℕ, ∀ (N : ℕ) (c : Fin N → ℂ),

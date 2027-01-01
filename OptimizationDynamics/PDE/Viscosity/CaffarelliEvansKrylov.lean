@@ -146,7 +146,8 @@ theorem elliptic_subgradient_bounds {F : Matrix (Fin n) (Fin n) ℝ → ℝ}
 /-- **Pure Second-Derivative Supersolution Property (`pure_second_deriv_supersol`):**
 for any solution `H : ℝⁿ → M_n(ℝ)` of `F(H x) = 0` (`F` convex uniformly elliptic with subgradient
 `DF`), if `(H(x + h e) + H(x - h e) - 2 H(x)) / h² → H_e(x)` entrywise as `h → 0⁺`, then
-**`trace (DF (H x) * H_e x) ≤ 0`**! -/
+**`trace (DF (H x) * H_e x) ≤ 0`**!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 6, Pure second-derivative supersolution for convex PDE"
   (relation := adapted)]
@@ -459,7 +460,8 @@ for every `n ≥ 1` and `0 < lam ≤ Lam`, there exist a finite family of unit v
 `dirs : Fin N → (Fin n → ℝ)` (containing the standard basis `{e_i}` and diagonals
 `{(e_i ± e_j) / √2}`!) and uniform constants `0 < c₁ ≤ c₂` such that **every** symmetric matrix
 `A` with `lam • 1 ⪯ A ⪯ Lam • 1` can be written as `A = ∑ k : Fin N, β k • rankOne (dirs k)`
-with **`∀ k, c₁ ≤ β k ∧ β k ≤ c₂`**! -/
+with **`∀ k, c₁ ≤ β k ∧ β k ≤ c₂`**!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 6, Lemma 6.2 positive decomposition"
   (relation := adapted)]
@@ -1457,7 +1459,8 @@ there exists an explicit **`α ∈ (0, 1)`** and **`C > 0`** (depending **only**
 `(n, lam, Lam, N, c₁, c₂)`) such that for EVERY `r ∈ (0, R]`:
 **`∑ k, (sSup (u_k '' B_r) - sInf (u_k '' B_r)) ≤ C * M_H * (r / R)^α`**.
 See `evans_krylov_c2alpha_pairwise` for the pairwise entrywise Hessian `C^{0,α}` bound on
-`euclBall z₀ (R / 2)`. -/
+`euclBall z₀ (R / 2)`.
+Adapted from [evans1982]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans1982 "Chapter 9, Evans-Krylov interior C^{2,alpha} estimate"
   (relation := adapted)]
 theorem evans_krylov_c2alpha (hn : 0 < n) {lam Lam R : ℝ}
@@ -1505,7 +1508,8 @@ theorem evans_krylov_c2alpha (hn : 0 < n) {lam Lam R : ℝ}
 together with the standard basis and diagonal directions produced by
 `caffarelli_cabre_lemma_6_2`, every entry `H · i j` satisfies the genuine pairwise Hölder bound
 **`|H x i j - H y i j| ≤ C * M_H * (euclNorm (x - y) / R) ^ α`**
-for **all `x, y ∈ euclBall z₀ (R / 2)`** and **all `i, j : Fin n`**. -/
+for **all `x, y ∈ euclBall z₀ (R / 2)`** and **all `i, j : Fin n`**.
+Adapted from [krylov1982]; differs from the cited statement in formalization scope. -/
 @[main_result, cite krylov1982 "Chapter 9, Evans-Krylov pairwise entrywise C^{2,alpha} estimate"
   (relation := adapted)]
 theorem evans_krylov_c2alpha_pairwise (hn : 0 < n) {lam Lam R : ℝ}

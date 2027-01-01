@@ -54,7 +54,8 @@ omit [CompleteSpace E] in
 /-- **Trotter–Kato Duhamel estimate**:
 if `S` satisfies `HasGrowthBound M ω` and the second-order resolvent Duhamel identity
 `R_S (S(t) - T(t)) R_T x = ∫ s in 0..t, S(t - s) ((R_S - R_T) (T(s) x))` holds, then
-`‖R_S (S(t) - T(t)) R_T x‖ ≤ M * exp (max ω 0 * t) * ∫ s in 0..t, ‖(R_S - R_T) (T(s) x)‖`. -/
+`‖R_S (S(t) - T(t)) R_T x‖ ≤ M * exp (max ω 0 * t) * ∫ s in 0..t, ‖(R_S - R_T) (T(s) x)‖`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 3, Theorem 4.2, Trotter–Kato Duhamel bound"
   (relation := adapted)]
 theorem trotterKato_duhamel_bound
@@ -167,7 +168,8 @@ for uniformly bounded `C₀`-semigroups `S n` and limit `T` (`HasGrowthBound M �
 resolvent convergence `R n y → R y` (with uniform bound `‖R n‖ ≤ C_R`, commutation
 `S_n(t) R_n = R_n S_n(t)`, dense range of `R`, and the Duhamel resolvent identity) implies
 **uniform strong convergence on every compact time interval `[0, T₀]`**:
-`∀ x : E, ∀ T₀ ≥ 0, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc 0 T₀, ‖S n.op t x - T.op t x‖ < ε`. -/
+`∀ x : E, ∀ T₀ ≥ 0, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc 0 T₀, ‖S n.op t x - T.op t x‖ < ε`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 3, Theorem 4.2, Trotter–Kato theorem"
   (relation := adapted)]
 theorem trotterKato_uniform_on_compacts

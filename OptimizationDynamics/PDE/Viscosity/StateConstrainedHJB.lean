@@ -169,7 +169,8 @@ private theorem norm_grad_quadBump_le {s η : ℝ} (hs : 0 < s) (hη : 0 < η)
     _ = s := mul_one _
 
 /-- **Stability of Constrained Viscosity Subsolutions** under uniform convergence on compact
-subsets of a closed domain `Ω` ([bardi1997], Chapter IV, §5; [crandallishii1992], Section 6). -/
+subsets of a closed domain `Ω` ([bardi1997], Chapter IV, §5; [crandallishii1992], Section 6).
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Section 5, stability of constrained subsolutions"
   (relation := adapted)]
 theorem constrained_subsol_stability_uniform {Ω : Set (Fin d → ℝ)}
@@ -293,7 +294,7 @@ theorem constrained_subsol_stability_uniform {Ω : Set (Fin d → ℝ)}
 
 /-- **Stability of Constrained Viscosity Supersolutions** under uniform convergence on compact
 subsets of `interior Ω` (proved by duality from subsolution stability on closed balls inside
-`interior Ω`). -/
+`interior Ω`). Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Section 5, stability of constrained supersolutions"
   (relation := adapted)]
 theorem constrained_supersol_stability_uniform {Ω : Set (Fin d → ℝ)}
@@ -424,7 +425,8 @@ theorem constrained_supersol_stability_uniform {Ω : Set (Fin d → ℝ)}
   linarith [(abs_lt.mp hGk_diff).2]
 
 /-- **Stability of Constrained Viscosity Solutions** under uniform convergence on compact
-subsets of a closed domain `Ω`. -/
+subsets of a closed domain `Ω`.
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Section 5, stability of constrained solutions"
   (relation := adapted)]
 theorem constrained_stability_uniform {Ω : Set (Fin d → ℝ)}
@@ -460,7 +462,8 @@ def HasInwardCone (Ω : Set (Fin d → ℝ)) : Prop :=
       ∀ w : Fin d → ℝ, hjNorm w < t * c → x + t • η + w ∈ interior Ω
 
 /-- Every convex set `Ω ⊆ ℝ^d` with nonempty interior automatically satisfies
-**Soner's inward-pointing cone condition** (`HasInwardCone Ω`). -/
+**Soner's inward-pointing cone condition** (`HasInwardCone Ω`).
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Section 5, inward cone for convex domains"
   (relation := adapted)]
 theorem hasInwardCone_of_convex {Ω : Set (Fin d → ℝ)}
@@ -525,7 +528,8 @@ continuous Hamiltonian `H` satisfying
 `|H x p - H x q| ≤ L_p * hjNorm (p - q)`:
 if `u` is a continuous constrained subsolution on `closure Ω` and `v` is a continuous
 constrained supersolution on `interior Ω` of `λ w + H(x, Dw) = 0`, then
-**`∀ x ∈ Ω, u x ≤ v x`** — with **NO boundary condition prescribed**! -/
+**`∀ x ∈ Ω, u x ≤ v x`** — with **NO boundary condition prescribed**!
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorem 5.8, Soner comparison principle"
   (relation := adapted)]
 theorem soner_comparison_bounded {Ω : Set (Fin d → ℝ)}
@@ -877,7 +881,8 @@ theorem soner_comparison_bounded {Ω : Set (Fin d → ℝ)}
   linarith only [hM_le, hdiff, hH_err, hprod_err', he1, he2, he3, he4]
 
 /-- **Uniqueness of State-Constrained Viscosity Solutions** on compact `Ω` with `HasInwardCone Ω`
-(**no boundary condition prescribed**). -/
+(**no boundary condition prescribed**).
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorem 5.8, uniqueness without boundary data"
   (relation := adapted)]
 theorem soner_uniqueness_bounded {Ω : Set (Fin d → ℝ)}
@@ -899,7 +904,8 @@ theorem soner_uniqueness_bounded {Ω : Set (Fin d → ℝ)}
       x hx)
 
 /-- **Soner Comparison on Compact Convex Domains** (direct corollary of `hasInwardCone_of_convex`
-+ `soner_comparison_bounded`). -/
++ `soner_comparison_bounded`).
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Section 5, comparison on convex domains"
   (relation := adapted)]
 theorem soner_comparison_convex {Ω : Set (Fin d → ℝ)}
@@ -1159,7 +1165,8 @@ on `closure Ω` and `v` is a bounded **uniformly continuous** (`BUC(Ω)`) constr
 supersolution on `interior Ω` of `λ w + H(x, Dw) = 0`, then `∀ x ∈ Ω, u x ≤ v x` with
 **no boundary condition** and **no compactness** assumption on `Ω`.
 (Note: primary reference Soner (1986) *SIAM J. Control Optim.* 24(3):552–561 is not yet in
-`docs/references.bib`; cited via `bardi1997` Ch. IV Thm. 5.8.) -/
+`docs/references.bib`; cited via `bardi1997` Ch. IV Thm. 5.8.)
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorem 5.8, comparison on closed unbounded domains"
   (relation := adapted)]
 theorem soner_comparison_closed {Ω : Set (Fin d → ℝ)}
@@ -1489,7 +1496,8 @@ theorem soner_comparison_closed {Ω : Set (Fin d → ℝ)}
     hM_le (hdiff.trans hH_err)
 
 /-- **Uniqueness of State-Constrained Viscosity Solutions on Closed Unbounded Domains**
-with `HasUniformInwardCone Ω` and `BUC(Ω)` solutions (no boundary condition prescribed). -/
+with `HasUniformInwardCone Ω` and `BUC(Ω)` solutions (no boundary condition prescribed).
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorem 5.8, uniqueness on closed unbounded domains"
   (relation := adapted)]
 theorem soner_uniqueness_closed {Ω : Set (Fin d → ℝ)}
@@ -1523,7 +1531,9 @@ variable {A : Type*} [MetricSpace A]
 `Ω` for all `t ≥ 0`. -/
 structure ViableTraj (Ω : Set (Fin d → ℝ)) (f : (Fin d → ℝ) → A → (Fin d → ℝ))
     (x₀ : Fin d → ℝ) where
+  /-- State trajectory. -/
   x : ℝ → (Fin d → ℝ)
+  /-- Control trajectory. -/
   α : ℝ → A
   cont_x : ContinuousOn x (Ici 0)
   meas_f : AEStronglyMeasurable (fun t ↦ f (x t) (α t)) (volume.restrict (Ici 0))
@@ -1800,7 +1810,8 @@ theorem trajReward_eq_split {Ω : Set (Fin d → ℝ)}
 on any compact domain `Ω` satisfying `HasInwardCone Ω`, any continuous constrained viscosity
 solution `W` of `λ W(x) + ctrlHamMax f r x (DW(x)) = 0` is **unique** — no boundary data
 required — and agrees identically with the state-constrained optimal control value function
-`ctrlValue Ω f r lam`! -/
+`ctrlValue Ω f r lam`!
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorem 5.2 & 5.8, value function uniqueness"
   (relation := adapted)]
 theorem state_constrained_value_is_unique_sol [CompactSpace A] [Nonempty A]
@@ -1989,9 +2000,10 @@ noncomputable def ViableTraj.concat {Ω : Set (Fin d → ℝ)}
 /-- **Subsolution Property of `ctrlValue` on ALL of `Ω` (including `∂Ω`):**
 from the reward-splitting identity and uniform continuity of `f` and `r`,
 `ctrlValue Ω f r lam` satisfies `IsConstrainedSubsol` on `closure Ω`
-of `λ W + ctrlHamMax f r x (DW) = 0`! -/
+of `λ W + ctrlHamMax f r x (DW) = 0`!
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorem 5.2, constrained subsolution via DPP"
-  (relation := adapted)]
+  (relation := adapted), nolint unusedArguments]
 theorem ctrlValue_isConstrainedSubsol [CompactSpace A] [Nonempty A]
     {Ω : Set (Fin d → ℝ)} {f : (Fin d → ℝ) → A → (Fin d → ℝ)}
     {r : (Fin d → ℝ) → A → ℝ} {lam M_f M_r : ℝ}
@@ -2332,7 +2344,8 @@ theorem trajReward_concat {Ω : Set (Fin d → ℝ)}
 /-- **Unconditional Dynamic Programming Principle** (`state_constrained_dpp`, no `hconcat`!):
 for every `x₀ ∈ Ω` and every `h ≥ 0`,
 `W(x₀) = sup_{τ viable from x₀} (∫₀^h e^{-λ s} r(x(s), α(s)) ds + e^{-λ h} W(x(h)))`.
-Both inequalities are proved genuinely using `ViableTraj.shift` and `ViableTraj.concat`. -/
+Both inequalities are proved genuinely using `ViableTraj.shift` and `ViableTraj.concat`.
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Section 5, state-constrained DPP"
   (relation := adapted)]
 theorem state_constrained_dpp {Ω : Set (Fin d → ℝ)}
@@ -2758,7 +2771,8 @@ theorem ctrlValue_continuousOn_of_stlc
 
 /-- **Supersolution Property of `ctrlValue` on `interior Ω`:**
 derived directly via Picard–Lindelöf (`exists_const_control_viableTraj`) and `ViableTraj.concat`,
-with **no** assumed `hconst` hypothesis! -/
+with **no** assumed `hconst` hypothesis!
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorem 5.2, constrained supersolution via DPP"
   (relation := adapted)]
 theorem ctrlValue_isConstrainedSupersol [CompactSpace A] [Nonempty A]
@@ -3047,7 +3061,8 @@ theorem ctrlValue_isConstrainedSupersol [CompactSpace A] [Nonempty A]
 ([bardi1997], Chapter IV, Theorems 5.2 & 5.8):
 `ctrlValue Ω f r lam` is a continuous constrained viscosity solution of
 `λ W + ctrlHamMax f r x (DW) = 0` on closed `Ω` — with **no** assumed `hW_cont`, **no** assumed
-`hconst`, **no** assumed `hconcat`, and **no** boundary condition prescribed! -/
+`hconst`, **no** assumed `hconcat`, and **no** boundary condition prescribed!
+Adapted from [soner1986]; differs from the cited statement in formalization scope. -/
 @[main_result, cite soner1986 "Chapter IV, Theorems 5.2 & 5.8, complete characterization"
   (relation := adapted)]
 theorem ctrlValue_isConstrainedViscSol [CompactSpace A] [Nonempty A]

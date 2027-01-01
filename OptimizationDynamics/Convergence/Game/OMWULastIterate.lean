@@ -9,8 +9,8 @@ public import OptimizationDynamics.Game.Learning.GeneralFTRL
 public import OptimizationDynamics.Game.Learning.LastIterateGames
 public import OptimizationDynamics.Game.MatrixValue
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.Meta.Taxonomy
+public import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Meta.Taxonomy
 
 /-!
 # OMWU Last-Iterate Convergence on Zero-Sum Bilinear Games
@@ -90,16 +90,19 @@ theorem exact_mirror_optimistic_three_point {E : Type*} [NormedAddCommGroup E] [
   simp only [yHat', p, sub_apply, smul_apply, smul_eq_mul, map_sub] at *
   linarith
 
+/-- Auxiliary midpoint primal iterate for optimistic bilinear MD. -/
 noncomputable def optimisticBilinearXHat (M₁ : MirrorMapOn E₁ K₁) (M₂ : MirrorMapOn E₂ K₂)
     (B : E₁ →L[ℝ] E₂ →L[ℝ] ℝ) (y₀₁ : StrongDual ℝ E₁) (y₀₂ : StrongDual ℝ E₂)
     (η : ℝ) (t : ℕ) : E₁ :=
   M₁.choice (optimisticBilinearState M₁ M₂ B y₀₁ y₀₂ η t).score₁
 
+/-- Auxiliary midpoint dual iterate for optimistic bilinear MD. -/
 noncomputable def optimisticBilinearYHat (M₁ : MirrorMapOn E₁ K₁) (M₂ : MirrorMapOn E₂ K₂)
     (B : E₁ →L[ℝ] E₂ →L[ℝ] ℝ) (y₀₁ : StrongDual ℝ E₁) (y₀₂ : StrongDual ℝ E₂)
     (η : ℝ) (t : ℕ) : E₂ :=
   M₂.choice (optimisticBilinearState M₁ M₂ B y₀₁ y₀₂ η t).score₂
 
+/-- Lyapunov potential for optimistic bilinear mirror descent. -/
 noncomputable def optimisticBilinearPotential (M₁ : MirrorMapOn E₁ K₁) (M₂ : MirrorMapOn E₂ K₂)
     (B : E₁ →L[ℝ] E₂ →L[ℝ] ℝ) (xStar : E₁) (yStar : E₂)
     (y₀₁ : StrongDual ℝ E₁) (y₀₂ : StrongDual ℝ E₂) (c η : ℝ) (t : ℕ) : ℝ :=
@@ -129,7 +132,8 @@ theorem optimisticBilinearPotential_nonneg (M₁ : MirrorMapOn E₁ K₁) (M₂ 
 
 set_option maxHeartbeats 400000 in
 -- bilinear three-point identity + quadratic Fenchel coupling cancellation
-/-- **One-step Fenchel/KL potential descent for simultaneous optimistic bilinear self-play.** -/
+/-- **One-step Fenchel/KL potential descent for simultaneous optimistic bilinear self-play.**
+Adapted from [wei2021]; differs from the cited statement in formalization scope. -/
 @[main_result,
   cite wei2021 "One-step KL/Fenchel potential descent for optimistic bilinear play"
     (relation := adapted),
@@ -322,22 +326,27 @@ omit [DecidableEq I] [DecidableEq J] [Nonempty I] [Nonempty J] in
 @[simp] theorem bilinearOfMatrix_apply (A : Matrix I J ℝ) (x : I → ℝ) (y : J → ℝ) :
     bilinearOfMatrix A x y = Game.matrixPayoff A x y := rfl
 
+/-- Primal iterate of optimistic multiplicative weights update (OMWU). -/
 noncomputable def omwuX (A : Matrix I J ℝ) (y₀₁ : StrongDual ℝ (I → ℝ))
     (y₀₂ : StrongDual ℝ (J → ℝ)) (η : ℝ) (t : ℕ) : I → ℝ :=
   optimisticBilinearX (entropyMirrorMap I) (entropyMirrorMap J) (bilinearOfMatrix A) y₀₁ y₀₂ η t
 
+/-- Dual iterate of optimistic multiplicative weights update (OMWU). -/
 noncomputable def omwuY (A : Matrix I J ℝ) (y₀₁ : StrongDual ℝ (I → ℝ))
     (y₀₂ : StrongDual ℝ (J → ℝ)) (η : ℝ) (t : ℕ) : J → ℝ :=
   optimisticBilinearY (entropyMirrorMap I) (entropyMirrorMap J) (bilinearOfMatrix A) y₀₁ y₀₂ η t
 
+/-- Auxiliary primal midpoint iterate of OMWU. -/
 noncomputable def omwuXHat (A : Matrix I J ℝ) (y₀₁ : StrongDual ℝ (I → ℝ))
     (y₀₂ : StrongDual ℝ (J → ℝ)) (η : ℝ) (t : ℕ) : I → ℝ :=
   optimisticBilinearXHat (entropyMirrorMap I) (entropyMirrorMap J) (bilinearOfMatrix A) y₀₁ y₀₂ η t
 
+/-- Auxiliary dual midpoint iterate of OMWU. -/
 noncomputable def omwuYHat (A : Matrix I J ℝ) (y₀₁ : StrongDual ℝ (I → ℝ))
     (y₀₂ : StrongDual ℝ (J → ℝ)) (η : ℝ) (t : ℕ) : J → ℝ :=
   optimisticBilinearYHat (entropyMirrorMap I) (entropyMirrorMap J) (bilinearOfMatrix A) y₀₁ y₀₂ η t
 
+/-- Bregman/KL potential tracking OMWU convergence. -/
 noncomputable def omwuPotential (A : Matrix I J ℝ) (xStar : I → ℝ) (yStar : J → ℝ)
     (y₀₁ : StrongDual ℝ (I → ℝ)) (y₀₂ : StrongDual ℝ (J → ℝ)) (η : ℝ) (t : ℕ) : ℝ :=
   optimisticBilinearPotential (entropyMirrorMap I) (entropyMirrorMap J)
@@ -432,7 +441,8 @@ private lemma saddle_col_le (A : Matrix I J ℝ) {xStar : I → ℝ} {yStar : J 
     simp [Game.matrixPayoff, FiniteProbability.expectation, Pi.single_apply]
   linarith
 
-/-- **Unconditional summable gap, step dissipation, and suboptimal-action mass for OMWU.** -/
+/-- **Unconditional summable gap, step dissipation, and suboptimal-action mass for OMWU.**
+Adapted from [wei2021]; differs from the cited statement in formalization scope. -/
 @[main_result,
   cite wei2021 "Summable gap and step dissipation for OMWU" (relation := adapted),
   convergence (problem := bilinear) (algorithm := followTheRegularizedLeader) (mode := lastIterate)]
@@ -552,10 +562,12 @@ theorem omwu_bilinear_summable_gap_and_suboptimal (A : Matrix I J ℝ)
 
 /-! ### Part 3: Linear last-iterate convergence for unique quasi-strict equilibria -/
 
+/-- Quasi-strict Nash equilibrium predicate for a matrix game. -/
 def IsQuasiStrictEquilibrium (A : Matrix I J ℝ) (xStar : I → ℝ) (yStar : J → ℝ) : Prop :=
   (∀ i : I, xStar i = 0 → Game.matrixPayoff A xStar yStar < ∑ j, yStar j * A i j) ∧
   (∀ j : J, yStar j = 0 → ∑ i, xStar i * A i j < Game.matrixPayoff A xStar yStar)
 
+/-- Support-uniqueness predicate for a matrix-game equilibrium. -/
 def IsUniqueOnSupport (A : Matrix I J ℝ) (xStar : I → ℝ) (yStar : J → ℝ) : Prop :=
   (∀ d : I → ℝ, (∀ i, xStar i = 0 → d i = 0) → (∑ i, d i = 0) →
     (∀ j₁ j₂ : J, 0 < yStar j₁ → 0 < yStar j₂ →
@@ -839,7 +851,8 @@ private lemma softmax_ratio_le {ι : Type*} [Fintype ι] [Nonempty ι]
 
 set_option maxHeartbeats 1200000 in
 -- Wei et al. (2021) linear KL contraction combining error bound, KL lower bound, and descent
-/-- **Linear last-iterate KL and norm convergence of OMWU for unique quasi-strict equilibria.** -/
+/-- **Linear last-iterate KL and norm convergence of OMWU for unique quasi-strict equilibria.**
+Adapted from [wei2021]; differs from the cited statement in formalization scope. -/
 @[main_result,
   cite wei2021 "Linear last-iterate convergence of OMWU for unique quasi-strict matrix games"
     (relation := adapted),
@@ -1574,5 +1587,11 @@ theorem omwu_bilinear_linear_last_iterate_convergence_quasi_strict (A : Matrix I
     exact htri.trans (add_le_add h1 h2)
 
 end OMWUMatrix
+
+attribute [nolint provenance taxonomy]
+  exact_mirror_optimistic_three_point optimisticBilinearPotential_nonneg bilinearOfMatrix_apply
+  omwuX_mem_simplex omwuY_mem_simplex omwuXHat_mem_positiveSimplex omwuYHat_mem_positiveSimplex
+  omwuPotential_eq_kl omwu_kl_potential_descent pos_on_supp_of_relativeEntropy_le
+  relativeEntropy_le_inv_eps_supp_sq_add_offSupp exists_support_error_bound_eq
 
 end OptimizationDynamics.Game

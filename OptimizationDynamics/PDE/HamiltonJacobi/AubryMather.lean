@@ -117,7 +117,8 @@ theorem bddBelow_shiftedAction_of_dominated {X : Type*} {S : ActionSemigroup X} 
     BddBelow (range fun t : { s : ℝ // 0 < s } ↦ shiftedAction S c t.1 x y) :=
   ⟨u y - u x, by rintro _ ⟨t, rfl⟩; exact hu t.2 x y⟩
 
-/-- **Exact triangle inequality for the Mañé potential:** `Φ_c(x, z) ≤ Φ_c(x, y) + Φ_c(y, z)`. -/
+/-- **Exact triangle inequality for the Mañé potential:** `Φ_c(x, z) ≤ Φ_c(x, y) + Φ_c(y, z)`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Triangle inequality for Mañé potential"
   (relation := adapted)]
 theorem manePotential_triangle {X : Type*} {S : ActionSemigroup X} {c : ℝ}
@@ -140,7 +141,8 @@ theorem manePotential_triangle {X : Type*} {S : ActionSemigroup X} {c : ℝ}
   linarith
 
 /-- **Dominated-function characterization via the Mañé potential:**
-`u` is `c`-dominated if and only if `u y - u x ≤ Φ_c(x, y)` for all `x, y ∈ X`! -/
+`u` is `c`-dominated if and only if `u y - u x ≤ Φ_c(x, y)` for all `x, y ∈ X`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Characterization of dominated functions"
   (relation := adapted)]
 theorem isDominated_iff_manePotential {X : Type*} {S : ActionSemigroup X} {c : ℝ}
@@ -153,7 +155,8 @@ theorem isDominated_iff_manePotential {X : Type*} {S : ActionSemigroup X} {c : �
 
 /-- **Characterization of the Mañé critical value via nonnegativity of closed loops:**
 if `S` is critically bounded at `c₀` (so `|h_t(x, y) + c₀ t| ≤ K` for `t ≥ 1`) and `Φ_c` is
-bounded below on `{t > 0}`, then **`c₀ ≤ c ↔ ∀ x, 0 ≤ Φ_c(x, x)`** (no negative-action loops)! -/
+bounded below on `{t > 0}`, then **`c₀ ≤ c ↔ ∀ x, 0 ≤ Φ_c(x, x)`** (no negative-action loops)!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Mañé critical value and closed-loop nonnegativity"
   (relation := adapted)]
 theorem maneCritical_iff_nonneg_loops {X : Type*} {S : ActionSemigroup X} {c₀ c K : ℝ}
@@ -318,7 +321,8 @@ theorem manePotential_le_peierlsBarrier {X : Type*} {S : ActionSemigroup X} {c K
   le_liminf_of_le (isCoboundedUnder_shifted hcrit x y)
     (eventually_atTop.mpr ⟨1, fun t ht ↦ ciInf_le (hb x y) ⟨t, lt_of_lt_of_le one_pos ht⟩⟩)
 
-/-- **Triangle inequality for the Peierls barrier:** `h(x, z) ≤ h(x, y) + h(y, z)`! -/
+/-- **Triangle inequality for the Peierls barrier:** `h(x, z) ≤ h(x, y) + h(y, z)`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Triangle inequality for Peierls barrier"
   (relation := adapted)]
 theorem peierlsBarrier_triangle {X : Type*} {S : ActionSemigroup X} {c K : ℝ}
@@ -347,7 +351,8 @@ theorem isDominated_sub_le_peierlsBarrier {X : Type*} {S : ActionSemigroup X} {c
   le_liminf_of_le (isCoboundedUnder_shifted hcrit x y)
     (eventually_atTop.mpr ⟨1, fun _ ht ↦ hu (lt_of_lt_of_le one_pos ht) x y⟩)
 
-/-- **Nonnegativity of the diagonal Peierls barrier at the critical value:** `0 ≤ h(x, x)`! -/
+/-- **Nonnegativity of the diagonal Peierls barrier at the critical value:** `0 ≤ h(x, x)`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Nonnegativity of Peierls barrier on the diagonal"
   (relation := adapted)]
 theorem peierlsBarrier_self_nonneg {X : Type*} {S : ActionSemigroup X} {c K : ℝ}
@@ -423,7 +428,8 @@ theorem aubryDist_self_eq_zero_iff {X : Type*} {S : ActionSemigroup X} {c : ℝ}
 /-- **Exact rigidity & uniqueness on static classes (Fathi Thm. 5.3.6):**
 if `x, y` lie in the same static class (`δ(x, y) = 0`), then **every `c`-dominated function `u`
 satisfies `u y - u x = h(x, y)`**! Hence ANY two `c`-dominated functions agreeing at `x`
-MUST agree at `y`! -/
+MUST agree at `y`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Uniqueness of weak KAM solutions on static classes"
   (relation := adapted)]
 theorem dominated_eq_peierls_on_static_class {X : Type*} {S : ActionSemigroup X} {c K : ℝ}
@@ -447,7 +453,8 @@ theorem dominated_agree_on_static_class {X : Type*} {S : ActionSemigroup X} {c K
 
 /-- **Global Peierls representation formula (Fathi Thm. 5.3.10):**
 if `u` is `c`-dominated and calibrated from the Aubry set (`∀ x, ∃ y ∈ 𝒜, u x - u y = h(y, x)`),
-then `u x = ⨅ y : aubrySet S c, (u y.1 + peierlsBarrier S c y.1 x)`! -/
+then `u x = ⨅ y : aubrySet S c, (u y.1 + peierlsBarrier S c y.1 x)`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Peierls barrier representation of weak KAM solutions"
   (relation := adapted)]
 theorem weakKAM_global_representation {X : Type*} {S : ActionSemigroup X} {c K : ℝ}
@@ -468,7 +475,8 @@ theorem weakKAM_global_representation {X : Type*} {S : ActionSemigroup X} {c K :
 for every `x` and every `t > 0`, on a compact metric space `X` where `z ↦ h_t(z, y)` and
 `s ↦ h_s(x, z)` satisfy uniform spatial Lipschitz continuity and exact splitting
 `h(s + t, x, y) = ⨅ z, h(s, x, z) + h(t, z, y)`, **`y ↦ h(x, y)` is backward calibrated**
-(hence a genuine **`c`-weak KAM solution** on `X`!)! -/
+(hence a genuine **`c`-weak KAM solution** on `X`!)!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Peierls barrier slices are weak KAM solutions"
   (relation := adapted)]
 theorem peierls_isWeakKAM_of_compact {X : Type*} [MetricSpace X] [CompactSpace X]
@@ -566,7 +574,8 @@ theorem mechLoopAction_eq_zero_of_max {V : ℝ → ℝ} {c xstar : ℝ} (hmax : 
 /-- **Strict positivity of closed-loop action away from `max V` (outside the Aubry set `𝒜`!):**
 for ANY continuous `1`-periodic potential `V` with `c = max V` and ANY point `x₀` with `V(x₀) < c`,
 there exists a uniform positive constant `ε₀ > 0` such that **EVERY `C¹` loop `γ : ℝ → ℝ` with
-`γ(0) = x₀`, `γ(T) = x₀` (`T ≥ 1`) satisfies `mechLoopAction V c γ γ' T ≥ ε₀ > 0`**! -/
+`γ(0) = x₀`, `γ(T) = x₀` (`T ≥ 1`) satisfies `mechLoopAction V c γ γ' T ≥ ε₀ > 0`**!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Strict positivity of loop action outside the Aubry set"
   (relation := adapted)]
 theorem mechAction_loop_pos_of_lt_max {V : ℝ → ℝ} (hV : Continuous V)

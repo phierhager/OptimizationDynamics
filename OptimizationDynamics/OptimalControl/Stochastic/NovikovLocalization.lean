@@ -93,7 +93,8 @@ theorem qvStopTime_le_iff_of_lt {Ω : Type*} {A : ℝ≥0 → Ω → ℝ} {T t :
     exact csInf_le (OrderBot.bddBelow S) (Set.mem_union_right _ hA)
 
 /-- **Exact adaptedness (stopping-time property):**
-`{ω | qvStopTime A T n ω ≤ t} ∈ ℱ t` for every `t : ℝ≥0`! -/
+`{ω | qvStopTime A T n ω ≤ t} ∈ ℱ t` for every `t : ℝ≥0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.5 (Stopping-time property of quadratic-variation hitting times τ_n)"
   (relation := adapted)]
@@ -139,7 +140,8 @@ theorem qvStopTime_eq_T_of_lt {Ω : Type*} {A : ℝ≥0 → Ω → ℝ} {T : ℝ
 
 /-- **Deterministic bound on stopped quadratic variation:**
 `A (min t (qvStopTime A T n ω)) ω ≤ (n : ℝ)` for every `t : ℝ≥0` and every `ω`
-(proved via Intermediate Value Theorem from `A 0 = 0` + continuity + monotonicity!). -/
+(proved via Intermediate Value Theorem from `A 0 = 0` + continuity + monotonicity!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.5 (Uniform bound A_{t ∧ τ_n} ≤ n for stopped quadratic variation)"
   (relation := adapted)]
@@ -180,7 +182,8 @@ theorem qvStopTime_qv_le_AT {Ω : Type*} {A : ℝ≥0 → Ω → ℝ} {T : ℝ�
 
 /-- **Unconditional bounded-drift Girsanov equivalence & all-`L^p` bounds (`p ≥ 1`):**
 Directly combines `ReflectedBSDEComparison.doleans_dade_bounded_lp_bound` (`da25d8b`) with
-`NovikovCriterion.novikov_girsanov_equiv` — zero `hZ_int`, zero `hZ_one`, zero `M_loc`! -/
+`NovikovCriterion.novikov_girsanov_equiv` — zero `hZ_int`, zero `hZ_one`, zero `M_loc`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Corollary 3.5.13 (Unconditional Girsanov measure equivalence for bounded drift)"
   (relation := adapted)]
@@ -204,7 +207,8 @@ theorem bounded_drift_girsanov_equiv_uncond {Ω : Type*} {mΩ : MeasurableSpace 
 
 /-- **Novikov's criterion with `A_loc` constructed directly from `qvStopTime A T n`:**
 eliminates `A_loc`, `hAl_le`, `hAl_lim`, and `hAl_sm` from
-`NovikovCriterion.novikov_terminal_expectation_eq_one`! -/
+`NovikovCriterion.novikov_terminal_expectation_eq_one`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.5.12 (Novikov criterion with explicit quadratic-variation stopping times)"
   (relation := adapted)]
@@ -429,6 +433,7 @@ private lemma exists_subseq_M_ae_tendsto_of_l2 {Ω : Type*} {mΩ : MeasurableSpa
   exact tendsto_finsetSum _ fun j _ ↦ hω j
 
 /-- Radial truncation of `θ` onto the closed Euclidean ball of radius `k` in `ℝ^m`. -/
+@[nolint unusedArguments]
 private def radialTrunc {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
     [IsProbabilityMeasure μ] {ℱ : Filtration ℝ≥0 mΩ} {m : ℕ} {T : ℝ≥0}
     (θ : Fin m → PredictableL2 μ ℱ T) (k : ℕ) (j : Fin m) : PredictableL2 μ ℱ T :=
@@ -459,7 +464,7 @@ private def radialTrunc {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω
 no pointwise bound on `θ` needed!): proved via radial truncation `radialTrunc`,
 `doleans_dade_bounded_lp_bound`, `novikov_qv_l2_bound_pointwise`, monotone convergence for `A`,
 and Vitali `L²` convergence (`tendsto_integral_of_lp_bound`; see [karatzasshreve1991],
-Proposition 3.5.12). -/
+Proposition 3.5.12). Adapted; differs from [karatzasshreve1991] in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 3.5.12 (Doléans–Dade martingale under bounded quadratic variation)"
   (relation := adapted)]

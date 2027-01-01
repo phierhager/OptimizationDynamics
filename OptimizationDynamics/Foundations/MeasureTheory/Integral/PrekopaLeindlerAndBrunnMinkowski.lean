@@ -142,7 +142,8 @@ private lemma brunn_minkowski_1d_compact {K L : Set ℝ}
     _ = volume (K + L) := hvol_sum
 
 /-- **1D Brunn–Minkowski Inequality** for ALL nonempty measurable `A, B : Set ℝ`
-(no measurability assumption on `A + B`, handles `volume = 0` and `volume = ⊤`). -/
+(no measurability assumption on `A + B`, handles `volume = 0` and `volume = ⊤`).
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Brunn–Minkowski inequality in ℝ)"]
 theorem brunn_minkowski_1d {A B : Set ℝ}
     (hA : MeasurableSet A) (hB : MeasurableSet B) (hAne : A.Nonempty) (hBne : B.Nonempty) :
@@ -488,7 +489,7 @@ private lemma prekopa_leindler_1d_bounded {lam : ℝ} (hlam0 : 0 < lam) (hlam1 :
     _ ≤ ∫⁻ z, h z := hmul_c
 
 /-- **1D Prékopa–Leindler Inequality** on `(ℝ, volume)` for ALL measurable
-`f, g, h : ℝ → ℝ≥0∞` and ALL `lam ∈ Ioo 0 1`! -/
+`f, g, h : ℝ → ℝ≥0∞` and ALL `lam ∈ Ioo 0 1`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Prékopa–Leindler inequality in ℝ)"]
 theorem prekopa_leindler_1d {lam : ℝ} (hlam0 : 0 < lam) (hlam1 : lam < 1)
     {f g h : ℝ → ℝ≥0∞} (hf : Measurable f) (hg : Measurable g) (hh : Measurable h)
@@ -611,7 +612,7 @@ theorem prekopa_leindler_1d {lam : ℝ} (hlam0 : 0 < lam) (hlam1 : lam < 1)
 /-! ### Part 2: `d`-Dimensional Prékopa–Leindler on Any `(E, μ)` -/
 
 /-- **`d`-Dimensional Prékopa–Leindler Inequality** on `(Fin d → ℝ, volume)` for ALL `d : ℕ`,
-ALL measurable `f, g, h : (Fin d → ℝ) → ℝ≥0∞`, and ALL `lam ∈ Ioo 0 1`. -/
+ALL measurable `f, g, h : (Fin d → ℝ) → ℝ≥0∞`, and ALL `lam ∈ Ioo 0 1`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Prékopa–Leindler inequality in ℝ^d)"]
 theorem prekopa_leindler_pi : ∀ (d : ℕ) {lam : ℝ} (_ : 0 < lam) (_ : lam < 1)
     {f g h : (Fin d → ℝ) → ℝ≥0∞} (_ : Measurable f) (_ : Measurable g) (_ : Measurable h),
@@ -687,7 +688,8 @@ private lemma addHaar_map_linearEquiv_eq_smul {E : Type*}
   exact Measure.isAddLeftInvariant_eq_smul_of_regular (Measure.map e μ) volume
 
 /-- **Prékopa–Leindler Inequality on ANY Finite-Dimensional Real Normed Space `E` and ANY
-Additive Haar Measure `μ`**, for ALL measurable `f, g, h : E → ℝ≥0∞` and ALL `lam ∈ Ioo 0 1`. -/
+Additive Haar Measure `μ`**, for ALL measurable `f, g, h : E → ℝ≥0∞` and ALL `lam ∈ Ioo 0 1`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (General Prékopa–Leindler inequality)"]
 theorem prekopa_leindler {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -735,7 +737,7 @@ theorem prekopa_leindler {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- **Multiplicative Brunn–Minkowski Inequality** on ANY finite-dimensional real normed space
 `E` and ANY additive Haar measure `μ` — holds for ALL measurable `A, B : Set E` (even empty!)
-with ZERO sum-set measurability hypothesis! -/
+with ZERO sum-set measurability hypothesis! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Multiplicative Brunn–Minkowski inequality)"]
 theorem brunn_minkowski_mul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -835,7 +837,7 @@ theorem brunn_minkowski_mul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
 
 /-- **Additive Brunn–Minkowski Inequality** on ANY nontrivial finite-dimensional real normed
 space `E` and ANY additive Haar measure `μ` — holds for ALL nonempty measurable `A, B : Set E`
-(including `μ = 0`, `μ = ⊤`, and non-Borel `A + B`!). -/
+(including `μ = 0`, `μ = ⊤`, and non-Borel `A + B`!). Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Additive Brunn–Minkowski inequality)"]
 theorem brunn_minkowski_add {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -956,7 +958,8 @@ theorem brunn_minkowski_add {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
 
 /-- **Sharp Minkowski Isoperimetric Lower Bound (all `ε > 0`)** on ANY nontrivial
 finite-dimensional real normed space `E` and ANY additive Haar measure `μ`:
-`d * μ (Metric.ball 0 1) ^ (1 / d) * μ A ^ ((d - 1) / d) ≤ (μ (A + Metric.ball 0 ε) - μ A) / ε`. -/
+`d * μ (Metric.ball 0 1) ^ (1 / d) * μ A ^ ((d - 1) / d) ≤ (μ (A + Metric.ball 0 ε) - μ A) / ε`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Isoperimetric inequality via Brunn–Minkowski)"]
 theorem minkowski_isoperimetric_lower_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -1027,7 +1030,7 @@ theorem minkowski_isoperimetric_lower_bound {E : Type*} [NormedAddCommGroup E] [
 
 /-- **Sharp Minkowski Content Isoperimetric Inequality (`liminf_{ε → 0⁺}`)** for ANY nonempty
 measurable finite-measure set `A : Set E` in ANY nontrivial finite-dimensional real normed space
-`E` with ANY additive Haar measure `μ`! -/
+`E` with ANY additive Haar measure `μ`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Minkowski content isoperimetric inequality)"]
 theorem minkowski_content_isoperimetric {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -1045,8 +1048,10 @@ theorem minkowski_content_isoperimetric {E : Type*} [NormedAddCommGroup E] [Norm
 
 /-- **Prékopa's Theorem (Marginal Log-Concavity)**: if `φ : E × F → ℝ≥0∞` is measurable and
 log-concave on `E × F` (`E, F` arbitrary finite-dimensional real normed spaces with arbitrary
-additive Haar measures `μ, ν`), then `x ↦ ∫⁻ y, φ (x, y) ∂ν` is log-concave on `E`! -/
-@[main_result, cite brezis2011 "Chapter 4 (Prékopa marginal log-concavity theorem)"]
+additive Haar measures `μ, ν`), then `x ↦ ∫⁻ y, φ (x, y) ∂ν` is log-concave on `E`!
+Ref: [brezis2011]. -/
+@[main_result, cite brezis2011 "Chapter 4 (Prékopa marginal log-concavity theorem)",
+  nolint unusedArguments]
 theorem prekopa_marginal_logConcave {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]

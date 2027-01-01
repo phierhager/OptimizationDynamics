@@ -68,7 +68,8 @@ variable {H W Z : Type*}
 /-- **Exact Willems dissipation identity** for the continuous-time Bounded Real Lemma:
 for symmetric `P`, `γ > 0`, and state dynamics `x' = A x + B w`, `z = C x`,
 `d/dt ⟪x, P x⟫ + ‖z‖² - γ² ‖w‖² =
-  (2 ⟪A x, P x⟫ + ‖C x‖² + γ⁻² ‖B* (P x)‖²) - ‖γ w - γ⁻¹ B* (P x)‖²`. -/
+  (2 ⟪A x, P x⟫ + ‖C x‖² + γ⁻² ‖B* (P x)‖²) - ‖γ w - γ⁻¹ B* (P x)‖²`.
+Adapted from [willems1972]; differs from the cited statement in formalization scope. -/
 @[main_result, cite willems1972 "Section 3" (relation := adapted)]
 theorem brl_dissipation_identity {A : H →L[ℝ] H} {B : W →L[ℝ] H} {C : H →L[ℝ] Z}
     {P : H →L[ℝ] H} (hPsym : ∀ x y : H, ⟪P x, y⟫_ℝ = ⟪x, P y⟫_ℝ)
@@ -96,7 +97,8 @@ theorem brl_dissipation_identity {A : H →L[ℝ] H} {B : W →L[ℝ] H} {C : H 
 /-- **Continuous-time Bounded Real Lemma (`L²`-gain bound)**:
 if symmetric `P ≽ 0` satisfies the BRL Riccati inequality
 `2 ⟪A x, P x⟫ + ‖C x‖² + γ⁻² ‖B* (P x)‖² ≤ 0`, then for `x(0) = 0` and every `T ≥ 0`,
-`∫₀ᵀ ‖C (x t)‖² dt ≤ γ² ∫₀ᵀ ‖w t‖² dt`. -/
+`∫₀ᵀ ‖C (x t)‖² dt ≤ γ² ∫₀ᵀ ‖w t‖² dt`.
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 12, Lemma 12.2" (relation := adapted)]
 theorem brl_L2_gain_bound {A : H →L[ℝ] H} {B : W →L[ℝ] H} {C : H →L[ℝ] Z}
     {P : H →L[ℝ] H} (hPsym : ∀ x y : H, ⟪P x, y⟫_ℝ = ⟪x, P y⟫_ℝ)
@@ -172,7 +174,8 @@ theorem brl_L2_gain_bound {A : H →L[ℝ] H} {B : W →L[ℝ] H} {C : H →L[�
 /-- **Frequency-domain Bounded Real Lemma bound** (`‖G(i ω)‖ ≤ γ` for every `ω ∈ ℝ`):
 for any harmonic steady state `-ω x_i = A x_r + B w_r`, `ω x_r = A x_i + B w_i`,
 symmetry of `P` cancels the storage term identically, yielding
-`‖C x_r‖² + ‖C x_i‖² ≤ γ² (‖w_r‖² + ‖w_i‖²)`. -/
+`‖C x_r‖² + ‖C x_i‖² ≤ γ² (‖w_r‖² + ‖w_i‖²)`.
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 12" (relation := adapted)]
 theorem brl_frequency_domain_bound {A : H →L[ℝ] H} {B : W →L[ℝ] H} {C : H →L[ℝ] Z}
     {P : H →L[ℝ] H} (hPsym : ∀ x y : H, ⟪P x, y⟫_ℝ = ⟪x, P y⟫_ℝ)
@@ -208,7 +211,8 @@ section SmallGainAndDGKF
 
 /-- **Continuous-time `H_∞` Small-Gain Theorem**:
 for any feedback interconnection with `‖z₁‖ ≤ γ₁ (‖w₁‖ + ‖z₂‖)`, `‖z₂‖ ≤ γ₂ (‖w₂‖ + ‖z₁‖)`
-and `γ₁ * γ₂ < 1`, proves the exact closed-loop `L²`-gain bounds. -/
+and `γ₁ * γ₂ < 1`, proves the exact closed-loop `L²`-gain bounds.
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 9, Theorem 9.1" (relation := adapted)]
 theorem small_gain_L2_bound {γ₁ γ₂ nz₁ nz₂ nw₁ nw₂ : ℝ}
     (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hprod : γ₁ * γ₂ < 1)
@@ -242,7 +246,8 @@ variable {H W U Z : Type*}
 given symmetric `P` solving the exact DGKF `X_∞` Riccati equation
 `2 ⟪A x, P x⟫ + ‖C₁ x‖² + γ⁻² ‖B₁* (P x)‖² - ‖B₂* (P x)‖² = 0`,
 for `x' = A x + B₁ w + B₂ u`:
-`d/dt ⟪x, P x⟫ + ‖C₁ x‖² + ‖u‖² - γ² ‖w‖² = ‖u + B₂* (P x)‖² - γ² ‖w - γ⁻² B₁* (P x)‖²`. -/
+`d/dt ⟪x, P x⟫ + ‖C₁ x‖² + ‖u‖² - γ² ‖w‖² = ‖u + B₂* (P x)‖² - γ² ‖w - γ⁻² B₁* (P x)‖²`.
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 16, Theorem 16.5" (relation := adapted)]
 theorem dgkf_saddle_point_identity
     {A : H →L[ℝ] H} {B₁ : W →L[ℝ] H} {B₂ : U →L[ℝ] H} {C₁ : H →L[ℝ] Z}
@@ -306,7 +311,8 @@ section ScalarBenchmarkAndCounterexamples
 
 /-- **Exact scalar Bounded Real Lemma threshold**: for `x' = a x + w`, `z = x` with `a < 0`
 and `γ > 0`, a nonnegative solution `P ≥ 0` to `2 a P + 1 + γ⁻² P² ≤ 0` exists **if and only if**
-`1 / |a| ≤ γ` (exact `H_∞` norm `‖G‖_∞ = 1 / |a|`). -/
+`1 / |a| ≤ γ` (exact `H_∞` norm `‖G‖_∞ = 1 / |a|`).
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 12" (relation := adapted)]
 theorem scalar_brl_riccati_iff {a γ : ℝ} (ha : a < 0) (hγ : 0 < γ) :
     (∃ P : ℝ, 0 ≤ P ∧ 2 * a * P + 1 + γ⁻¹ ^ 2 * P ^ 2 ≤ 0) ↔ 1 / |a| ≤ γ := by
@@ -360,7 +366,8 @@ theorem scalar_brl_riccati_iff {a γ : ℝ} (ha : a < 0) (hγ : 0 < γ) :
       linarith
 
 /-- **Exact scalar frequency-domain norm** `1 / (a² + ω²) ≤ 1 / a²` (equality at `ω = 0`),
-and **strict DC-disturbance violation** for every `γ < 1 / |a|`. -/
+and **strict DC-disturbance violation** for every `γ < 1 / |a|`.
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 12" (relation := adapted)]
 theorem scalar_hinf_freq_and_dc_violation {a γ : ℝ} (ha : a < 0) (hγ0 : 0 ≤ γ)
     (hγ_lt : γ < 1 / |a|) :

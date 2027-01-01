@@ -108,7 +108,7 @@ theorem hugoniotDensity_pos {γ ρ_k p_k p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ_k
 /-- **Sharp Rankine–Hugoniot density compression limit**:
 for ALL `γ > 1, ρ_k > 0, p_k > 0, p > p_k`:
 **`ρ_k < ρ_shock < ((γ + 1) / (γ - 1)) * ρ_k`** (max factor `6` for air `γ = 7/5`,
-`4` for monatomic gas `γ = 5/3`!). -/
+`4` for monatomic gas `γ = 5/3`!). Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Hugoniot density compression bound)"]
 theorem hugoniotDensity_bounds {γ ρ_k p_k p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ_k)
     (hpk : 0 < p_k) (hlt : p_k < p) :
@@ -144,7 +144,8 @@ theorem hugoniotDensity_bounds {γ ρ_k p_k p : ℝ} (hγ : 1 < γ) (hρ : 0 < �
 /-! ### Part 2: All 3 conservative Rankine–Hugoniot jump equations -/
 
 /-- **All 3 conservative Rankine–Hugoniot jump equations** (mass, momentum, total energy)
-for 1-shocks (`sgn = -1`, `u* = u_k - f_S(p)`) and 3-shocks (`sgn = 1`, `u* = u_k + f_S(p)`). -/
+for 1-shocks (`sgn = -1`, `u* = u_k - f_S(p)`) and 3-shocks (`sgn = 1`, `u* = u_k + f_S(p)`).
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Conservative Euler Rankine–Hugoniot equations)"]
 theorem euler_shock_rh_all3 {γ ρ_k u_k p_k p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ_k)
     (hpk : 0 < p_k) (hlt : p_k < p) :
@@ -299,7 +300,7 @@ theorem entropyLogFunc_one (γ : ℝ) : entropyLogFunc γ 1 = 0 := by
   unfold entropyLogFunc; simp [mul_one, add_comm]
 
 /-- **Miraculous exact derivative identity** (proves the Second Law for ALL `γ > 1`!):
-**`h'(r) = μ * (r - 1)² / (r * (μ * r + 1) * (r + μ))`**! -/
+**`h'(r) = μ * (r - 1)² / (r * (μ * r + 1) * (r + μ))`**! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Exact entropy-jump derivative identity)"]
 theorem entropyLogFunc_hasDerivAt {γ r : ℝ} (hγ : 1 < γ) (hr : 0 < r) :
     let μ := hugoniotMu γ
@@ -330,7 +331,7 @@ theorem entropyLogFunc_hasDerivAt {γ r : ℝ} (hγ : 1 < γ) (hr : 0 < r) :
 
 /-- **Exact Second Law of Thermodynamics across every compressive Euler shock**
 (`γ > 1, ρ_k > 0, p_k > 0, p > p_k`):
-**`p_k / ρ_k^γ < p / ρ_shock^γ`** (physical entropy strictly increases!). -/
+**`p_k / ρ_k^γ < p / ρ_shock^γ`** (physical entropy strictly increases!). Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Second Law across compressive Euler shocks)"]
 theorem euler_second_law_compression {γ ρ_k p_k p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ_k)
     (hpk : 0 < p_k) (hlt : p_k < p) :
@@ -375,7 +376,7 @@ theorem euler_second_law_compression {γ ρ_k p_k p : ℝ} (hγ : 1 < γ) (hρ :
   exact hexp
 
 /-- **Strict Second-Law violation across unphysical expansion shocks** (`0 < p < p_k`):
-**`p / ρ_shock^γ < p_k / ρ_k^γ`**! -/
+**`p / ρ_shock^γ < p_k / ρ_k^γ`**! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Second Law rejects expansion shocks)"]
 theorem euler_second_law_expansion_violates {γ ρ_k p_k p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ_k)
     (hpk : 0 < p_k) (hp : 0 < p) (hlt : p < p_k) :
@@ -420,7 +421,7 @@ theorem euler_second_law_expansion_violates {γ ρ_k p_k p : ℝ} (hγ : 1 < γ)
 /-! ### Part 4: Exact Lax supersonic-upstream / subsonic-downstream entropy inequalities -/
 
 /-- **Exact Lax entropy inequalities for 1-shocks** (`γ > 1, ρ_L > 0, p* > p_L > 0`):
-**`λ₁(U*) < S₁ < λ₁(U_L)`** (supersonic upstream, subsonic downstream!). -/
+**`λ₁(U*) < S₁ < λ₁(U_L)`** (supersonic upstream, subsonic downstream!). Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Lax entropy inequalities for Euler 1-shocks)"]
 theorem euler_lax_1_shock {γ ρ_L u_L p_L p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ_L)
     (hpL : 0 < p_L) (hlt : p_L < p) :

@@ -74,7 +74,8 @@ def kalmanGain {n m : Type*} [Fintype n] [Fintype m]
 
 /-- **Exact matrix Riccati completion-of-squares identity:**
 for symmetric `P`, `R`, `R_inv` with `R_inv * R = 1` and `R * R_inv = 1`, and ANY gain `L`:
-`filterCovRHS A C Q R L P = riccatiRHS A C Q R_inv P + (L - K) * R * (L - K)ᵀ`. -/
+`filterCovRHS A C Q R L P = riccatiRHS A C Q R_inv P + (L - K) * R * (L - K)ᵀ`.
+Adapted from [kalman1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kalman1961
   "Matrix Riccati completion-of-squares identity for the Kalman–Bucy filter"
   (relation := adapted)]
@@ -110,7 +111,8 @@ theorem matrix_riccati_completion_of_squares {n m : Type*} [Fintype n] [Fintype 
 
 /-- **Exact forced Lyapunov difference identity** for `Δ := P_L - P`:
 `filterCovRHS A C Q R L P_L - riccatiRHS A C Q R_inv P =
-  (A - L * C) * Δ + Δ * (A - L * C)ᵀ + (L - K) * R * (L - K)ᵀ`. -/
+  (A - L * C) * Δ + Δ * (A - L * C)ᵀ + (L - K) * R * (L - K)ᵀ`.
+Adapted from [kalman1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kalman1961
   "Exact Lyapunov-difference identity for excess error covariance P_L - P"
   (relation := adapted)]
@@ -138,7 +140,8 @@ theorem matrix_lyapunov_diff_identity {n m : Type*} [Fintype n] [Fintype m]
         rw [hsub, hcomp]; abel
 
 /-- **Uniqueness of the Kalman gain trace minimizer:**
-for positive-definite `R ≻ 0`, `trace ((L - K) * R * (L - K)ᵀ) ≥ 0` with equality iff `L = K`. -/
+for positive-definite `R ≻ 0`, `trace ((L - K) * R * (L - K)ᵀ) ≥ 0` with equality iff `L = K`.
+Adapted from [kalman1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kalman1961
   "Trace-optimality and uniqueness of the Kalman–Bucy gain K = P Cᵀ R⁻¹"
   (relation := adapted)]
@@ -234,7 +237,8 @@ theorem kbSteadyRoot_pos {a c q r : ℝ} (hc : c ≠ 0) (hq : 0 < q) (hr : 0 < r
     linarith [neg_abs_le (a * r)]
   exact div_pos hnum (sq_pos_of_ne_zero hc)
 
-/-- **Exact algebraic Riccati root verification:** `2 a p_∞ + q - c² p_∞² / r = 0`. -/
+/-- **Exact algebraic Riccati root verification:** `2 a p_∞ + q - c² p_∞² / r = 0`.
+Adapted from [kalman1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kalman1961
   "Exact positive root of the scalar continuous-time Kalman–Bucy Riccati equation"
   (relation := adapted)]
@@ -250,7 +254,8 @@ theorem kbSteadyRoot_solves_care {a c q r : ℝ} (hc : c ≠ 0) (hq : 0 ≤ q) (
   nlinarith [hsq]
 
 /-- **Exact closed-loop stability** (strictly negative even when signal `a > 0` is unstable!):
-`a - c² p_∞ / r = -√(a² + q c² / r) < 0`. -/
+`a - c² p_∞ / r = -√(a² + q c² / r) < 0`.
+Adapted from [kalman1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kalman1961
   "Strict closed-loop stability of the steady-state Kalman–Bucy filter"
   (relation := adapted)]
@@ -273,7 +278,8 @@ theorem kbClosedLoopRate_exact {a c q r : ℝ} (hc : c ≠ 0) (hq : 0 < q) (hr :
 
 /-- **Global exponential convergence** to `p_∞` for ALL nonnegative trajectories `p(t) ≥ 0`:
 with strictly positive global rate `γ := √(a² + q c² / r) - a > 0`,
-`|p(t) - p_∞| ≤ |p(0) - p_∞| * exp(-γ * t)` for all `t ≥ 0`! -/
+`|p(t) - p_∞| ≤ |p(0) - p_∞| * exp(-γ * t)` for all `t ≥ 0`!
+Adapted from [kalman1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kalman1961
   "Global exponential convergence of the scalar Kalman–Bucy Riccati ODE"
   (relation := adapted)]
@@ -375,7 +381,8 @@ theorem kalman_innovation_orthogonality {a c p q r k l : ℝ} (hr : 0 < r) :
 /-! ### 4. Sharp counterexample: unobservable unstable signal (`c = 0, a > 0`) blows up -/
 
 /-- **Exact closed-form solution for an unobservable signal (`c = 0, a > 0`):**
-`p(t) = exp(2 a t) * (p₀ + q / (2 a)) - q / (2 a)` solves `p' = 2 a p + q` with `p(0) = p₀`. -/
+`p(t) = exp(2 a t) * (p₀ + q / (2 a)) - q / (2 a)` solves `p' = 2 a p + q` with `p(0) = p₀`.
+Adapted from [kalman1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kalman1961
   "Exact unbounded error variance for an unobservable unstable signal (c = 0, a > 0)"
   (relation := adapted)]

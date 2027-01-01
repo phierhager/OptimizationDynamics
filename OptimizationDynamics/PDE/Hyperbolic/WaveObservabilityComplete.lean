@@ -100,7 +100,8 @@ on every face `x_i ∈ {a_i, b_i}`, **automatically proves**:
 3. Exact Lions–Komornik cross-term bound `|X(t)| ≤ R * E(0)` (zero Poincaré constant!);
 4. Exact Komornik–Zuazua boundary observability inequality
    `2 (T - 2 R) E(0) ≤ R * ∑_i ∫₀ᵀ ∫_{Q_i} [1_{b_i > x₀_i} (∂_i u(b_i))² +
-     1_{x₀_i > a_i} (∂_i u(a_i))²] dy dt`! -/
+     1_{x₀_i > a_i} (∂_i u(a_i))²] dy dt`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem wave_observability_box_complete {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ} {T R : ℝ}
     (hab : ∀ i : Fin (n + 1), a i ≤ b i) (hT : 0 ≤ T) (hR : 0 < R)

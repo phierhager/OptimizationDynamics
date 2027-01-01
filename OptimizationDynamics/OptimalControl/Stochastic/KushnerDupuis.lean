@@ -78,7 +78,8 @@ private lemma max_add_max_neg (b : ℝ) : max b 0 + max (-b) 0 = |b| := by
 
 /-- **Unconditional probability validity:** for ALL `h > 0` and ANY `b, σ : ℝ` with
 `σ² + h |b| ≤ Q_max` (`Q_max > 0`), `(p_+, p_-, p_0)` is a genuine probability distribution
-with **zero** mesh-Péclet restriction. -/
+with **zero** mesh-Péclet restriction.
+Adapted from [kushner2003]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kushner2003
   "Chapter 4 (Unconditional positivity of Kushner–Dupuis upwind transition probabilities)"
   (relation := adapted)]
@@ -104,7 +105,8 @@ theorem kd_prob_valid {h Qmax b σ : ℝ} (hh : 0 < h) (hQ : 0 < Qmax)
 
 /-! ### 2. Exact Kushner–Dupuis local consistency (Ch. 4.1) -/
 
-/-- **Exact first-moment consistency:** `E[ΔX] = (p_+ - p_-) * h = b * Δt`. -/
+/-- **Exact first-moment consistency:** `E[ΔX] = (p_+ - p_-) * h = b * Δt`.
+Adapted from [kushner2003]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kushner2003
   "Section 4.1 (Exact first-moment local consistency)" (relation := adapted)]
 theorem kd_first_moment_exact {h Qmax b σ : ℝ} :
@@ -115,7 +117,8 @@ theorem kd_first_moment_exact {h Qmax b σ : ℝ} :
   ring
 
 /-- **Exact second-moment consistency:**
-`E[(ΔX)²] = (p_+ + p_-) * h² = (σ² + h |b|) * Δt` (artificial viscosity `h |b| = O(h)`). -/
+`E[(ΔX)²] = (p_+ + p_-) * h² = (σ² + h |b|) * Δt` (artificial viscosity `h |b| = O(h)`).
+Adapted from [kushner2003]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kushner2003
   "Section 4.1 (Exact second-moment consistency with O(h) numerical viscosity)"
   (relation := adapted)]
@@ -129,7 +132,8 @@ theorem kd_second_moment_exact {h Qmax b σ : ℝ} :
 
 /-- **Exact `O(h)` infinitesimal generator consistency** on `C³` test functions:
 `|(E[φ(x + ΔX) - φ(x)] / Δt) - (b φ'(x) + ½ σ² φ''(x))| ≤
-  (h * |b| / 2) * |φ''(x)| + (h / 6) * (σ² + h * |b|) * M₃`. -/
+  (h * |b| / 2) * |φ''(x)| + (h / 6) * (σ² + h * |b|) * M₃`.
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite barlessouganidis1991
   "O(h) consistency of the Kushner–Dupuis upwind finite-difference generator"
   (relation := adapted)]
@@ -208,7 +212,8 @@ def kdBellmanFin {m : ℕ} [NeZero m] (h Qmax ρ : ℝ)
     r x u * kdTimeStep h Qmax +
       Real.exp (-ρ * kdTimeStep h Qmax) * kdExpect h Qmax (b x u) (σ x u) V x
 
-/-- **Exact monotonicity** of the discrete Kushner–Dupuis Bellman operator (all `h > 0`!). -/
+/-- **Exact monotonicity** of the discrete Kushner–Dupuis Bellman operator (all `h > 0`!).
+Adapted from [barlessouganidis1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite barlessouganidis1991
   "Monotonicity of the Kushner–Dupuis upwind discrete Bellman operator" (relation := adapted)]
 theorem kdBellmanFin_mono {m : ℕ} [NeZero m] {h Qmax ρ : ℝ}
@@ -227,7 +232,8 @@ theorem kdBellmanFin_mono {m : ℕ} [NeZero m] {h Qmax ρ : ℝ}
     Real.exp (-ρ * kdTimeStep h Qmax) * kdExpect h Qmax (b x v) (σ x v) W x) (Finset.mem_univ u)
 
 /-- **Exact `ℓ^∞` contraction** of the discrete Bellman operator with discount factor
-`exp(-ρ * Δt) < 1` (for all `ρ > 0, h > 0, Q_max > 0`). -/
+`exp(-ρ * Δt) < 1` (for all `ρ > 0, h > 0, Q_max > 0`).
+Adapted from [kushner2003]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kushner2003
   "Chapter 4 (Strict sup-norm contraction of the discounted Kushner–Dupuis Bellman operator)"
   (relation := adapted)]
@@ -307,7 +313,8 @@ def cdProbMinus (h Qmax b σ : ℝ) : ℝ := (σ ^ 2 / 2 - h * b / 2) / Qmax
 /-- **Sharp cell-Péclet counterexample (`Pe = h * b / σ² > 1`):**
 Whenever `b > 0`, `σ ≠ 0`, `Q_max > 0`, and `h * b / σ² > 1`, the naive central-difference
 scheme yields a **strictly negative** transition probability `p_-^{CD} < 0` (destroying
-monotonicity!), while the Kushner–Dupuis upwind probability remains **strictly positive**! -/
+monotonicity!), while the Kushner–Dupuis upwind probability remains **strictly positive**!
+Adapted from [kushner2003]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kushner2003
   "Section 4.1 (Failure of central-difference positivity at cell Péclet number Pe > 1)"
   (relation := adapted)]

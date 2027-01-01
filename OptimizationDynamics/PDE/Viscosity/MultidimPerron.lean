@@ -532,7 +532,8 @@ theorem isSubsolutionOn_of_recovery (F : H → ℝ → H → ℝ) (Q : Set (ℝ 
   rwa [hψt_at, hψx_at] at hle
 
 /-- **The upper semicontinuous envelope of a supremum of viscosity subsolutions is a viscosity
-subsolution** (Crandall–Ishii–Lions Lemma 4.2, lifted to arbitrary inner-product spaces `H`). -/
+subsolution** (Crandall–Ishii–Lions Lemma 4.2, lifted to arbitrary inner-product spaces `H`).
+Ref: [crandallishii1992]. -/
 @[main_result, cite crandallishii1992 "Lemma 4.2, upper envelope of subsolutions"
   (relation := specializes)]
 theorem uscEnvelope_sSup_isSubsolutionOn (F : H → ℝ → H → ℝ) (Q : Set (ℝ × H))
@@ -595,7 +596,8 @@ Given bounded sub- and supersolutions `u₀ ≤ v₀` on `Q` (with `u₀` upper 
 `u(t, x) = sSup {w(t, x) | IsSubsolutionOn F Q J X (uscEnv Q w) ∧ u₀ ≤ w ≤ v₀}` satisfies:
 1. `u₀ ≤ u ≤ v₀` pointwise on `Q`,
 2. `uscEnv Q u` is a viscosity subsolution on `Q`,
-3. `lscEnv Q u` is a viscosity supersolution on `Q` (proved via Perron's local bump). -/
+3. `lscEnv Q u` is a viscosity supersolution on `Q` (proved via Perron's local bump).
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "Theorem 4.1, Perron's method" (relation := adapted)]
 theorem perron_exists_solution (F : H → ℝ → H → ℝ) (Q : Set (ℝ × H))
     (J : Set ℝ) (X : Set H) (A B : ℝ)

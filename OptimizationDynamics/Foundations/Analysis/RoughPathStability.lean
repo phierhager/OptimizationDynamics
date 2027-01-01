@@ -399,7 +399,7 @@ for two rough paths `𝐗₁, 𝐗₂` and controlled paths `(Y₁, Y₁')`, `(Y
   (‖Y₁ s - Y₂ s‖ * C_X₁ + ‖Y₂ s‖ * Δ_X) * (t - s)^γ +
   (‖Y₁' s - Y₂' s‖ * C_𝕏₁ + ‖Y₂' s‖ * Δ_𝕏) * (t - s)^(2γ) +
   ((Δ_R * C_X₁ + C_R₂ * Δ_X + Δ_Y' * C_𝕏₁ + C_Y'₂ * Δ_𝕏) / (1 - 2^(1 - 3γ))) * (t - s)^(3γ).
-``` -/
+``` Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Itô–Lyons continuity of rough integration"
   (relation := adapted)]
 theorem ito_lyons_roughIntegral_lip [CompleteSpace W]
@@ -541,7 +541,8 @@ private theorem foldl_step2Mul {n : ℕ} (init : Step2 n) (vs : List (Fin n → 
       step2One_mul, step2Mul_assoc]
 
 /-- **Chen's Identity for the Level-2 Signature of Piecewise-Linear Paths:**
-`S^{(2)}(γ₁ * γ₂) = S^{(2)}(γ₁) ⊗ S^{(2)}(γ₂)`! -/
+`S^{(2)}(γ₁ * γ₂) = S^{(2)}(γ₁) ⊗ S^{(2)}(γ₂)`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Chen's identity for iterated path integrals"
   (relation := adapted)]
 theorem pathSig2_append {n : ℕ} (γ₁ γ₂ : List (Fin n → ℝ)) :
@@ -572,7 +573,8 @@ theorem IsGroupLike2.mul {n : ℕ} {A B : Step2 n}
 
 /-- **Geometric Shuffle Identity for Piecewise-Linear Signatures:**
 for EVERY piecewise-linear path `γ` in `ℝⁿ`, its level-2 signature satisfies `S⁰ = 1` and
-`S^{(i,j)}(γ) + S^{(j,i)}(γ) = S^{(i)}(γ) * S^{(j)}(γ)` for all `i, j : Fin n`! -/
+`S^{(i,j)}(γ) + S^{(j,i)}(γ) = S^{(i)}(γ) * S^{(j)}(γ)` for all `i, j : Fin n`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Shuffle identity for geometric signatures"
   (relation := adapted)]
 theorem pathSig2_shuffle {n : ℕ} (γ : List (Fin n → ℝ)) : IsGroupLike2 (pathSig2 γ) := by

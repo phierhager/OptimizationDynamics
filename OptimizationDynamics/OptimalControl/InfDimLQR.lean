@@ -74,7 +74,7 @@ private lemma c0_op_zero_apply (T : C0Semigroup ℝ H) (x : H) : T.op 0 x = x :=
 /-- **Datko–Pazy theorem for arbitrary `C₀`-semigroups** (Pazy Ch. 4, Thm. 4.1):
 on any real Hilbert space `H` (without assuming a bounded generator), if every orbit of
 `T : C0Semigroup ℝ H` is uniformly square-integrable (`∫₀^τ ‖T(t) x‖² dt ≤ C_d ‖x‖²` for all
-`τ ≥ 0`, `x ∈ H`), then `T` is uniformly exponentially stable. -/
+`τ ≥ 0`, `x ∈ H`), then `T` is uniformly exponentially stable. Ref: [pazy1983]. -/
 @[main_result, cite pazy1983 "Chapter 4, Theorem 4.1"]
 theorem datko_pazy_c0Semigroup (T : C0Semigroup ℝ H) {C_d : ℝ} (hCd : 0 < C_d)
     (hl2 : ∀ (x : H) (τ : ℝ), 0 ≤ τ →
@@ -286,7 +286,8 @@ given a free-state-to-cost map `Ψ : H →L[ℝ] Z`, a forced-control-to-cost ma
 2. A bounded self-adjoint PSD Riccati operator `P : H →L[ℝ] H`;
 3. The exact completing-the-square identity
    `J(x₀, u) = ⟪x₀, P x₀⟫ + ⟪u - K_opt x₀, G (u - K_opt x₀)⟫`
-   for all `x₀ : H` and `u : U` (where `G = R + Φ† Φ`). -/
+   for all `x₀ : H` and `u : U` (where `G = R + Φ† Φ`).
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem hilbert_lq_completion_of_squares
     {Z : Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [CompleteSpace Z]
@@ -418,7 +419,8 @@ theorem hilbert_lq_completion_of_squares
 symmetric PSD finite-horizon Riccati operators `P(t) : H →L[ℝ] H` that is monotone in `t`
 and uniformly bounded under optimizability (`⟪x, P(t) x⟫ ≤ C ‖x‖²`), there exists a unique
 minimal PSD self-adjoint operator `P_∞ : H →L[ℝ] H` such that `P(t) x → P_∞ x` strongly
-for every `x ∈ H`. -/
+for every `x ∈ H`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem lqr_infinite_horizon_riccati_vigier {P : ℝ → H →L[ℝ] H}
     (hpsd : ∀ t ≥ 0, IsPSD (P t))
@@ -435,7 +437,8 @@ theorem lqr_infinite_horizon_riccati_vigier {P : ℝ → H →L[ℝ] H}
 /-- **Weak / domain Algebraic Riccati Equation on `D(A) × D(A)`** derived by differentiating
 the dynamic-programming identity along orbits of a `C₀`-semigroup `T : C0Semigroup ℝ H`:
 for all `x, y ∈ T.generatorDomain`,
-`⟪A x, P y⟫ + ⟪P x, A y⟫ - ⟪B† P x, R_inv (B† P y)⟫ + ⟪C x, C y⟫ = 0`. -/
+`⟪A x, P y⟫ + ⟪P x, A y⟫ - ⟪B† P x, R_inv (B† P y)⟫ + ⟪C x, C y⟫ = 0`.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II" (relation := adapted)]
 theorem lqr_weak_are_of_dpp (sys : InfDimLTISystem H U Y)
     (P : H →L[ℝ] H) (hP_sa : IsSelfAdjoint P) (R_inv : U →L[ℝ] U)
@@ -547,7 +550,7 @@ omit [CompleteSpace Y] in
 if a closed-loop `C₀`-semigroup `T_cl` has finite output energy
 `∫₀^τ ‖C (T_cl(t) x)‖² dt ≤ ⟪x, P x⟫` (from the LQR cost bound) and satisfies exact
 observability `c² ‖x‖² ≤ ∫₀^{τ₀} ‖C (T_cl(t) x)‖² dt`, then `T_cl` is uniformly exponentially
-stable on `H`. -/
+stable on `H`. Ref: [pazy1983]. -/
 @[main_result, cite pazy1983 "Chapter 4, Theorem 4.1"]
 theorem lqr_closed_loop_exp_stable (T_cl : C0Semigroup ℝ H) (C_obs : H →L[ℝ] Y)
     (P : H →L[ℝ] H) {c τ₀ : ℝ} (hc : 0 < c) (hτ₀ : 0 < τ₀)

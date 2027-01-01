@@ -199,7 +199,8 @@ the first-order VI `DJ(u*)(v - u*) ≥ 0`, `fderiv ℝ J` is Fréchet differenti
 derivative `Hess` splitting as `Hess h h = reg * ‖h‖² + Q h` (`reg > 0`, `Q 0 = 0`, `Q` weakly
 sequentially continuous on the closed unit ball), and `0 < Hess h h` for every nonzero
 `h ∈ criticalCone K u* (fderiv ℝ J u*)`, then there exist `ρ > 0` and `δ > 0` such that
-`J u - J u* ≥ (δ / 4) * ‖u - u*‖²` for all `u ∈ K` with `‖u - u*‖ < ρ`. -/
+`J u - J u* ≥ (δ / 4) * ‖u - u*‖²` for all `u ∈ K` with `‖u - u*‖ < ρ`.
+Adapted from [bonnans2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bonnans2000 "Theorem 3.45" (relation := adapted)]
 theorem legendre_quadratic_growth_of_critical_cone
     {J : U → ℝ} {Hess : U →L[ℝ] StrongDual ℝ U} {Q : U → ℝ} {reg : ℝ}
@@ -628,7 +629,8 @@ for any `φ ∈ C²(ℝ)` with `φ' ≥ 0`, Tikhonov parameter `reg > 0`, convex
 and stationary point `u* ∈ K` satisfying the first-order adjoint VI and strict positivity
 `0 < semilinear1DReducedHessian ... u* h h` for every nonzero
 `h ∈ criticalCone K u* (fderiv ℝ J u*)`, there exist `ρ > 0` and `δ > 0` such that
-`J(u) - J(u*) ≥ (δ / 4) * ‖u - u*‖²` for all `u ∈ K` with `‖u - u*‖ < ρ`. -/
+`J(u) - J(u*) ≥ (δ / 4) * ‖u - u*‖²` for all `u ∈ K` with `‖u - u*‖ < ρ`.
+Adapted from [bonnans2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bonnans2000 "Theorem 3.45" (relation := adapted)]
 theorem semilinear1D_casas_troltzsch_critical_cone_ssc
     (α₀ β₀ κ_c c₀ : ℝ) (hαβ : α₀ < β₀) (hκ : 0 < κ_c) (hc₀ : 0 ≤ c₀)

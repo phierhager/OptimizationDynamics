@@ -453,7 +453,8 @@ lemma backsteppingKernel_diag (lam x : ℝ) : backsteppingKernel lam x x = -(lam
   simp [backsteppingKernel]; ring
 
 /-- **Krstić–Smyshlyaev Goursat PDE theorem**: `backsteppingKernel lam` satisfies
-`k_xx - k_yy = λ k`, `k(x, 0) = 0`, and `k(x, x) = -(λ / 2) x` for all `λ, x, y ∈ ℝ`. -/
+`k_xx - k_yy = λ k`, `k(x, 0) = 0`, and `k(x, x) = -(λ / 2) x` for all `λ, x, y ∈ ℝ`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem backsteppingKernel_solves_goursat (lam x y : ℝ) :
     backsteppingKernel_dxx lam x y - backsteppingKernel_dyy lam x y =
@@ -748,7 +749,8 @@ lemma volterraCLM_pow_norm_le (k : ℝ → ℝ → ℝ)
 
 /-- **Neumann-series invertibility of `I - V_k` on `C([0, 1], ℝ)`**: for any continuous kernel
 `k` bounded by `M ≥ 0` on `[0, 1]²`, `I - V_k` is a continuous linear equivalence with
-`‖(I - V_k)⁻¹‖ ≤ exp M`. -/
+`‖(I - V_k)⁻¹‖ ≤ exp M`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem volterra_one_sub_invertible (k : ℝ → ℝ → ℝ)
     (hk_cont : Continuous (fun p : ℝ × ℝ ↦ k p.1 p.2))
@@ -813,7 +815,8 @@ section BacksteppingPDEAndStability
 if `u` satisfies `u_t = u_xx + λ u` on `[0, 1] × I` with `u(0, t) = 0` and boundary feedback
 control `u(1, t) = ∫ y in 0..1, k(1, y) u(y, t)`, then the Volterra-transformed state
 `w(x, t) = u(x, t) - ∫ y in 0..x, k(x, y) u(y, t)` solves the exact unforced heat equation
-`w_t = w_xx` with homogeneous Dirichlet boundary conditions `w(0, t) = 0` and `w(1, t) = 0`. -/
+`w_t = w_xx` with homogeneous Dirichlet boundary conditions `w(0, t) = 0` and `w(1, t) = 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem backstepping_transforms_reaction_diffusion (lam : ℝ) {u ut ux uxx : ℝ → ℝ → ℝ}
     {t : ℝ}
@@ -1057,7 +1060,8 @@ theorem inverseBacksteppingKernel_solves_goursat (lam x _y : ℝ) :
 /-- **Closed-loop exponential `L²` stabilization** via backstepping: combining the target
 heat-equation decay `heat1D_l2_exp_decay` with any two-sided `L²` equivalence
 `c₁ ∫ u² ≤ ∫ w² ≤ c₂ ∫ u²` (such as from the Volterra Neumann series `I - V_k` and its inverse)
-yields `∫₀¹ u(x, t)² dx ≤ (c₂ / c₁) · exp(-4 t) · ∫₀¹ u(x, 0)² dx` for arbitrary `λ ∈ ℝ`. -/
+yields `∫₀¹ u(x, t)² dx ≤ (c₂ / c₁) · exp(-4 t) · ∫₀¹ u(x, 0)² dx` for arbitrary `λ ∈ ℝ`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem backstepping_closed_loop_exp_stable {u w wx : ℝ → ℝ → ℝ}
     {c₁ c₂ t : ℝ} (hc₁ : 0 < c₁) (ht : 0 ≤ t)
@@ -1091,5 +1095,9 @@ theorem backstepping_closed_loop_exp_stable {u w wx : ℝ → ℝ → ℝ}
     _ = (c₂ / c₁) * Real.exp (-4 * t) * ∫ x in (0 : ℝ)..1, u x 0 ^ 2 := by ring
 
 end BacksteppingPDEAndStability
+
+attribute [nolint defsWithUnderscore]
+  backsteppingKernel_dx backsteppingKernel_dy backsteppingKernel_dxx
+  backsteppingKernel_dyy
 
 end OptimizationDynamics.PDE.Parabolic.Backstepping1D

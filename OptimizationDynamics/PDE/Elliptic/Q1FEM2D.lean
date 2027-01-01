@@ -213,6 +213,7 @@ lemma norm_tensor_box2D_eq (f : Lp ℝ 2 (intervalMeasure (a 0) (b 0)))
   · exact ((Lp.aestronglyMeasurable f).comp_quasiMeasurePreserving (qmp_coord0 a b)).mul
       ((Lp.aestronglyMeasurable g).comp_quasiMeasurePreserving (qmp_coord1 a b))
 
+/-- Tensor-product `L²` inner product factor on a 2D interval. -/
 def l2Tensor2DInner (f : Lp ℝ 2 (intervalMeasure (a 0) (b 0))) :
     Lp ℝ 2 (intervalMeasure (a 1) (b 1)) →ₗ[ℝ] Lp ℝ 2 (boxMeasure a b) where
   toFun g := (memLp_tensor_box2D a b f g).toLp (fun x : BoxSpace 1 ↦ f (x 0) * g (x 1))

@@ -75,7 +75,7 @@ K` with `s = ∑ i, ∑ j, B⁻¹ i j ≠ 0`, `x_B = s⁻¹ • (B⁻¹ᵀ *ᵥ 
 padded strategies `(x, y)` obeying `A *ᵥ y ≤ s⁻¹ • 1` and `x ᵥ* A ≥ s⁻¹ • 1`, `(x, y)` is an
 exact saddle-point Nash equilibrium with value **`v = s⁻¹`**, and on the kernel both sides hold
 with exact equality! -/
-@[main_result, folklore]
+@[main_result, folklore, nolint unusedArguments]
 theorem shapleySnow_value_and_equilibrium {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {k m n : ℕ}
     (B : Matrix (Fin k) (Fin k) K) (hdet : IsUnit B.det)
@@ -129,7 +129,7 @@ theorem shapleySnow_value_and_equilibrium {K : Type*} [Field K] [LinearOrder K]
 if `(xB, yB)` is a mixed-strategy pair on a nonsingular kernel `B` achieving constant payoff
 `v ≠ 0` against every row and column of `B`, then necessarily
 `s = ∑ B⁻¹ = v⁻¹`, `xB i = v * ∑_j B⁻¹ j i`, and `yB j = v * ∑_i B⁻¹ j i`! -/
-@[main_result, folklore]
+@[main_result, folklore, nolint unusedArguments]
 theorem shapleySnow_converse {K : Type*} [Field K] [LinearOrder K] {k : ℕ}
     (B : Matrix (Fin k) (Fin k) K) (hdet : IsUnit B.det)
     {xB yB : Fin k → K} {v : K} (_hv : v ≠ 0)

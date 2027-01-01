@@ -314,9 +314,10 @@ theorem erealOfOn_ne_bot (f : H → ℝ) (s : Set H) (x : H) :
 
 /-- **Resolvent characterization of graphical convergence** for maximal monotone operators on
 arbitrary complete real Hilbert spaces: `Aₙ →G A₀` iff `J_{γ, Aₙ} z → J_{γ, A₀} z` strongly for
-every `z ∈ H` (for any fixed `γ > 0`). -/
+every `z ∈ H` (for any fixed `γ > 0`).
+Adapted from [bauschke2017]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bauschke2017 "Section 23.1, graphical convergence and resolvents"
-  (relation := adapted)]
+  (relation := adapted), nolint unusedArguments]
 theorem graphConverges_iff_resolvent_tendsto [CompleteSpace H]
     {A : ℕ → SetValuedOperator H} {A₀ : SetValuedOperator H}
     {J : ℕ → H → H} {J₀ : H → H} {γ : ℝ} (hγ : 0 < γ)
@@ -474,7 +475,8 @@ private lemma proximalPoint_unique_of_convex {f : H → ℝ} {s : Set H} {γ : �
 (closing the theorem referenced in `MoscoEpiConvergence.lean`): under Mosco convergence
 `erealOfOn (f n) (s n) →M erealOfOn f₀ s₀` and a convergent anchor subgradient sequence
 `uₙ ∈ ∂fₙ(xₙ)` with `xₙ → x₀`, `uₙ → u₀`, `fₙ(xₙ) → f₀(x₀)`, both the Moreau envelopes and the
-resolvent (proximal) points converge strongly for every `γ > 0` and `z ∈ H`. -/
+resolvent (proximal) points converge strongly for every `γ > 0` and `z ∈ H`.
+Adapted from [mosco1969]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mosco1969
   "Theorem 1.13 / Attouch Moreau–Yosida convergence under Mosco convergence"
   (relation := adapted)]
@@ -750,7 +752,8 @@ for proper closed convex functionals `fₙ, f₀` on `H`, Mosco convergence
 `erealOfOn (f n) (s n) →M erealOfOn f₀ s₀` holds **if and only if** the subdifferentials converge
 graphically (`subdifferentialOn (f n) (s n) →G subdifferentialOn f₀ s₀`) AND there exists a
 normalized convergent graph sequence `uₙ ∈ ∂fₙ(xₙ)` with `xₙ → x₀`, `uₙ → u₀`,
-`fₙ(xₙ) → f₀(x₀)`. -/
+`fₙ(xₙ) → f₀(x₀)`.
+Adapted from [mosco1969]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mosco1969
   "Theorem 1.13 / Attouch graphical convergence of convex subdifferentials"
   (relation := adapted)]

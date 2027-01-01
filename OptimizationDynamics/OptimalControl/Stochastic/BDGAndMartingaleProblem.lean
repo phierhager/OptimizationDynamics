@@ -270,7 +270,8 @@ lemma lp_trunc_le_of_weak_type {Ω : Type*} [MeasurableSpace Ω] {μ : Measure �
 
 /-- **Doob's `Lᵖ` maximal inequality (`1 < p < ∞`)** for finite-horizon nonnegative
 submartingales ([karatzasshreve1991], Theorem 1.3.8(iv)):
-`∫ (sup_{k ≤ n} f_k)^p ≤ (p / (p - 1))^p * ∫ (f_n)^p`. -/
+`∫ (sup_{k ≤ n} f_k)^p ≤ (p / (p - 1))^p * ∫ (f_n)^p`.
+Adapted; differs from [karatzasshreve1991] in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 1.3.8(iv) (Doob's Lᵖ maximal inequality)" (relation := adapted)]
 theorem doob_lp_finite {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
@@ -501,7 +502,8 @@ theorem bdg_discrete_p2_isometry {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : M
       simp [discreteQV, Finset.sum_range_succ])
 
 /-- **Discrete-time BDG `p = 2` inequality** (sharp constant `C₂ = 4`):
-`E[(sup_{k ≤ n} |M_k|)²] ≤ 4 E[[M]_n]`. -/
+`E[(sup_{k ≤ n} |M_k|)²] ≤ 4 E[[M]_n]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.28 (Burkholder–Davis–Gundy inequality, p = 2)" (relation := adapted)]
 theorem bdg_discrete_p2 {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
@@ -523,7 +525,8 @@ theorem bdg_discrete_p2 {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω
 Given Doob's `L^{2m}` bound `∫ S^{2m} ≤ (2m / (2m - 1))^{2m} ∫ M^{2m}` and Itô's power-moment
 bound `∫ M^{2m} ≤ m (2m - 1) ∫ S^{2m - 2} A`, Hölder's inequality with conjugate exponents
 `(m / (m - 1), m)` gives the explicit closed-form BDG bound
-`∫ S^{2m} ≤ ((2m / (2m - 1))^{2m} * m (2m - 1))^m * ∫ A^m`. -/
+`∫ S^{2m} ≤ ((2m / (2m - 1))^{2m} * m (2m - 1))^m * ∫ A^m`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.28 (Burkholder–Davis–Gundy inequality, even orders p = 2m)"
   (relation := adapted)]
@@ -621,7 +624,8 @@ theorem bdg_even_moment_of_ito_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Mea
 
 /-- **Continuous-time BDG `p = 2` inequality** for the Wiener Itô integral process
 (`wienerItoIntegralProcess`):
-`∫ (sup_{t ∈ [0, T]} |I_t(Z)|)² ≤ 4 * ∫_{Ioc 0 T × univ} Z²`. -/
+`∫ (sup_{t ∈ [0, T]} |I_t(Z)|)² ≤ 4 * ∫_{Ioc 0 T × univ} Z²`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 3.3.28 (Continuous-time Burkholder–Davis–Gundy inequality, p = 2)"
   (relation := adapted)]
@@ -671,7 +675,8 @@ def SolvesMartingaleProblemAt {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω
 
 /-- **Every Wiener Itô process solves the Stroock–Varadhan martingale problem**
 for `L(φ', φ'')(s, ω) = φ'(X_s(ω)) β(s, ω) + ½ φ''(X_s(ω)) γ(s, ω)²`
-(via `wiener_ito_formula`). -/
+(via `wiener_ito_formula`).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 5.4.6 (Strong Itô solutions solve the Stroock–Varadhan martingale problem)"
   (relation := adapted)]
@@ -716,7 +721,8 @@ theorem wiener_ito_solves_martingale_problem (T : ℝ≥0) (x₀ : ℝ)
 /-- **Constant-coefficient Stroock–Varadhan characteristic function ODE solution:**
 If `g : ℝ → ℂ` satisfies the exact constant-coefficient martingale-problem integral equation
 `g(t) = exp(i ξ x₀) + (i ξ b - ½ ξ² σ²) ∫₀ᵗ g(s) ds` for all `t ≥ 0` and is continuous on
-`[0, ∞)`, then `g(t) = exp(i ξ (x₀ + b t) - ½ ξ² σ² t)` for all `t ≥ 0`. -/
+`[0, ∞)`, then `g(t) = exp(i ξ (x₀ + b t) - ½ ξ² σ² t)` for all `t ≥ 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.4 (Constant-coefficient martingale problem pins down the Gaussian charFun)"
   (relation := adapted)]
@@ -794,7 +800,8 @@ theorem martingale_problem_const_coeff_charFun {g : ℝ → ℂ} {x₀ b σ ξ :
 /-- **Stroock–Varadhan marginal law uniqueness for constant-coefficient diffusions:**
 If the characteristic function of `X_t` under `μ` equals
 `exp(i ξ (x₀ + b t) - ½ ξ² σ² t)` for every `ξ : ℝ`, then the pushforward law `μ.map (X t)`
-equals **`gaussianReal (x₀ + b t) ⟨σ² * t, _⟩`**. -/
+equals **`gaussianReal (x₀ + b t) ⟨σ² * t, _⟩`**.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 5.4.1 / Corollary 5.4.2 (Uniqueness in law of constant-coefficient martingale problem)"
   (relation := adapted)]

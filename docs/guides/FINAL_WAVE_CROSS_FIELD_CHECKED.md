@@ -54,11 +54,10 @@ shared index files.
   feedback stability on arbitrary normed additive commutative groups `E`, yielding linear decay
   and finite-gain `ℓ²` bound `∑_{k < N} ‖e_k‖² ≤ (1 - γ²)⁻¹ ‖e_0‖²`.
 
-## 4. `27.04` — `ForMathlib` upstream staging audit
-- `scripts/audit_formathlib_upstream.py` + `scripts/tests/test_audit_formathlib_upstream.py` +
-  `docs/FORMATHLIB_UPSTREAM_STAGING.md`: exact scan of all 299 `ForMathlib/` modules (157 pure
-  mathlib-ready, 138 metadata-only, 4 mathematical upward blockers, 0 missing SPDX, 0 missing
-  `module`, 0 forbidden code tokens).
+## 4. `27.04` — `ForMathlib` upstream staging audit (retired)
+- Retired by project policy (no Mathlib upstreaming planned); the former staging audit script,
+  test, and report have been removed. `scripts/check_duplication.py` and `scripts/layer_build.py`
+  continue to enforce zero duplicate definitions and clean layer boundaries.
 
 ## 5. `27.21` — Cross-field equivalence regression suite
 - `OptimizationDynamicsTest/Unification/CrossFieldEquivalencesRegression.lean`: concrete non-vacuous witnesses

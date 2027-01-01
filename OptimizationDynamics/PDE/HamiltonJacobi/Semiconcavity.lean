@@ -86,7 +86,8 @@ theorem norm_sq_convex_comb_sub (x y : H) (t : ℝ) :
   ring
 
 /-- **Characterization of semiconcavity:** `u` is `C`-semiconcave if and only if
-`x ↦ u x - (C / 2) * ‖x‖²` is concave on `H`. -/
+`x ↦ u x - (C / 2) * ‖x‖²` is concave on `H`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Section 4, characterization of semiconcavity"
   (relation := adapted)]
 theorem isSemiconcaveWith_iff_concaveOn {C : ℝ} {u : H → ℝ} :
@@ -172,7 +173,8 @@ theorem IsSemiconcaveWith.comp_affine {C a : ℝ} {b : H} {u : H → ℝ}
   rw [hcomb, hnorm] at h
   linarith
 
-/-- **Pointwise infima preserve `C`-semiconcavity** (Cannarsa–Sinestrari Proposition 2.1.5). -/
+/-- **Pointwise infima preserve `C`-semiconcavity** (Cannarsa–Sinestrari Proposition 2.1.5).
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Proposition 4.7, infima of semiconcave functions"
   (relation := adapted)]
 theorem isSemiconcaveWith_iInf {ι : Sort*} [Nonempty ι] {C : ℝ} {f : ι → H → ℝ}
@@ -196,7 +198,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- **Semiconcavity preservation of the Hopf–Lax operator:** if the initial data `g` is
 `C`-semiconcave, then `hopfLax L t g` is `C`-semiconcave for every `t > 0` (no convexity or
-semiconcavity hypothesis on `L` is needed). -/
+semiconcavity hypothesis on `L` is needed).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§10.3, semiconcavity of Hopf–Lax from initial data"
   (relation := adapted)]
 theorem hopfLax_isSemiconcaveWith_of_data {L g : H → ℝ} {C t : ℝ}
@@ -236,7 +239,8 @@ theorem hopfLax_isSemiconcaveWith_of_data {L g : H → ℝ} {C t : ℝ}
 
 /-- **Semiconcavity regularizing effect of the Hopf–Lax operator:** if the Lagrangian `L` is
 `C_L`-semiconcave, then `hopfLax L t g` is `(C_L / t)`-semiconcave for every `t > 0`, even if
-the initial data `g` is neither continuous nor semiconcave! -/
+the initial data `g` is neither continuous nor semiconcave!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§10.3, Theorem 1, regularizing effect of Hopf–Lax"
   (relation := adapted)]
 theorem hopfLax_isSemiconcaveWith_of_lagrangian {L g : H → ℝ} {C_L t : ℝ}
@@ -312,7 +316,8 @@ theorem isClosed_semiconcaveSuperdiff (C : ℝ) (u : H → ℝ) (x : H) :
     ((continuous_const.add (continuous_id.inner continuous_const)).add continuous_const)
 
 /-- **Exact equivalence of local Fréchet and global quadratic superdifferentials** for
-`C`-semiconcave functions (Cannarsa–Sinestrari Proposition 3.3.1). -/
+`C`-semiconcave functions (Cannarsa–Sinestrari Proposition 3.3.1).
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Proposition 4.11, superdifferential of semiconcave"
   (relation := adapted)]
 theorem mem_superdiff_iff_mem_semiconcaveSuperdiff {C : ℝ} {u : H → ℝ}
@@ -423,7 +428,8 @@ theorem superdiff_eq_singleton_of_hasFDerivAt {u : H → ℝ} {x p : H}
 
 /-- **Nonemptiness of the superdifferential** for every continuous `C`-semiconcave function on
 a complete real Hilbert space `H` (via geometric Hahn–Banach separation on the open epigraph
-and Riesz representation). -/
+and Riesz representation).
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Proposition 4.11, nonemptiness of superdifferential"
   (relation := adapted)]
 theorem nonempty_semiconcaveSuperdiff [CompleteSpace H] {C : ℝ} {u : H → ℝ}
@@ -526,7 +532,8 @@ theorem hopfLax_minimizer_mem_superdiff {L g : H → ℝ} {C_L t : ℝ} {x y₀ 
 
 /-- **`C^{1,1}` differentiability of simultaneously semiconcave and semiconvex functions:**
 if `u` is both `C`-semiconcave and `C`-semiconvex on a complete real Hilbert space `H` and
-continuous, then `u` is everywhere Fréchet differentiable. -/
+continuous, then `u` is everywhere Fréchet differentiable.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter II, Theorem 4.10, C^{1,1} from semiconcavity/semiconvexity"
   (relation := adapted)]
 theorem hasFDerivAt_of_semiconcave_and_semiconvex [CompleteSpace H] {C : ℝ} {u : H → ℝ}
@@ -649,7 +656,8 @@ theorem weakKAM_calibrated_action_eq {L : X → ℝ} {c : ℝ} {u : X → ℝ}
 
 /-- **Uniqueness of the Mañé critical value** for bounded Weak KAM solutions:
 if `u₁` and `u₂` are bounded Weak KAM solutions with constants `c₁, c₂` and the Lax–Oleinik
-infimum for `u₁` and `u₂` is attained at every point, then `c₁ = c₂`. -/
+infimum for `u₁` and `u₂` is attained at every point, then `c₁ = c₂`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§10.3, Weak KAM critical value uniqueness" (relation := adapted)]
 theorem weakKAM_critical_value_unique [Nonempty X] {L : X → ℝ} {c₁ c₂ : ℝ} {u₁ u₂ : X → ℝ} {M : ℝ}
     (hb₁ : ∀ x : X, |u₁ x| ≤ M) (hb₂ : ∀ x : X, |u₂ x| ≤ M)

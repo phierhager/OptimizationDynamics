@@ -70,7 +70,8 @@ section ContinuousAndDiscreteKL
 /-- **Continuous-time KL gradient-flow finite-length arc theorem:**
 along any `C¹` descent curve satisfying `d/dt (f(t) - f*) = -s(t)²` (`s(t) ≥ 0`) and the KL
 inequality `ψ'(f(t) - f*) * s(t) ≥ 1` on `[0, T]`, the total arc length is uniformly bounded by
-**`∫₀ᵀ s(t) dt ≤ ψ(f(0) - f*) - ψ(f(T) - f*) ≤ ψ(f(0) - f*)`**! -/
+**`∫₀ᵀ s(t) dt ≤ ψ(f(0) - f*) - ψ(f(T) - f*) ≤ ψ(f(0) - f*)`**!
+Adapted from [bolte2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bolte2014
   "Section 3, Finite arc length of gradient flows under the KL inequality" (relation := adapted)]
 theorem kl_grad_flow_arc_length_le {f s ψ : ℝ → ℝ} {fstar η T : ℝ} (hT : 0 ≤ T)
@@ -127,7 +128,8 @@ theorem kl_grad_flow_arc_length_le {f s ψ : ℝ → ℝ} {fstar η T : ℝ} (hT
 given sufficient decrease `a * d_{k+1}² ≤ f_k - f_{k+1}`, relative error `g_k ≤ b * d_k`,
 concavity `ψ'(f_k - f*) * (f_k - f_{k+1}) ≤ ψ(f_k - f*) - ψ(f_{k+1} - f*)`, and KL inequality
 `1 ≤ ψ'(f_k - f*) * g_k`, prove the exact telescope inequality:
-**`2 * d_{k+1} ≤ d_k + (b / a) * (ψ(f_k - f*) - ψ(f_{k+1} - f*))`!** -/
+**`2 * d_{k+1} ≤ d_k + (b / a) * (ψ(f_k - f*) - ψ(f_{k+1} - f*))`!**
+Adapted from [attouch2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite attouch2013
   "Section 2, One-step KL AM–GM descent inequality" (relation := adapted)]
 theorem abs_kl_step_bound {a b d_prev d_curr Δψ : ℝ}
@@ -144,7 +146,8 @@ theorem abs_kl_step_bound {a b d_prev d_curr Δψ : ℝ}
 
 /-- **Attouch–Bolte–Svaiter (2013) exact finite-length telescoping bound:**
 if `2 * d (k + 1) ≤ d k + C * (ψ_k - ψ_{k+1})` for all `k : ℕ`, then for EVERY `N : ℕ`,
-**`∑_{k=0}^{N-1} d (k + 1) ≤ d 0 + C * (ψ 0 - ψ N)`**! -/
+**`∑_{k=0}^{N-1} d (k + 1) ≤ d 0 + C * (ψ 0 - ψ N)`**!
+Adapted from [attouch2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite attouch2013
   "Section 2, Finite-length telescoping sum for KL descent sequences" (relation := adapted)]
 theorem abs_kl_finite_length {d ψ : ℕ → ℝ} {C : ℝ}
@@ -174,7 +177,8 @@ theorem abs_kl_finite_length {d ψ : ℕ → ℝ} {C : ℝ}
 
 /-- **Full convergence from finite length on any complete normed space:**
 if `∑_{k=0}^{N-1} ‖x (k + 1) - x k‖ ≤ B` for ALL `N : ℕ`, then `x` is Cauchy and converges to a
-unique limit point **`x*`** (`Tendsto x atTop (𝓝 x*)`)! -/
+unique limit point **`x*`** (`Tendsto x atTop (𝓝 x*)`)!
+Adapted from [attouch2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite attouch2013
   "Section 2, Full iterate convergence from finite-length descent" (relation := adapted)]
 theorem abs_kl_cauchy_converges {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
@@ -193,7 +197,8 @@ section ExponentTrichotomy
 
 /-- **Łojasiewicz Exponent `θ = 0` — Exact Finite-Step Termination:**
 if `‖x (k + 1) - x k‖ → 0` and every non-optimal step satisfies `‖x (k + 1) - x k‖ ≥ δ > 0`,
-then **`∃ K, ∀ k ≥ K, f k = fstar`**! -/
+then **`∃ K, ∀ k ≥ K, f k = fstar`**!
+Adapted from [bolte2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bolte2014
   "Section 3, Finite-step termination for KL exponent θ = 0" (relation := adapted)]
 theorem kl_theta_zero_finite_termination {E : Type*} [NormedAddCommGroup E]
@@ -208,7 +213,8 @@ theorem kl_theta_zero_finite_termination {E : Type*} [NormedAddCommGroup E]
 
 /-- **Łojasiewicz Exponent `θ = 1/2` (Polyak–Łojasiewicz) — Exact Exponential Decay:**
 if `r(t) = f(x(t)) - f*` satisfies `r'(t) ≤ -(1 / c²) r(t)` for all `t ∈ [0, T]`, then
-**`r(T) ≤ r(0) * exp(-T / c²)`**! -/
+**`r(T) ≤ r(0) * exp(-T / c²)`**!
+Adapted from [polyak1964]; differs from the cited statement in formalization scope. -/
 @[main_result, cite polyak1964
   "Section 2, Linear convergence under the Polyak–Łojasiewicz inequality (θ = 1/2)"
   (relation := adapted)]
@@ -245,7 +251,8 @@ theorem kl_pl_linear_decay {r r' : ℝ → ℝ} {c T : ℝ} (_hc : 0 < c) (hT : 
 
 /-- **Łojasiewicz Exponent `θ ∈ (1/2, 1)` — Exact Sublinear Algebraic Decay:**
 if `r(t) > 0` satisfies `r'(t) ≤ -(1 / c²) r(t)^{2θ}` on `[0, T]`, then
-**`r(T) ≤ (r(0)^{1 - 2θ} + (2θ - 1) * T / c²)^{-1 / (2θ - 1)}`**! -/
+**`r(T) ≤ (r(0)^{1 - 2θ} + (2θ - 1) * T / c²)^{-1 / (2θ - 1)}`**!
+Adapted from [bolte2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bolte2014
   "Section 3, Sublinear algebraic convergence rate for KL exponent θ ∈ (1/2, 1)"
   (relation := adapted)]
@@ -312,7 +319,8 @@ section QuarticAndNonKLCounterexample
 `f(x) = x⁴ / 4` satisfies the exact Łojasiewicz identity
 **`|f'(x)| = 4^{3/4} * f(x)^{3/4}`** for ALL `x ∈ ℝ`, and its exact gradient flow
 `x(t) = (x₀⁻² + 2 t)^{-1/2}` achieves the exact sublinear decay
-`f(x(t)) = (x₀⁻² + 2 t)^{-2} / 4`! -/
+`f(x(t)) = (x₀⁻² + 2 t)^{-2} / 4`!
+Adapted from [bolte2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bolte2014
   "Section 3, Quartic example with exact KL exponent θ = 3/4" (relation := adapted)]
 theorem quartic_kl_three_fourths (x : ℝ) :
@@ -332,7 +340,8 @@ theorem quartic_kl_three_fourths (x : ℝ) :
 /-- **Classic Non-KL Counterexample (`f(x) = e^{-1/x²}`):**
 for **EVERY** Łojasiewicz exponent `θ ∈ [0, 1)` and **EVERY** constant `c > 0`, the ratio
 `|f'(x)| / f(x)^θ = (2 / x³) * e^{-(1 - θ) / x²} → 0` as `x → 0⁺` — proving `e^{-1/x²}` violates
-the Łojasiewicz inequality near `x = 0`! -/
+the Łojasiewicz inequality near `x = 0`!
+Adapted from [bolte2014]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bolte2014
   "Section 3, Classic non-KL counterexample f(x) = exp(-1/x^2)" (relation := adapted)]
 theorem exp_neg_inv_sq_not_kl {θ c : ℝ} (hθ : θ < 1) (hc : 0 < c) :

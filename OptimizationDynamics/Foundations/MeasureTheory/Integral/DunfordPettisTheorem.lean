@@ -216,7 +216,7 @@ private lemma abs_sub_truncReal_le_ind {α : Type*} {M : ℝ} (hM : 0 ≤ M) (f 
 /-- **de la Vallée-Poussin Criterion**: on any finite measure space `[IsFiniteMeasure μ]`,
 a family `F : ι → α → ℝ` is `UniformIntegrable F 1 μ` if and only if each `F i` is
 `AEStronglyMeasurable` and there exists a nonnegative, monotone, convex, superlinear function
-`φ : ℝ → ℝ` (`φ t / t → +∞`) with uniformly bounded `∫ φ |F i|`. -/
+`φ : ℝ → ℝ` (`φ t / t → +∞`) with uniformly bounded `∫ φ |F i|`. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 4 (de la Vallée-Poussin uniform integrability)"]
 theorem delaValleePoussin_iff {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] (F : ι → α → ℝ) :
@@ -495,7 +495,7 @@ theorem delaValleePoussin_iff {α ι : Type*} [MeasurableSpace α] {μ : Measure
 
 /-- **Vitali Convergence Theorem (`L¹` form)**: on any finite measure space `[IsFiniteMeasure μ]`,
 a sequence of measurable functions `f : ℕ → α → ℝ` converges in `L¹(μ)` to a measurable `g` if
-and only if `f → g` in measure and `f` is uniformly integrable. -/
+and only if `f → g` in measure and `f` is uniformly integrable. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 4 (Vitali convergence theorem)"]
 theorem vitali_convergence_iff {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] {f : ℕ → α → ℝ} {g : α → ℝ}
@@ -569,7 +569,7 @@ theorem vitali_convergence_iff {α : Type*} [MeasurableSpace α] {μ : Measure �
 /-- **Vitali–Hahn–Saks Theorem**: on any finite measure space `[IsFiniteMeasure μ]`, if a
 sequence `h : ℕ → Lp ℝ 1 μ` has convergent set integrals `∫_s h n → ∫_s g` for every measurable
 set `s`, then `h` is uniformly integrable in `L¹(μ)`. Proved via Baire category on the closed
-subspace of `{0, 1}`-valued functions in `Lp ℝ 1 μ`. -/
+subspace of `{0, 1}`-valued functions in `Lp ℝ 1 μ`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Vitali–Hahn–Saks theorem)"]
 theorem vhs_unifIntegrable_of_setIntegral_tendsto {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] {h : ℕ → Lp ℝ 1 μ} {g : Lp ℝ 1 μ}
@@ -915,7 +915,7 @@ theorem vhs_unifIntegrable_of_setIntegral_tendsto {α : Type*} [MeasurableSpace 
 
 /-- **Dunford–Pettis Theorem (forward direction)**: every sequence in a uniformly integrable
 (and `L¹`-bounded) subset of `Lp ℝ 1 μ` on a finite measure space has a weakly convergent
-subsequence in `Lp ℝ 1 μ` (no separability assumption on `α` or `μ`). -/
+subsequence in `Lp ℝ 1 μ` (no separability assumption on `α` or `μ`). Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Dunford–Pettis theorem)"]
 theorem ui_imp_weakly_seq_compact {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] {f : ℕ → Lp ℝ 1 μ}
@@ -1171,7 +1171,7 @@ theorem ui_imp_weakly_seq_compact {α : Type*} [MeasurableSpace α] {μ : Measur
 /-- **Dunford–Pettis Theorem (1939, full iff)**: on ANY finite measure space `[IsFiniteMeasure μ]`,
 a subset `S : Set (Lp ℝ 1 μ)` is relatively weakly sequentially compact (every sequence in `S`
 has a weakly convergent subsequence in `Lp ℝ 1 μ`) if and only if `S` is uniformly integrable
-(which in Mathlib's `UniformIntegrable` definition includes `L¹`-boundedness). -/
+(which in Mathlib's `UniformIntegrable` definition includes `L¹`-boundedness). Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Dunford–Pettis theorem, full equivalence)"]
 theorem dunford_pettis_iff {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] (S : Set (Lp ℝ 1 μ)) :
@@ -1235,7 +1235,8 @@ theorem dunford_pettis_iff {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 /-- **Set-Integral Characterization of Weak Convergence in `L¹(μ)`**:
 for any uniformly integrable sequence `f : ℕ → Lp ℝ 1 μ` and `g : Lp ℝ 1 μ` on a finite measure
-space, `f` converges weakly to `g` in `Lp ℝ 1 μ` iff `∫_s f n → ∫_s g` for every measurable `s`. -/
+space, `f` converges weakly to `g` in `Lp ℝ 1 μ` iff `∫_s f n → ∫_s g` for every measurable `s`.
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Weak convergence in L¹ via set integrals)"]
 theorem dunford_pettis_set_integral_iff {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] {f : ℕ → Lp ℝ 1 μ} {g : Lp ℝ 1 μ}

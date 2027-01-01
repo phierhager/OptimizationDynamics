@@ -157,7 +157,8 @@ theorem isLowerObstacleViscSol_iff_neg (lam : ℝ) (H : (Fin d → ℝ) → (Fin
       rw [heq1, heq2] at h1; linarith
 
 /-- **Stability of Obstacle Viscosity Solutions** under uniform convergence on compact sets
-(direct corollary of `viscSub_stability_uniform` and `viscSuper_stability_uniform`). -/
+(direct corollary of `viscSub_stability_uniform` and `viscSuper_stability_uniform`).
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, obstacle stability"
   (relation := adapted)]
 theorem obstacle_stability_uniform {lam : ℝ}
@@ -211,7 +212,8 @@ theorem obstacle_stability_uniform {lam : ℝ}
 
 /-- **Pointwise Obstacle Inequality (`u ≤ g` everywhere):**
 every continuous viscosity subsolution of `max(u - g, λ u + H(x, Du)) = 0` satisfies
-`u x ≤ g x` for **all** `x : Fin d → ℝ` (no boundedness assumption needed). -/
+`u x ≤ g x` for **all** `x : Fin d → ℝ` (no boundedness assumption needed).
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, obstacle constraint"
   (relation := adapted)]
 theorem obstacle_le_everywhere {lam : ℝ}
@@ -268,7 +270,8 @@ theorem obstacle_le_everywhere {lam : ℝ}
 
 /-- **Free-Boundary Complementarity:**
 on the open continuation region `{x | u x < g x}`, every obstacle viscosity solution is a
-genuine viscosity solution of `λ u + H(x, Du) = 0`. -/
+genuine viscosity solution of `λ u + H(x, Du) = 0`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, continuation region"
   (relation := adapted)]
 theorem continuation_is_viscSol {lam : ℝ}
@@ -326,7 +329,8 @@ noncomputable def penalizedOp (lam : ℝ) (H : (Fin d → ℝ) → (Fin d → �
 operator `Φ_pen : (Fin d → ℝ) → ℝ → ℝ` with uniform modulus in `x`:
 if `u` is a bounded continuous subsolution and `v` is a bounded continuous supersolution
 of `max(u - g, λ u + H(x, Du)) = 0` on `ℝ^d`, then **`∀ x, u x ≤ v x`** — with **zero**
-Lipschitz assumption on `u` or `v`! -/
+Lipschitz assumption on `u` or `v`!
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, obstacle comparison"
   (relation := adapted)]
 theorem obstacle_comparison {lam L_x L_p M_u : ℝ}
@@ -598,7 +602,8 @@ theorem obstacle_comparison {lam L_x L_p M_u : ℝ}
       exact le_of_mul_le_mul_left hlam_bd hlam
   linarith only [hLHS, hmain_bd, hβ_x]
 
-/-- **Uniqueness of Bounded Continuous Obstacle Viscosity Solutions** on `ℝ^d`. -/
+/-- **Uniqueness of Bounded Continuous Obstacle Viscosity Solutions** on `ℝ^d`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, obstacle uniqueness"
   (relation := adapted)]
 theorem obstacle_uniqueness {lam L_x L_p M_u : ℝ}
@@ -615,7 +620,8 @@ theorem obstacle_uniqueness {lam L_x L_p M_u : ℝ}
     (obstacle_comparison hlam hLx hLp hMu hg_uc hH_x hH_p hv.1 hu.1 hv_bdd hu_bdd hv.2.1 hu.2.2 x)
 
 /-- **Comparison Principle for the Penalized Equation**
-`λ u_ε + H(x, Du_ε) + ε⁻¹ max(u_ε - g, 0) = 0` (`ε > 0`). -/
+`λ u_ε + H(x, Du_ε) + ε⁻¹ max(u_ε - g, 0) = 0` (`ε > 0`).
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, penalized equation comparison"
   (relation := adapted)]
 theorem penalized_comparison {lam L_x L_p M_u ε : ℝ}
@@ -886,7 +892,8 @@ theorem penalized_comparison {lam L_x L_p M_u ε : ℝ}
 
 /-- **Obstacle Solution lies below Penalized Solution (`u ≤ u_ε`):**
 for every `ε > 0`, any obstacle subsolution `u` is a subsolution of `penalizedOp lam H g ε`,
-so `penalized_comparison` yields `u x ≤ u_ε x` everywhere on `ℝ^d`. -/
+so `penalized_comparison` yields `u x ≤ u_ε x` everywhere on `ℝ^d`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, penalization lower bound"
   (relation := adapted)]
 theorem obstacle_le_penalized {lam L_x L_p M_u ε : ℝ}
@@ -910,7 +917,7 @@ theorem obstacle_le_penalized {lam L_x L_p M_u ε : ℝ}
 
 /-- **Monotonicity of Penalized Solutions (`ε₁ ≤ ε₂ ⇒ u_{ε₁} ≤ u_{ε₂}`):**
 decreasing the penalty parameter `ε` monotonically decreases `u_ε` toward the obstacle
-solution `u`. -/
+solution `u`. Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, penalized monotonicity"
   (relation := adapted)]
 theorem penalized_mono {lam L_x L_p M_u ε₁ ε₂ : ℝ}
@@ -937,7 +944,8 @@ theorem penalized_mono {lam L_x L_p M_u ε₁ ε₂ : ℝ}
 /-- **Upper Obstacle Bound on Penalized Solutions (`u_ε ≤ g + ε * C_g`):**
 whenever the obstacle `g` satisfies `0 ≤ λ g + H(x, Dg) + C_g` in the viscosity sense
 (with `C_g ≥ 0`), the shifted function `g + ε * C_g` is a supersolution of
-`penalizedOp lam H g ε`, yielding `∀ x, u_ε x ≤ g x + ε * C_g`. -/
+`penalizedOp lam H g ε`, yielding `∀ x, u_ε x ≤ g x + ε * C_g`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, penalty obstacle overshoot"
   (relation := adapted)]
 theorem penalized_le_obstacle_add_eps {lam L_x L_p M_u ε C_g : ℝ}
@@ -973,7 +981,8 @@ theorem penalized_le_obstacle_add_eps {lam L_x L_p M_u ε C_g : ℝ}
 
 /-- **Sharp `O(ε)` Uniform Convergence Rate for Penalization:**
 for every `ε > 0`, `u x ≤ u_ε x ≤ u x + ε * C_g` (hence `|u_ε x - u x| ≤ C_g * ε`
-uniformly on all of `ℝ^d`!). -/
+uniformly on all of `ℝ^d`!).
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, sharp O(ε) penalty rate"
   (relation := adapted)]
 theorem obstacle_penalty_rate {lam L_x L_p M_u ε C_g : ℝ}
@@ -1016,7 +1025,8 @@ theorem obstacle_penalty_rate {lam L_x L_p M_u ε C_g : ℝ}
   rw [abs_le]
   exact ⟨by linarith [hlo x, mul_nonneg hε.le hCg], by linarith [hhi x]⟩
 
-/-- **Uniform Convergence Corollary:** `u_ε → u` uniformly on all of `ℝ^d` as `ε → 0⁺`. -/
+/-- **Uniform Convergence Corollary:** `u_ε → u` uniformly on all of `ℝ^d` as `ε → 0⁺`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, uniform penalty convergence"
   (relation := adapted)]
 theorem obstacle_penalty_tendstoUniformly {lam L_x L_p M_u C_g : ℝ}
@@ -1147,7 +1157,8 @@ theorem stopCost_add_shift {Φ : ℝ → (Fin d → ℝ) → (Fin d → ℝ)}
 
 /-- **Optimal Stopping Dynamic Programming Principle** ([bardi1997], Chapter VIII, Prop. 1.1):
 for every `x` and every `h ≥ 0`,
-`V(x) = min (inf_{τ ∈ [0, h]} stopCost x τ) (∫₀^h e^{-λs} l(Φ s x) ds + e^{-λh} V(Φ h x))`. -/
+`V(x) = min (inf_{τ ∈ [0, h]} stopCost x τ) (∫₀^h e^{-λs} l(Φ s x) ds + e^{-λh} V(Φ h x))`.
+Adapted; differs from [bardi1997] in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Proposition 1.1, optimal stopping DPP"
   (relation := adapted)]
 theorem stopValue_dpp {Φ : ℝ → (Fin d → ℝ) → (Fin d → ℝ)}
@@ -1277,7 +1288,7 @@ private theorem flow_hjNorm_sub_le {Φ : ℝ → (Fin d → ℝ) → (Fin d → 
 
 /-- **Uniform continuity of the optimal stopping value function** `stopValue Φ lam l g`
 (proved directly from the flow Grönwall bound and exponential discounting, without assuming
-continuity). -/
+continuity). Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Section 1, value function continuity"
   (relation := adapted)]
 theorem stopValue_uniformContinuous
@@ -1501,7 +1512,8 @@ theorem stopValue_uniformContinuous
 /-- **Optimal Stopping Value Function is an Obstacle Viscosity Solution**
 ([bardi1997], Chapter VIII, Theorem 1.1): `stopValue Φ lam l g` is unconditionally a continuous
 viscosity solution of `max(V - g, λ V - ⟨f(x), DV⟩ - l(x)) = 0` on `ℝ^d`, without assuming
-continuity of `V` or the dynamic programming principle. -/
+continuity of `V` or the dynamic programming principle.
+Adapted; differs from [bardi1997] in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 1.1, value is obstacle viscosity solution"
   (relation := adapted)]
 theorem stopValue_isObstacleViscSol
@@ -1689,7 +1701,8 @@ theorem stopValue_isObstacleViscSol
 /-- **Unique Obstacle Viscosity Solution Characterization of Optimal Stopping:**
 `stopValue Φ lam l g` is the **unique** bounded continuous viscosity solution of
 `max(V - g, λ V - ⟨f(x), DV⟩ - l(x)) = 0` on `ℝ^d` ([bardi1997], Chapter VIII, Theorem 1.1),
-with **no** assumed continuity of `stopValue` or dynamic programming principle. -/
+with **no** assumed continuity of `stopValue` or dynamic programming principle.
+Adapted; differs from [bardi1997] in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 1.1, optimal stopping verification"
   (relation := adapted)]
 theorem optimal_stopping_is_unique_obstacle_sol

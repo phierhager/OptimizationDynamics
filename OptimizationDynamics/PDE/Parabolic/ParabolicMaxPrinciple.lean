@@ -66,7 +66,8 @@ def OnParabolicBdry (_T α β t x : ℝ) : Prop :=
 /-- **1D strict parabolic weak maximum principle**:
 if `u` is continuous on `[0, T] × [α, β]`, `a > 0`, `c ≥ 0`, and
 `u_t(t, x) - a(t, x) u_{xx}(t, x) + b(t, x) u_x(t, x) + c(t, x) u(t, x) < 0` on
-`(0, T] × (α, β)`, then `u(t, x) ≤ max 0 M` whenever `u ≤ M` on the parabolic boundary. -/
+`(0, T] × (α, β)`, then `u(t, x) ≤ max 0 M` whenever `u ≤ M` on the parabolic boundary.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.1.4" (relation := adapted)]
 theorem parabolic_wmp_1d_strict {T α β M : ℝ} (hT : 0 ≤ T) (hαβ : α ≤ β)
     {u a b c : ℝ → ℝ → ℝ}
@@ -156,7 +157,7 @@ theorem parabolic_wmp_1d_strict {T α β M : ℝ} (hT : 0 ≤ T) (hαβ : α ≤
   linarith
 
 /-- **1D parabolic weak maximum principle (`L u ≤ 0`)** via the linear shift `u - ε t` and
-`ε → 0⁺`. -/
+`ε → 0⁺`. Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.1.4" (relation := adapted)]
 theorem parabolic_wmp_1d {T α β M : ℝ} (hT : 0 ≤ T) (hαβ : α ≤ β)
     {u a b c : ℝ → ℝ → ℝ}
@@ -210,7 +211,8 @@ theorem parabolic_wmp_1d {T α β M : ℝ} (hT : 0 ≤ T) (hαβ : α ≤ β)
     exact hε_bd ε hε)
 
 /-- **Parabolic comparison principle**: `L u₁ ≤ L u₂` and `u₁ ≤ u₂` on `∂_p Q_T` implies
-`u₁ ≤ u₂` on `[0, T] × [α, β]`. -/
+`u₁ ≤ u₂` on `[0, T] × [α, β]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.1.4" (relation := adapted)]
 theorem parabolic_comparison_1d {T α β : ℝ} (hT : 0 ≤ T) (hαβ : α ≤ β)
     {u₁ u₂ a b c : ℝ → ℝ → ℝ}
@@ -258,7 +260,8 @@ theorem parabolic_comparison_1d {T α β : ℝ} (hT : 0 ≤ T) (hαβ : α ≤ �
   rw [max_self] at this
   linarith
 
-/-- **Uniqueness of classical 1D parabolic solutions** on `[0, T] × [α, β]`. -/
+/-- **Uniqueness of classical 1D parabolic solutions** on `[0, T] × [α, β]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.1.4" (relation := adapted)]
 theorem parabolic_uniqueness_1d {T α β : ℝ} (hT : 0 ≤ T) (hαβ : α ≤ β)
     {u₁ u₂ a b c : ℝ → ℝ → ℝ}
@@ -299,7 +302,7 @@ lemma heatKernel1D_pos {t : ℝ} (ht : 0 < t) (x : ℝ) : 0 < heatKernel1D t x :
 /-- **Infinite speed of propagation for the 1D heat equation**:
 for any continuous nonnegative datum `g ≥ 0` that is strictly positive at a single point `x₀`,
 the heat-kernel solution `∫_ℝ Φ(t, x - y) g(y) dy` is strictly positive for ALL `t > 0` and
-ALL `x ∈ ℝ`. -/
+ALL `x ∈ ℝ`. Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 2.3.1" (relation := adapted)]
 theorem heat1D_infinite_speed_pos {t x x₀ : ℝ} (ht : 0 < t)
     {g : ℝ → ℝ} (hg_c : Continuous g) (hg_nn : ∀ y, 0 ≤ g y) (hg_pos : 0 < g x₀)
@@ -332,7 +335,8 @@ theorem heat1D_infinite_speed_pos {t x x₀ : ℝ} (ht : 0 < t)
   linarith
 
 /-- **Instantaneous `H^m` smoothing of arbitrary order `m : ℕ`** for heat modes:
-`λ^m exp(-2 λ t) ≤ (m / (2 t))^m` for all `λ ≥ 0`, `t > 0`, `m : ℕ`. -/
+`λ^m exp(-2 λ t) ≤ (m / (2 t))^m` for all `λ ≥ 0`, `t > 0`, `m : ℕ`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 2" (relation := adapted)]
 theorem heat1D_Hm_smoothing_mode (m : ℕ) {lam t : ℝ} (hlam : 0 ≤ lam) (ht : 0 < t) :
     lam ^ m * Real.exp (-2 * lam * t) ≤ ((m : ℝ) / (2 * t)) ^ m := by
@@ -365,7 +369,8 @@ section BackwardHeatIllPosedness
 for the modes `u_k(t, x) = (k + 1)⁻¹ exp((k + 1)² t) sin((k + 1) x)`:
 1. Each `u_k` solves `∂_t u_k + ∂_{xx} u_k = 0` everywhere on `ℝ²`;
 2. Initial data vanish uniformly: `|u_k(0, x)| ≤ (k + 1)⁻¹ → 0`;
-3. For EVERY `t > 0`, `u_k(t, π / (2 (k + 1))) → +∞` as `k → ∞`. -/
+3. For EVERY `t > 0`, `u_k(t, π / (2 (k + 1))) → +∞` as `k → ∞`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 2.3.3" (relation := adapted)]
 theorem backward_heat_hadamard_illposed :
     let u : ℕ → ℝ → ℝ → ℝ := fun k t x ↦
@@ -427,7 +432,8 @@ theorem backward_heat_hadamard_illposed :
 
 /-- **Sign-flipped heat equation violates the parabolic weak maximum principle**:
 `u(t, x) = exp(t) sin(x)` solves `u_t + u_{xx} = 0` on `[0, T] × [0, π]` with `u(0, x) ≤ 1` and
-`u(t, 0) = u(t, π) = 0`, yet `u(T, π / 2) = exp(T) > 1` for every `T > 0`. -/
+`u(t, 0) = u(t, π) = 0`, yet `u(T, π / 2) = exp(T) > 1` for every `T > 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 2.3.3" (relation := adapted)]
 theorem backward_heat_violates_wmp {T : ℝ} (hT : 0 < T) :
     let u : ℝ → ℝ → ℝ := fun t x ↦ Real.exp t * Real.sin x

@@ -53,7 +53,8 @@ def heatKernel1D (s y : ℝ) : ℝ :=
   (Real.sqrt (4 * Real.pi * s))⁻¹ * Real.exp (-y ^ 2 / (4 * s))
 
 /-- **Exact 1D heat-kernel square integral:**
-`∫ y : ℝ, (heatKernel1D s y)² = (Real.sqrt (8 * Real.pi * s))⁻¹` for all `s > 0`. -/
+`∫ y : ℝ, (heatKernel1D s y)² = (Real.sqrt (8 * Real.pi * s))⁻¹` for all `s > 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Section 2.3 (Exact L² norm squared of the 1D heat kernel)" (relation := adapted)]
 theorem heatKernel1D_sq_integral {s : ℝ} (hs : 0 < s) :
@@ -79,7 +80,8 @@ theorem heatKernel1D_sq_integral {s : ℝ} (hs : 0 < s) :
     show Real.pi * s * 8 = 8 * Real.pi * s by ring, mul_comm, hprod]
 
 /-- **Exact 1D Walsh stochastic heat equation variance:**
-`∫ s in 0..t, (8π s)^{-1/2} = √(t / (2π))` for all `t ≥ 0` (exact `O(t^{1/4})` std dev!). -/
+`∫ s in 0..t, (8π s)^{-1/2} = √(t / (2π))` for all `t ≥ 0` (exact `O(t^{1/4})` std dev!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 4.3 (Exact variance √(t / (2π)) of the 1D stochastic heat equation)"
   (relation := adapted)]
@@ -111,7 +113,8 @@ theorem walsh_1d_variance_exact {t : ℝ} (ht : 0 ≤ t) :
 /-- **Exact 2D Walsh divergence (logarithmic blow-up):**
 For every `t > 0`:
 1. `∫ s in ε..t, (8π s)⁻¹ = (8π)⁻¹ * log(t / ε)` for all `0 < ε ≤ t`,
-2. `∫ s in ε..t, (8π s)⁻¹ → +∞` as `ε → 0⁺`. -/
+2. `∫ s in ε..t, (8π s)⁻¹ → +∞` as `ε → 0⁺`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Section 2.3 (Logarithmic divergence of 2D white-noise heat kernel convolution)"
   (relation := adapted)]
@@ -139,7 +142,8 @@ theorem walsh_2d_divergence {t : ℝ} (ht : 0 < t) :
   exact (Real.tendsto_log_atTop.comp hdiv).const_mul_atTop (by positivity)
 
 /-- **Exact `d ≥ 3` Walsh divergence (algebraic blow-up):**
-For every `d ≥ 3` and `t > 0`, `∫ s in ε..t, (8π s)^{-d/2} → +∞` as `ε → 0⁺`. -/
+For every `d ≥ 3` and `t > 0`, `∫ s in ε..t, (8π s)^{-d/2} → +∞` as `ε → 0⁺`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Section 2.3 (Algebraic divergence of d ≥ 3 white-noise heat kernel convolution)"
   (relation := adapted)]
@@ -204,7 +208,8 @@ theorem ouModeVar_exact_integral {k : ℕ} (hk : 0 < k) (t : ℝ) :
   unfold ouModeVar; simp only [mul_zero, Real.exp_zero]; ring
 
 /-- **Exact `L²((0, π))` variance trace bound for the 1D stochastic heat equation:**
-`∑' k : ℕ, ouModeVar (k + 1) t ≤ π² / 12` for all `t ≥ 0`! -/
+`∑' k : ℕ, ouModeVar (k + 1) t ≤ π² / 12` for all `t ≥ 0`!
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Section 5.4 (Exact Hilbert–Schmidt trace bound π² / 12 for 1D stochastic heat equation)"
   (relation := adapted)]
@@ -238,7 +243,8 @@ theorem she1d_l2_variance_le_pi_sq_div_12 {t : ℝ} (ht : 0 ≤ t) :
     _ = Real.pi ^ 2 / 12 := hshift.tsum_eq
 
 /-- **Exact Sobolev `H^s` regularity threshold (`s < 1/2`)** for the 1D stochastic heat
-equation: `∑' k, (k + 1)^{2s} / (2 (k + 1)²)` converges **iff** `s < 1/2`. -/
+equation: `∑' k, (k + 1)^{2s} / (2 (k + 1)²)` converges **iff** `s < 1/2`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Section 5.4 (Sharp H^s regularity threshold s < 1/2 for 1D stochastic heat equation)"
   (relation := adapted)]
@@ -263,7 +269,8 @@ theorem she1d_sobolev_threshold (s : ℝ) :
 /-- **Exact `O(h^{1/2})` time-increment `L²` variance bound** for the 1D stochastic heat
 equation: for every `0 < h ≤ 1`,
 `∑' k : ℕ, (1 - exp(-(k + 1)² h))² / (2 (k + 1)²) ≤ 2 * √h`
-(giving Kolmogorov–Chentsov time Hölder regularity `γ < 1/4`!). -/
+(giving Kolmogorov–Chentsov time Hölder regularity `γ < 1/4`!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.2.8 (O(h^{1/2}) time-increment variance for 1D stochastic heat equation)"
   (relation := adapted)]
@@ -373,7 +380,8 @@ theorem she1d_time_increment_l2_bound {h : ℝ} (hh0 : 0 < h) (hh1 : h ≤ 1) :
 
 /-- **Exact 2D Dirichlet stochastic heat equation divergence:**
 `∑_{j, k ≥ 1} 1 / (2 (j² + k²))` is **not summable** (diverges logarithmically, matching the
-2D Walsh heat-kernel divergence `walsh_2d_divergence`!). -/
+2D Walsh heat-kernel divergence `walsh_2d_divergence`!).
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Section 5.4 (Divergence of 2D Dirichlet stochastic heat equation mode variance)"
   (relation := adapted)]

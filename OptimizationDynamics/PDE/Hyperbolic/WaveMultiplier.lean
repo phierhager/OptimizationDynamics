@@ -59,7 +59,8 @@ section OneDimMultiplier
 
 /-- **Exact 1D wave multiplier pointwise divergence identity**:
 with `m(x) = x - x₀` (`m' = 1`),
-`∂_t (m u_t u_x) - ∂_x (m (u_t² + u_x²) / 2) = m u_x (u_{tt} - u_{xx}) - (u_t² + u_x²) / 2`. -/
+`∂_t (m u_t u_x) - ∂_x (m (u_t² + u_x²) / 2) = m u_x (u_{tt} - u_{xx}) - (u_t² + u_x²) / 2`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem wave1D_multiplier_identity (x x₀ ut ux utt uxx uxt : ℝ) :
     let m := x - x₀
@@ -71,7 +72,8 @@ theorem wave1D_multiplier_identity (x x₀ ut ux utt uxx uxt : ℝ) :
   ring
 
 /-- **1D wave energy conservation** under homogeneous Dirichlet boundary conditions
-`u_t(t, a) = u_t(t, b) = 0`: `E(t) = E(0)` for all `t ∈ [0, T]`. -/
+`u_t(t, a) = u_t(t, b) = 0`: `E(t) = E(0)` for all `t ∈ [0, T]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 2" (relation := adapted)]
 theorem wave1D_energy_conserved {a b T : ℝ} {u_t u_x : ℝ → ℝ → ℝ}
     (hE_d : ∀ t ∈ Icc 0 T,
@@ -139,7 +141,8 @@ lemma wave1D_momentum_abs_le {a b x₀ R : ℝ} (hab : a ≤ b) (hR : 0 ≤ R)
 
 /-- **One-sided Lions wave multiplier boundary observability** (sharp threshold `T > 2 L`):
 for `u_{tt} - u_{xx} = 0` on `[a, b]` (`L = b - a`) with Dirichlet BCs `u_t(t, a) = u_t(t, b) = 0`,
-`2 (T - 2 L) E(0) ≤ L ∫₀ᵀ u_x(t, b)² dt`. -/
+`2 (T - 2 L) E(0) ≤ L ∫₀ᵀ u_x(t, b)² dt`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem wave1D_multiplier_observability_right {a b T E₀ : ℝ} (hab : a ≤ b)
     {u_t u_x : ℝ → ℝ → ℝ}
@@ -168,7 +171,8 @@ theorem wave1D_multiplier_observability_right {a b T E₀ : ℝ} (hab : a ≤ b)
 
 /-- **Sharp two-sided Lions wave multiplier observability** (sharp threshold `T > L`):
 using the centered multiplier `m(x) = x - (a + b) / 2` (`|m(x)| ≤ L / 2`), proves
-`2 (T - L) E(0) ≤ (L / 2) ∫₀ᵀ (u_x(t, b)² + u_x(t, a)²) dt`. -/
+`2 (T - L) E(0) ≤ (L / 2) ∫₀ᵀ (u_x(t, b)² + u_x(t, a)²) dt`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem wave1D_multiplier_observability_two_sided {a b T E₀ : ℝ} (hab : a ≤ b)
     {u_t u_x : ℝ → ℝ → ℝ}
@@ -204,7 +208,8 @@ for radial field `m_i = x_i - x₀_i`, gradient `g_i = u_{x_i}`, time derivative
 second derivatives `utt`, `g_ti = u_{t x_i}`, and Hessian `H_{ij} = u_{x_i x_j}` (`Δu = ∑ H_{ii}`),
 the equipartition-augmented multiplier `M = m · ∇u + ((n - 1) / 2) u` satisfies the exact
 pointwise divergence identity:
-`∂_t (ut M) - div (M ∇u - ½ (|∇u|² - ut²) m) = (utt - Δu) M - ½ (|∇u|² + ut²)`. -/
+`∂_t (ut M) - div (M ∇u - ½ (|∇u|² - ut²) m) = (utt - Δu) M - ½ (|∇u|² + ut²)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem waveND_radial_multiplier_identity (n : ℕ)
     (m g g_t : Fin n → ℝ) (H : Fin n → Fin n → ℝ) (u ut utt : ℝ) :
@@ -225,7 +230,8 @@ theorem waveND_radial_multiplier_identity (n : ℕ)
 /-- **Integrated `n`-D radial wave boundary observability inequality**:
 if the integrated multiplier identity gives `T E₀ = B_Γ - (M_T - M_0)` with momentum bound
 `|M_t| ≤ C_M E₀` and boundary flux bound `B_Γ ≤ C_Γ I_Γ`, then
-`(T - 2 C_M) E₀ ≤ C_Γ I_Γ`. -/
+`(T - 2 C_M) E₀ ≤ C_Γ I_Γ`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem waveND_radial_observability_bound {T E₀ M₀ MT BΓ C_M C_Γ I_Γ : ℝ}
     (hident : MT - M₀ - BΓ = -T * E₀)
@@ -265,7 +271,8 @@ for `u_{tt} - u_{xx} = 0` on `[a, b]` (`L = b - a > 0`) with left Dirichlet BC `
 and right dissipative boundary feedback `u_t(t, b) = -k u_x(t, b)` (`k > 0`), the wave energy
 `E(t) = ½ ∫_a^b (u_t² + u_x²) dx` decays uniformly exponentially:
 `E(t) ≤ 3 exp(-ω t) E(0)` with explicit decay rate
-`ω = (2 / 3) min (1 / (2 L)) (2 k / (L (k² + 1)))`. -/
+`ω = (2 / 3) min (1 / (2 L)) (2 k / (L (k² + 1)))`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem wave1D_boundary_damping_exp_stable {a b k T : ℝ}
     (hab : a < b) (hk : 0 < k) (hT : 0 ≤ T)

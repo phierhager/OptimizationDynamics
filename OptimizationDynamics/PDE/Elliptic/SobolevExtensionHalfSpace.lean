@@ -808,7 +808,8 @@ lemma eLpNorm_oddReflect_le {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d →
 if `Ω ⊆ ℝ^d` is open and symmetric under reflection across `{x_k = c}`, and
 `u ∈ W^{1,p}(Ω ∩ {x_k > c})` (`1 ≤ p < ∞`), then `(evenReflect k c u, reflectGrad k c g)`
 lies in `W^{1,p}(Ω)` with sharp `2^{1/p}` bounds on `u` and every weak partial derivative
-(see [brezis2011], Theorem 9.7 and [evans2010], Section 5.4). -/
+(see [brezis2011], Theorem 9.7 and [evans2010], Section 5.4).
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.7" (relation := adapted)]
 theorem symReflect_w1p {d : ℕ} (k : Fin d) (c : ℝ) {Ω : Set (Fin d → ℝ)}
     (hΩ : IsOpen Ω) (hΩ_sym : ∀ x, x ∈ Ω ↔ reflectAt k c x ∈ Ω)
@@ -1818,7 +1819,8 @@ for any `d : ℕ`, any non-empty open box `Q = ∏_i (a_i, b_i)` (`∀ i, a_i < 
 `1 ≤ p < ∞`, every `u ∈ W^{1,p}(Q)` (with NO zero boundary condition) extends to
 `(Eu, Eg) ∈ W^{1,p}(ℝ^d)` agreeing with `(u, g)` on `Q`, vanishing outside the enlarged open box
 `Q' = ∏_i (a_i - L_i / 2, b_i + L_i / 2)` (`L_i = b_i - a_i`), with explicit bounded operator
-norms (see [brezis2011], Theorem 9.7 and [evans2010], Section 5.4). -/
+norms (see [brezis2011], Theorem 9.7 and [evans2010], Section 5.4).
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.7" (relation := adapted)]
 theorem box_extension_w1p {d : ℕ} {p : ℝ} (hp : 1 ≤ p)
     {a b : Fin d → ℝ} (hab : ∀ i, a i < b i)
@@ -2113,7 +2115,8 @@ for any `d ≥ 1`, any `p > d`, any non-empty open box `Q = ∏_i (a_i, b_i)`, a
 (with **NO zero boundary condition** on `∂Q`), there exists a continuous representative `uTilde`
 with `uTilde =ᵐ[volume.restrict Q] u`, explicit `L^∞(Q)` bound, and explicit `C^{0, 1 - d/p}(Q)`
 Hölder bound depending only on `d, p, a, b` and `‖u‖_{W^{1,p}(Q)}`
-(see [brezis2011], Theorem 9.12 and [evans2010], Section 5.6.2, Theorem 4). -/
+(see [brezis2011], Theorem 9.12 and [evans2010], Section 5.6.2, Theorem 4).
+Adapted; differs from [brezis2011] in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.12" (relation := adapted)]
 theorem morrey_embedding_w1p_box_free {d : ℕ} (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
     {a b : Fin d → ℝ} (hab : ∀ i, a i < b i)

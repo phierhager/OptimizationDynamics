@@ -182,7 +182,12 @@ def render_root(modules: list[str], documentation: str) -> str:
     """Render a deterministic module-system umbrella."""
     module_line = "module  -- shake: keep-all --deprecated_module: ignore\n\n"
     imports = "".join(f"public import {module}\n" for module in sorted(modules))
-    return f"{LEAN_HEADER}{module_line}{imports}\n/-!\n{documentation}\n-/\n"
+    body = f"{LEAN_HEADER}{module_line}{imports}\n/-!\n{documentation}\n-/\n"
+    lines = body.count("\n")
+    if lines > 1500:
+        limit = ((lines + 2 + 99) // 100) * 100
+        body += f"\nset_option linter.style.longFile {limit}\n"
+    return body
 
 
 def write_or_check(root: Path, graph: Graph, policy: CorePolicy, *, write: bool) -> list[str]:

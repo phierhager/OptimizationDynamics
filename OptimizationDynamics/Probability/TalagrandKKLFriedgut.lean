@@ -31,8 +31,8 @@ Unconditional discrete hypercube analysis built directly on `GrossHypercontracti
 4. **Kahn–Kalai–Linial (1988) Theorem:**
    - `kkl_total_influence_lower` and `kkl_max_influence` (constant `1 / 16`, all `n ≥ 1`).
 5. **Friedgut (1998) Junta Theorem:**
-   - `friedgut_junta_theorem` (`L²` junta approximation, `|J| ≤ exp(22 * I / ε)`) and
-     `friedgut_junta_theorem_bool` (Boolean-valued `{-1, 1}` rounding corollary).
+   - `friedgut_junta` (`L²` junta approximation, `|J| ≤ exp(22 * I / ε)`) and
+     `friedgut_junta_bool` (Boolean-valued `{-1, 1}` rounding corollary).
 -/
 
 @[expose] public section
@@ -373,7 +373,8 @@ theorem totalInfluence_eq_sum_card {n : ℕ} (f : (Fin n → Bool) → ℝ) :
   refine Finset.sum_congr rfl fun S _ ↦ ?_
   simp [Finset.sum_ite_mem, Finset.univ_inter]
 
-/-- **Boolean Poincaré / Efron–Stein inequality:** `Var(f) ≤ ∑_i Inf_i(f)`. -/
+/-- **Boolean Poincaré / Efron–Stein inequality:** `Var(f) ≤ ∑_i Inf_i(f)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Efron–Stein / Poincaré inequality on the discrete hypercube)" (relation := adapted)]
 theorem boolean_poincare {n : ℕ} (f : (Fin n → Bool) → ℝ) :
@@ -481,7 +482,8 @@ theorem boolNoiseOp_l2_le_lp {n : ℕ} {p ρ : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤
       rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, sq_abs])))
 
 /-- **Dual hypercontractive derivative bound:** for `1 < p ≤ 2`,
-`∑_{S ∋ i} (p - 1)^{|S| - 1} f̂(S)² ≤ (∫ |D_i f|^p)^{2 / p}`. -/
+`∑_{S ∋ i} (p - 1)^{|S| - 1} f̂(S)² ≤ (∫ |D_i f|^p)^{2 / p}`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Dual hypercontractive derivative inequality on the hypercube)" (relation := adapted)]
 theorem dual_hypercontractive_deriv {n : ℕ} {p : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2)
@@ -666,7 +668,8 @@ private lemma talagrand_integral_bound {r : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) :
     exact hleL.trans (by rw [div_le_div_iff₀ hLp (by linarith)]; linarith)
 
 /-- **Talagrand (1994) `L¹–L²` Variance Inequality** (universal constant `C = 4`, arbitrary
-`f : (Fin n → Bool) → ℝ`, zero smoothness or `{-1, 1}` assumption; handles `D_i f = 0` cleanly). -/
+`f : (Fin n → Bool) → ℝ`, zero smoothness or `{-1, 1}` assumption; handles `D_i f = 0` cleanly).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Talagrand L¹–L² variance inequality on the discrete hypercube)"
   (relation := adapted)]
@@ -842,7 +845,8 @@ theorem talagrand_variance_ineq {n : ℕ} (f : (Fin n → Bool) → ℝ) :
           ∫ x, |discreteDeriv n i f x| ∂(uniformBoolPi n))) := by
         rw [← Finset.mul_sum]; ring
 
-/-- **Talagrand (1994) variance inequality for `{-1, 1}`-valued Boolean functions** (`C = 8`). -/
+/-- **Talagrand (1994) variance inequality for `{-1, 1}`-valued Boolean functions** (`C = 8`).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Talagrand variance inequality for Boolean functions)" (relation := adapted)]
 theorem talagrand_variance_ineq_bool {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1) :
@@ -921,7 +925,8 @@ theorem talagrand_variance_ineq_zero_one {n : ℕ} {f : (Fin n → Bool) → ℝ
 /-! ### 4. Kahn–Kalai–Linial (1988) Theorem -/
 
 /-- **KKL total-influence lower bound:** for `n ≥ 1`, `|f| = 1`, `Var(f) > 0`, and
-`M = max_i Inf_i(f)`, `(1 / 8) * Var(f) * (1 + log(1 / M)) ≤ totalInfluence n f`. -/
+`M = max_i Inf_i(f)`, `(1 / 8) * Var(f) * (1 + log(1 / M)) ≤ totalInfluence n f`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (KKL total-influence lower bound on the discrete hypercube)" (relation := adapted)]
 theorem kkl_total_influence_lower {n : ℕ} (hn : 0 < n) {f : (Fin n → Bool) → ℝ}
@@ -961,7 +966,8 @@ theorem kkl_total_influence_lower {n : ℕ} (hn : 0 < n) {f : (Fin n → Bool) �
   rw [mul_div_assoc', le_div_iff₀ hden] at h1; linarith
 
 /-- **Kahn–Kalai–Linial (1988) Max-Influence Theorem:** for ALL `n ≥ 1` and ALL `f : (Fin n → Bool)
-→ {-1, 1}`, there exists a coordinate `i` with `(1 / 16) * Var(f) * (log n / n) ≤ Inf_i(f)`. -/
+→ {-1, 1}`, there exists a coordinate `i` with `(1 / 16) * Var(f) * (log n / n) ≤ Inf_i(f)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Kahn–Kalai–Linial max-influence theorem)" (relation := adapted)]
 theorem kkl_max_influence {n : ℕ} (hn : 0 < n) {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1) :
@@ -1029,12 +1035,14 @@ theorem kkl_max_influence {n : ℕ} (hn : 0 < n) {f : (Fin n → Bool) → ℝ} 
 
 /-! ### 5. Friedgut (1998) Junta Theorem -/
 
-/-- **Friedgut's (1998) Junta Theorem** (`L²` approximation with explicit constant `C = 22`):
-for every `f : (Fin n → Bool) → {-1, 1}` and every `ε > 0`, there exist `J : Finset (Fin n)` with
-`|J| ≤ exp(22 * I(f) / ε)` and a `J`-junta `g` with `𝔼[(f - g)²] ≤ ε`. -/
+/-- **Friedgut's (1998) Junta Theorem** ([kallenberg2021], `L²` approximation with explicit
+constant `C = 22`): for every `f : (Fin n → Bool) → {-1, 1}` and every `ε > 0`, there exist
+`J : Finset (Fin n)` with `|J| ≤ exp(22 * I(f) / ε)` and a `J`-junta `g` with `𝔼[(f - g)²] ≤ ε`.
+This differs from the general formulation by specializing to Boolean `{-1, 1}` functions with the
+explicit constant `22`. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Friedgut junta theorem on the discrete hypercube)" (relation := adapted)]
-theorem friedgut_junta_theorem {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
+theorem friedgut_junta {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (J : Finset (Fin n)) (g : (Fin n → Bool) → ℝ),
       (∀ x y, (∀ i ∈ J, x i = y i) → g x = g y) ∧
@@ -1237,18 +1245,19 @@ theorem friedgut_junta_theorem {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : �
         _ = Real.exp (22 * totalInfluence n f / ε) := by
             rw [← Real.exp_add, ← Real.exp_add]; congr 1; dsimp only [x]; ring
 
-/-- **Friedgut's (1998) Junta Theorem (Boolean-valued `{-1, 1}` corollary):**
-rounding `g` to `sign(g) ∈ {-1, 1}` gives `ℙ(f ≠ h) ≤ ε` with `|J| ≤ exp(22 * I(f) / ε)`. -/
+/-- **Friedgut's (1998) Junta Theorem (Boolean-valued `{-1, 1}` corollary, [kallenberg2021]):**
+rounding `g` to `sign(g) ∈ {-1, 1}` gives `ℙ(f ≠ h) ≤ ε` with `|J| ≤ exp(22 * I(f) / ε)`. This
+differs from the `L²` statement by rounding the approximating junta to `{-1, 1}`. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Friedgut junta theorem, Boolean-valued rounding)" (relation := adapted)]
-theorem friedgut_junta_theorem_bool {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
+theorem friedgut_junta_bool {n : ℕ} {f : (Fin n → Bool) → ℝ} (hf : ∀ x, |f x| = 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (J : Finset (Fin n)) (h : (Fin n → Bool) → ℝ),
       (∀ x, h x = 1 ∨ h x = -1) ∧
       (∀ x y, (∀ i ∈ J, x i = y i) → h x = h y) ∧
       (uniformBoolPi n).real {x | f x ≠ h x} ≤ ε ∧
       (J.card : ℝ) ≤ Real.exp (22 * totalInfluence n f / ε) := by
-  obtain ⟨J, g, hjunta, hL2, hcard⟩ := friedgut_junta_theorem hf hε
+  obtain ⟨J, g, hjunta, hL2, hcard⟩ := friedgut_junta hf hε
   let h : (Fin n → Bool) → ℝ := fun x ↦ if 0 ≤ g x then 1 else -1
   refine ⟨J, h, fun x ↦ by dsimp only [h]; split_ifs <;> simp,
     fun x y ha ↦ by dsimp only [h]; rw [hjunta x y ha], ?_, hcard⟩

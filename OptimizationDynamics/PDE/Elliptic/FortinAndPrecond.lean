@@ -66,7 +66,8 @@ omit [CompleteSpace V] [CompleteSpace Q] in
 /-- **Brezzi–Fortin Criterion (sufficiency)**:
 if `b` satisfies continuous inf-sup with constant `β > 0` and admits a Fortin operator
 `PiOp : V →L[ℝ] Vh` with `‖PiOp‖ ≤ C_F` (`C_F > 0`), then `(Vh, Qh)` satisfies discrete inf-sup with
-constant `β / C_F`. -/
+constant `β / C_F`.
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Proposition 5.4.3, Fortin criterion (sufficiency)"
   (relation := adapted)]
 theorem fortin_criterion_imp_infSup (b : V →L[ℝ] Q →L[ℝ] ℝ)
@@ -98,7 +99,8 @@ theorem fortin_criterion_imp_infSup (b : V →L[ℝ] Q →L[ℝ] ℝ)
 omit [CompleteSpace V] [CompleteSpace Q] in
 /-- **Brezzi–Fortin Criterion (converse)**:
 on complete Hilbert subspaces `Vh ≤ V`, `Qh ≤ Q`, discrete inf-sup `β_h > 0` implies the existence
-of a bounded linear Fortin operator `PiOp : V →L[ℝ] Vh` with `‖PiOp‖ ≤ ‖b‖ / β_h`. -/
+of a bounded linear Fortin operator `PiOp : V →L[ℝ] Vh` with `‖PiOp‖ ≤ ‖b‖ / β_h`.
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Proposition 5.4.3, Fortin criterion (necessity)"
   (relation := adapted)]
 theorem fortin_criterion_converse (b : V →L[ℝ] Q →L[ℝ] ℝ)
@@ -193,11 +195,17 @@ Murphy–Golub–Wathen preconditioner `P = [[A, 0], [0, S]]`, `S = B A⁻¹ B^*
 structure SaddlePointSystem (V Q : Type*)
     [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] where
+  /-- Stiffness continuous linear operator. -/
   A : V →L[ℝ] V
+  /-- Inverse of the stiffness operator `A`. -/
   Ainv : V →L[ℝ] V
+  /-- Divergence/constraint continuous linear operator. -/
   B : V →L[ℝ] Q
+  /-- Adjoint of the constraint operator `B`. -/
   Bstar : Q →L[ℝ] V
+  /-- Schur complement operator. -/
   S : Q →L[ℝ] Q
+  /-- Inverse of the Schur complement operator `S`. -/
   Sinv : Q →L[ℝ] Q
   hA_right : ∀ u, A (Ainv u) = u
   hA_left : ∀ u, Ainv (A u) = u

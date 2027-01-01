@@ -51,7 +51,8 @@ section C1Coderivative
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- **Exact Fréchet coderivative of a Fréchet differentiable single-valued map** `g : H → H`:
-`D̂*g(x₀)(y*) = {y* ∘ Dg(x₀)}`. -/
+`D̂*g(x₀)(y*) = {y* ∘ Dg(x₀)}`.
+Adapted from [mordukhovich2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mordukhovich2006 "Theorem 1.38, coderivative of strictly differentiable maps"
   (relation := adapted)]
 theorem frechetCoderivative_singleton_eq_of_hasFDerivAt
@@ -188,7 +189,8 @@ theorem frechetCoderivative_singleton_eq_of_hasFDerivAt
             exact le_max_left _ _
 
 /-- **Exact limiting (Mordukhovich) coderivative of a `C¹` single-valued map** `g : H → H`:
-`D*g(x₀)(y*) = {y* ∘ Dg(x₀)}` ([mordukhovich2006]). -/
+`D*g(x₀)(y*) = {y* ∘ Dg(x₀)}` ([mordukhovich2006]).
+Adapted; differs from [mordukhovich2006] in formalization scope. -/
 @[main_result, cite mordukhovich2006 "Theorem 1.38, coderivative of strictly differentiable maps"
   (relation := adapted)]
 theorem limitingCoderivative_singleton_eq_of_c1
@@ -339,7 +341,8 @@ theorem subdiffMap_eq_singleton_of_c1
   · rintro rfl; simp
 
 /-- **Exact Fréchet second-order subdifferential of a `C²` function**:
-`∂̂²f(x₀, ∇f(x₀))(y*) = {y* ∘ D²f(x₀)}` ([mordukhovich2006]). -/
+`∂̂²f(x₀, ∇f(x₀))(y*) = {y* ∘ D²f(x₀)}` ([mordukhovich2006]).
+Adapted; differs from [mordukhovich2006] in formalization scope. -/
 @[main_result, cite mordukhovich2006 "Section 1.3.5, second-order subdifferential of C² functions"
   (relation := adapted)]
 theorem frechetSecondOrderSubdiff_eq_of_c2
@@ -377,7 +380,8 @@ theorem frechetSecondOrderSubdiff_eq_of_c2
   exact frechetCoderivative_singleton_eq_of_hasFDerivAt (hg x₀ (mem_ball_self hr)) yStar
 
 /-- **Exact limiting (Mordukhovich) second-order subdifferential of a `C²` function**:
-`∂²f(x₀, ∇f(x₀))(y*) = {y* ∘ D²f(x₀)}` ([mordukhovich2006]). -/
+`∂²f(x₀, ∇f(x₀))(y*) = {y* ∘ D²f(x₀)}` ([mordukhovich2006]).
+Adapted; differs from [mordukhovich2006] in formalization scope. -/
 @[main_result, cite mordukhovich2006 "Section 1.3.5, second-order subdifferential of C² functions"
   (relation := adapted)]
 theorem secondOrderSubdiff_eq_of_c2
@@ -625,7 +629,8 @@ theorem tiltStable_c2_iff_pos_def_of_finite_dim [FiniteDimensional ℝ H]
 
 /-- **Mordukhovich second-order subdifferential criterion for `C²` tilt stability**
 (Poliquin–Rockafellar 1998): `x₀` is tilt-stable for some `κ > 0` iff
-`∃ c > 0, ∀ u z*, z* ∈ ∂²f(x₀, 0)(u) → c ‖u‖² ≤ z* u`. -/
+`∃ c > 0, ∀ u z*, z* ∈ ∂²f(x₀, 0)(u) → c ‖u‖² ≤ z* u`.
+Adapted from [mordukhovich2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite mordukhovich2006 "Theorem 1.3, tilt stability via second-order subdifferential"
   (relation := adapted)]
 theorem tiltStable_c2_iff_secondOrderSubdiff_coercive [CompleteSpace H]

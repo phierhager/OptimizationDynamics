@@ -57,7 +57,8 @@ theorem feynmanKac_drift_cancel {D u ut Lu k f : ℝ}
 
 /-- **Discounted Feynman–Kac representation (Karatzas–Shreve Thm. 5.7.6):**
 if the discounted Feynman–Kac process satisfies `E[Z_T] = u(t, x)` (martingale property),
-then `u(t, x) = E[D_T * g(X_T) + ∫_t^T D_r * f(r, X_r) dr]`. -/
+then `u(t, x) = E[D_T * g(X_T) + ∫_t^T D_r * f(r, X_r) dr]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 5.7.6 (Feynman–Kac representation formula)" (relation := adapted)]
 theorem feynmanKac_representation {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -67,7 +68,8 @@ theorem feynmanKac_representation {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
 
 /-- **Feynman–Kac backward parabolic PDE uniqueness:**
 any two solutions `u₁, u₂` sharing the same discounted Feynman–Kac expectation coincide
-identically at `(t, x)`. -/
+identically at `(t, x)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 5.7.6 (Uniqueness of backward parabolic PDE solutions via Feynman–Kac)"
   (relation := adapted)]
@@ -117,7 +119,8 @@ theorem ouVar_tendsto_stationary {θ : ℝ} (hθ : 0 < θ) (σ : ℝ) :
 /-- **Exact `d`-D Ornstein–Uhlenbeck Mehler quadratic solution (`g(x) = ‖x‖²`):**
 `u(t, x) = exp(-2 θ (T - t)) * ∑_i x_i² + d * ouVar θ σ (T - t)` satisfies the terminal
 condition `u(T, x) = ∑_i x_i²` and the exact `d`-D backward OU Kolmogorov PDE
-`∂_t u - θ ∑_i x_i ∂_i u + (σ² / 2) ∑_i ∂_{ii} u = 0` for **ALL `d : ℕ`, `θ ≠ 0`, `σ : ℝ`**! -/
+`∂_t u - θ ∑_i x_i ∂_i u + (σ² / 2) ∑_i ∂_{ii} u = 0` for **ALL `d : ℕ`, `θ ≠ 0`, `σ : ℝ`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.7 (Exact d-D Ornstein–Uhlenbeck Mehler quadratic solution)"
   (relation := adapted)]
@@ -171,7 +174,8 @@ theorem ou_mehler_quad_solves_pde (d : ℕ) {θ : ℝ} (hθ : θ ≠ 0) (σ T t 
 /-- **Exact `d`-D Ornstein–Uhlenbeck Mehler–Laplace solution (`g(x) = exp(⟨lam, x⟩)`):**
 `u(t, x) = exp(exp(-θ (T - t)) * ⟨lam, x⟩ + ½ * ouVar θ σ (T - t) * ‖lam‖²)` satisfies
 `u(T, x) = exp(⟨lam, x⟩)` and the exact `d`-D backward OU Kolmogorov PDE
-`∂_t u - θ ∑_i x_i ∂_i u + (σ² / 2) ∑_i ∂_{ii} u = 0` for **ALL `d : ℕ`, `θ ≠ 0`, `σ`, `lam`**! -/
+`∂_t u - θ ∑_i x_i ∂_i u + (σ² / 2) ∑_i ∂_{ii} u = 0` for **ALL `d : ℕ`, `θ ≠ 0`, `σ`, `lam`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.7 (Exact d-D Ornstein–Uhlenbeck Mehler exponential solution)"
   (relation := adapted)]
@@ -251,7 +255,8 @@ lemma hoAlpha_hasDerivAt (d : ℕ) (τ : ℝ) : HasDerivAt (hoAlpha d) (-(d : �
 /-- **Exact `d`-D killed heat equation / quantum harmonic oscillator solution (`k(x) = ½ ‖x‖²`):**
 `u(t, x) = exp(hoAlpha d (T - t) - hoBeta (T - t) * ‖x‖²)` satisfies `u(T, x) = 1` and the
 exact `d`-D Feynman–Kac PDE `∂_t u + ½ ∑_i ∂_{ii} u - ½ ‖x‖² * u = 0` for **ALL `d : ℕ`**,
-**ALL `t, T ∈ ℝ`**, and **ALL `x : Fin d → ℝ`**! -/
+**ALL `t, T ∈ ℝ`**, and **ALL `x : Fin d → ℝ`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 4.4 (Exact d-D harmonic oscillator Feynman–Kac Riccati solution)"
   (relation := adapted)]
@@ -312,7 +317,8 @@ ANY continuous killing rate `k : ℝ → ℝ`, ANY running source `f : ℝ → �
 function `u` with bounded derivatives solving
 `u_t(r, X_r) + β_r u_x(r, X_r) + ½ γ_r² u_{xx}(r, X_r) - k(r) u(r, X_r) + f(r, X_r) = 0`
 a.e. on `(a, T] × Ω` with terminal condition `u(T, x) = g(x)`:
-`E[e^{-∫₀ᵃ k} u(a, X_a)] = E[e^{-∫₀ᵀ k} g(X_T)] + ∫_a^T E[e^{-∫₀ʳ k} f(r, X_r)] dr`! -/
+`E[e^{-∫₀ᵃ k} u(a, X_a)] = E[e^{-∫₀ᵀ k} g(X_T)] + ∫_a^T E[e^{-∫₀ʳ k} f(r, X_r)] dr`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 5.7.6 (Probabilistic Feynman–Kac representation on subintervals)"
   (relation := adapted)]
@@ -420,7 +426,8 @@ theorem feynmanKac_probabilistic_repr_subinterval {T a : ℝ≥0} (haT : a ≤ T
   linarith
 
 /-- **Full Probabilistic Feynman–Kac Representation Formula (`a = 0`, Karatzas–Shreve Thm. 5.7.6):**
-`u(0, x₀) = E[exp(-∫₀ᵀ k) g(X_T)] + ∫₀ᵀ E[exp(-∫₀ʳ k) f(r, X_r)] dr`! -/
+`u(0, x₀) = E[exp(-∫₀ᵀ k) g(X_T)] + ∫₀ᵀ E[exp(-∫₀ʳ k) f(r, X_r)] dr`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 5.7.6 (Full probabilistic Feynman–Kac representation formula)"
   (relation := adapted)]
@@ -466,7 +473,8 @@ theorem feynmanKac_probabilistic_repr (T : ℝ≥0)
 /-- **Unconditional Probabilistic Uniqueness of Bounded `C^{1,2}` Parabolic PDE Solutions
 (Karatzas–Shreve Thm. 5.7.6):**
 any two bounded `C^{1,2}` solutions `u₁, u₂` of the backward Kolmogorov/Feynman–Kac PDE with the
-same killing rate `k`, source `f`, and terminal condition `g` satisfy **`u₁ 0 x₀ = u₂ 0 x₀`**! -/
+same killing rate `k`, source `f`, and terminal condition `g` satisfy **`u₁ 0 x₀ = u₂ 0 x₀`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 5.7.6 (Unconditional probabilistic uniqueness for Feynman–Kac PDEs)"
   (relation := adapted)]

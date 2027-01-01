@@ -131,7 +131,8 @@ private theorem fromBlocks_quadForm (P Q R S : Matrix (Fin n) (Fin n) ℝ)
   ring
 
 /-- **Crandall–Ishii algebraic block lemma (diagonal test):**
-if `fromBlocks X 0 0 (-Y) ⪯ fromBlocks A (-A) (-A) A`, then `X ⪯ Y` (`(Y - X).PosSemidef`)! -/
+if `fromBlocks X 0 0 (-Y) ⪯ fromBlocks A (-A) (-A) A`, then `X ⪯ Y` (`(Y - X).PosSemidef`)!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "§3, Matrix Crandall–Ishii block inequality"
   (relation := adapted)]
 theorem crandall_ishii_block_imp_le {X Y A : Matrix (Fin n) (Fin n) ℝ}
@@ -149,7 +150,8 @@ theorem crandall_ishii_block_imp_le {X Y A : Matrix (Fin n) (Fin n) ℝ}
 /-- **Sharp Crandall–Ishii Frobenius diffusion-trace inequality:**
 if `fromBlocks X 0 0 (-Y) ⪯ c • fromBlocks 1 (-1) (-1) 1`, then for ANY two diffusion matrices
 `σ₁, σ₂ : Matrix (Fin n) (Fin m) ℝ`,
-`Tr(σ₁ σ₁ᵀ X) - Tr(σ₂ σ₂ᵀ Y) ≤ c * ∑ i, ∑ j, (σ₁ i j - σ₂ i j)²`! -/
+`Tr(σ₁ σ₁ᵀ X) - Tr(σ₂ σ₂ᵀ Y) ≤ c * ∑ i, ∑ j, (σ₁ i j - σ₂ i j)²`!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992 "§3, Frobenius trace bound from Crandall–Ishii matrix lemma"
   (relation := adapted)]
 theorem crandall_ishii_frobenius_trace_le {X Y : Matrix (Fin n) (Fin n) ℝ} {c : ℝ}
@@ -477,7 +479,8 @@ and let `u, v : (Fin n → ℝ) → ℝ` satisfy:
   and `F x (v x) p X ≤ F x (v x) p Y` (e.g. from `X ⪯ Y` via degenerate ellipticity and
   `crandall_ishii_block_imp_le`!).
 
-Then **`u x ≤ v x` for ALL `x ∈ K`**! -/
+Then **`u x ≤ v x` for ALL `x ∈ K`**!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 3.3, Comparison principle for degenerate elliptic PDEs"
   (relation := adapted)]

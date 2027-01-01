@@ -66,7 +66,8 @@ section KomornikIntegralLemmas
 /-- **Komornik's sharp exponential integral decay inequality (1994, Lemma 9.1)**:
 if `E : ℝ → ℝ` is continuous, nonnegative, nonincreasing on `[0, ∞)`, and satisfies
 `∫_s^R E(r) dr ≤ T₀ * E s` for all `0 ≤ s ≤ R` (`T₀ > 0`), then for EVERY `t ≥ 0`:
-`E t ≤ exp(1 - t / T₀) * E 0`. -/
+`E t ≤ exp(1 - t / T₀) * E 0`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem komornik_integral_exp_decay {E : ℝ → ℝ} {T₀ : ℝ} (hT₀ : 0 < T₀)
     (hcont : Continuous E)
@@ -147,7 +148,8 @@ theorem komornik_integral_exp_decay {E : ℝ → ℝ} {T₀ : ℝ} (hT₀ : 0 < 
 /-- **Komornik–Nakao nonlinear polynomial integral decay inequality (Theorem 9.1)**:
 if `E : ℝ → ℝ` is continuous, nonnegative, nonincreasing on `[0, ∞)`, and satisfies
 `∫_s^R E(r)^{1+α} dr ≤ T₀ * E s` for all `0 ≤ s ≤ R` (`T₀ > 0`, `α > 0`), then for ALL `t > 0`:
-`E t ≤ (2 * T₀ / t) ^ (1 / α) * α ^ (-1 / (α * (1 + α)))`. -/
+`E t ≤ (2 * T₀ / t) ^ (1 / α) * α ^ (-1 / (α * (1 + α)))`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem komornik_integral_poly_decay {E : ℝ → ℝ} {T₀ α : ℝ}
     (hT₀ : 0 < T₀) (hα : 0 < α)
@@ -293,7 +295,8 @@ if `E : ℝ → ℝ` is nonincreasing, nonnegative, and satisfies
 `E ((k + 1) T) ≤ C_obs * (E (k T) - E ((k + 1) T))` for all `k : ℕ` (`T > 0`, `C_obs > 0`),
 then for ALL `t ≥ 0`:
 `E t ≤ ((C_obs + 1) / C_obs) * exp(-ω * t) * E 0`
-with `ω = (1 / T) * log ((C_obs + 1) / C_obs) > 0`. -/
+with `ω = (1 / T) * log ((C_obs + 1) / C_obs) > 0`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem haraux_obs_to_exp_decay {E : ℝ → ℝ} {T C_obs : ℝ}
     (hT : 0 < T) (hC : 0 < C_obs)
@@ -361,7 +364,8 @@ end KomornikIntegralLemmas
 section BoundaryDampedWave1D
 
 /-- **Exact integrated energy dissipation identity** for the 1D boundary-damped wave equation
-(`u_t(t, 0) = 0`, `u_x(t, L) = -k u_t(t, L)`): `E(0) - E(T) = k ∫₀ᵀ u_t(t, L)² dt`. -/
+(`u_t(t, 0) = 0`, `u_x(t, L) = -k u_t(t, L)`): `E(0) - E(T) = k ∫₀ᵀ u_t(t, L)² dt`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem wave1D_damping_energy_integral_eq {L k T : ℝ} {E : ℝ → ℝ} {ut_L : ℝ → ℝ}
     (hE_d : ∀ t ∈ uIcc (0 : ℝ) T, HasDerivAt E (-k * ut_L t ^ 2) t)
@@ -375,7 +379,8 @@ theorem wave1D_damping_energy_integral_eq {L k T : ℝ} {E : ℝ → ℝ} {ut_L 
 /-- **Lions–Komornik boundary-damping energy integral bound**:
 combining the multiplier identity `∫₀ᵀ E = (L / 2) ∫₀ᵀ (u_t(L)² + u_x(L)²) - (M(T) - M(0))`
 with exact dissipation `E(0) - E(T) = k ∫₀ᵀ u_t(L)²` and `|M(t)| ≤ L E(t)` gives:
-`∫₀ᵀ E(t) dt ≤ (2 L + (L / 2) (k + k⁻¹)) * E(0)`. -/
+`∫₀ᵀ E(t) dt ≤ (2 L + (L / 2) (k + k⁻¹)) * E(0)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem wave1D_boundary_damping_flux_le {L k s R : ℝ}
     (hL : 0 < L) (hk : 0 < k) (hs : 0 ≤ s) (hsR : s ≤ R)
@@ -399,7 +404,8 @@ theorem wave1D_boundary_damping_flux_le {L k s R : ℝ}
   nlinarith
 
 /-- **Uniform exponential stabilization with explicit impedance-matched rate `T₀(L, k)`**:
-`E(t) ≤ exp(1 - t / T₀(L, k)) * E(0)` where `T₀(L, k) = 2 L + (L / 2)(k + k⁻¹)`. -/
+`E(t) ≤ exp(1 - t / T₀(L, k)) * E(0)` where `T₀(L, k) = 2 L + (L / 2)(k + k⁻¹)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem wave1D_boundary_damping_uniform_exp {L k : ℝ} (hL : 0 < L) (hk : 0 < k)
     {E : ℝ → ℝ} (hcont : Continuous E)
@@ -413,7 +419,8 @@ theorem wave1D_boundary_damping_uniform_exp {L k : ℝ} (hL : 0 < L) (hk : 0 < k
 for a d'Alembert wave `u(t, x) = f(x + t) + g(x - t)` on `[0, L]` with left Dirichlet BC
 `g(-t) = -f(t)` (so `g'(-t) = f'(t)`) and right transparent absorbing BC `u_x(t, L) = -u_t(t, L)`
 (`f'(L + t) = 0` for all `t ≥ 0`), EVERY wave satisfies `u_t(t, x) = 0` and `u_x(t, x) = 0`
-for all `t ≥ 2 L` and all `x ∈ [0, L]` (exact extinction in one round trip!). -/
+for all `t ≥ 2 L` and all `x ∈ [0, L]` (exact extinction in one round trip!).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 2" (relation := adapted)]
 theorem wave1D_optimal_impedance_deadbeat {L : ℝ} {f' g' : ℝ → ℝ}
     (hbc_left : ∀ t ≥ 0, g' (-t) = f' t)
@@ -442,7 +449,8 @@ section InternalDampingAndTraps
 functional `E_ε(t) = E(t) + ε M(t)`:
 given `|M(t)| ≤ c_P E(t)`, `E'(t) ≤ -a₀ K(t)`, and `M'(t) ≤ -E(t) + C_d K(t)` (`c_P, a₀, C_d > 0`),
 choosing `ε = min (1 / (2 c_P)) (a₀ / C_d)` yields uniform exponential decay:
-`E(t) ≤ 3 * exp(-(2 / 3) * ε * t) * E(0)`. -/
+`E(t) ≤ 3 * exp(-(2 / 3) * ε * t) * E(0)`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem wave_internal_damping_lyapunov {c_P a₀ C_d T : ℝ}
     (hcP : 0 < c_P) (ha₀ : 0 < a₀) (hCd : 0 < C_d) (hT : 0 ≤ T)
@@ -512,7 +520,8 @@ theorem wave_internal_damping_lyapunov {c_P a₀ C_d T : ℝ}
     _ = 3 * Real.exp (-ω * T) * E 0 := by ring
 
 /-- **Zero-damping counterexample (`k = 0`, Neumann boundary)**:
-when the boundary damping vanishes, energy is exactly conserved (`E(t) = E(0)`). -/
+when the boundary damping vanishes, energy is exactly conserved (`E(t) = E(0)`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 2" (relation := adapted)]
 theorem wave1D_undamped_neumann_no_decay {E : ℝ → ℝ} {ut_L : ℝ → ℝ} {T : ℝ}
     (hE_d : ∀ t ∈ Icc (0 : ℝ) T, HasDerivAt E (-(0 : ℝ) * ut_L t ^ 2) t) :
@@ -535,7 +544,8 @@ theorem wave1D_undamped_neumann_no_decay {E : ℝ → ℝ} {ut_L : ℝ → ℝ} 
     (h2 (left_mem_Icc.mpr ht.1) (right_mem_Icc.mpr ht.1) ht.1)
 
 /-- **Overdamping trap (`k → +∞`)**: the guaranteed boundary-damping decay rate
-`ω(k) = 1 / (2 L + (L / 2)(k + k⁻¹))` vanishes as `k → +∞`. -/
+`ω(k) = 1 / (2 L + (L / 2)(k + k⁻¹))` vanishes as `k → +∞`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem wave1D_overdamping_rate_tendsto_zero {L : ℝ} (hL : 0 < L) :
     Tendsto (fun k : ℝ ↦ 1 / (2 * L + (L / 2) * (k + k⁻¹))) atTop (𝓝 0) := by

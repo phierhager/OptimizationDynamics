@@ -58,7 +58,8 @@ namespace OptimizationDynamics.PDE.Elliptic.PoincareWirtingerInd
 section LpFriedrichs
 
 /-- **Exact 1D `L^p` Hölder–Jensen inequality** (`p ≥ 1`, `a ≤ b`):
-`|∫_a^b g|^p ≤ (b - a)^(p - 1) * ∫_a^b |g|^p`, proved via weighted AM–GM. -/
+`|∫_a^b g|^p ≤ (b - a)^(p - 1) * ∫_a^b |g|^p`, proved via weighted AM–GM.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 4" (relation := adapted)]
 theorem interval_abs_integral_rpow_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) {g : ℝ → ℝ}
     (hg : IntervalIntegrable g volume a b)
@@ -140,7 +141,8 @@ theorem interval_abs_integral_rpow_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ 
         field_simp [hL.ne']
 
 /-- **Unconditional 1D `L^p` Friedrichs–Poincaré inequality** (`p ≥ 1`, `a ≤ b`):
-if `f a = 0`, then `∫_a^b |f x|^p dx ≤ (b - a)^p * ∫_a^b |f' s|^p ds`. -/
+if `f a = 0`, then `∫_a^b |f x|^p dx ≤ (b - a)^p * ∫_a^b |f' s|^p ds`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.13" (relation := adapted)]
 theorem friedrichs_1d_lp {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) {f f' : ℝ → ℝ}
     (hderiv : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
@@ -190,7 +192,8 @@ theorem friedrichs_1d_lp {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) {f f' : �
 
 /-- **Unconditional `d`-D `L^p` Friedrichs–Poincaré inequality on an arbitrary coordinate box**
 (ALL `d = n + 1`, ALL `p ≥ 1`, ANY face `j : Fin (n + 1)` on which `u` vanishes):
-`∫_{pwBox a b} |u x|^p ≤ (b_j - a_j)^p * ∫_{pwBox a b} |∂_j u x|^p`. -/
+`∫_{pwBox a b} |u x|^p ≤ (b_j - a_j)^p * ∫_{pwBox a b} |∂_j u x|^p`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.13" (relation := adapted)]
 theorem friedrichs_box_lp {n : ℕ} {a b : Fin (n + 1) → ℝ} {p : ℝ}
     (hab : ∀ k : Fin (n + 1), a k ≤ b k) (hp : 1 ≤ p) (j : Fin (n + 1))
@@ -285,7 +288,8 @@ lemma volume_pwBox_toReal {d : ℕ} {a b : Fin d → ℝ} (hab : ∀ i, a i ≤ 
 for every `C¹` function `u` on `Π_i [a_i, b_i]` with continuous partial derivatives `∂_i u`,
 letting `u_Q = |Q|⁻¹ ∫_Q u`,
 $$\int_Q (u(x) - u_Q)^2\,dx \;\le\; \frac{M^2}{2} \int_Q \sum_{i=1}^d (\partial_i u(x))^2\,dx,$$
-with the **exact dimension-free constant `M² / 2` completely independent of `d`!** -/
+with the **exact dimension-free constant `M² / 2` completely independent of `d`!**
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.8.1" (relation := adapted)]
 theorem poincare_wirtinger_box_l2 : ∀ {d : ℕ} {a b : Fin d → ℝ} {M : ℝ}
     (_hab : ∀ i : Fin d, a i < b i) (_hM : ∀ i : Fin d, b i - a i ≤ M) (_hM_nn : 0 ≤ M)

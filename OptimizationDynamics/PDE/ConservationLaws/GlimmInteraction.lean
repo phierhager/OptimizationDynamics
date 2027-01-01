@@ -71,8 +71,11 @@ section WaveFrontsAndPotentials
 
 /-- A single wave front in an `n`-family strictly hyperbolic system (`λ₀ < λ₁ < ⋯ < λ_{n-1}`). -/
 structure WaveFront (n : ℕ) where
+  /-- Spatial position of the wave front. -/
   pos : ℝ
+  /-- Characteristic family index of the wave front. -/
   fam : Fin n
+  /-- Signed amplitude (strength) of the wave front. -/
   strength : ℝ
 
 /-- **Bressan (2000) ordered approaching relation** for a pair `(α, β)` with `α` to the left

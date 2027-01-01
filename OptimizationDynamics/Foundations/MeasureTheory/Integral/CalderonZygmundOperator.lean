@@ -305,7 +305,8 @@ private lemma czBad_l1_piece_le {d : ℕ} {E : Type*} [NormedAddCommGroup E] [No
     _ = 2 * (∫⁻ x in czCube k m, ‖f x‖ₑ) := (two_mul _).symm
 
 /-- **Unconditional `d`-D Calderón–Zygmund Decomposition** (ALL `d ≥ 1`, arbitrary real Banach
-space `E`, arbitrary `f ∈ L¹(ℝ^d; E)`, arbitrary `λ > 0`). -/
+space `E`, arbitrary `f ∈ L¹(ℝ^d; E)`, arbitrary `λ > 0`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5, Covering and decomposition" (relation := adapted)]
 theorem calderon_zygmund_decomp {d : ℕ} (hd : 0 < d) {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -625,7 +626,8 @@ lemma czWeakConst_nonneg (d : ℕ) {c_d A₂ B : ℝ} (hc : 0 ≤ c_d) (hB : 0 �
 
 /-- **Calderón–Zygmund Weak `(1, 1)` Singular Integral Theorem (Hörmander Condition)**:
 for ALL `d ≥ 1`, arbitrary real Banach spaces `E, F`, dilation factor `c_d ≥ 1`, `L²`-bound `A₂`,
-and kernel `K : ℝ^d → ℝ^d → H` satisfying the weakest Hörmander integral condition. -/
+and kernel `K : ℝ^d → ℝ^d → H` satisfying the weakest Hörmander integral condition.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 4.13 (Riesz–Thorin / interpolation)" (relation := adapted)]
 theorem calderon_zygmund_weak_one_one {d : ℕ} (hd : 0 < d) {E F H : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -862,7 +864,8 @@ theorem calderon_zygmund_weak_one_one {d : ℕ} (hd : 0 < d) {E F H : Type*}
   congr 2; unfold czWeakConst; ring
 
 /-- **Calderón–Zygmund Strong `(p, p)` Singular Integral Theorem (`∀ 1 < p < 2`)**:
-chains weak `(1, 1)` and `L²`-boundedness straight into `marcinkiewicz_interpolation_eLpNorm`. -/
+chains weak `(1, 1)` and `L²`-boundedness straight into `marcinkiewicz_interpolation_eLpNorm`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 4.13 (Riesz–Thorin / interpolation)" (relation := adapted)]
 theorem calderon_zygmund_strong_lp {d : ℕ} {E F : Type*}
     [NormedAddCommGroup E] [NormedAddCommGroup F]
@@ -915,7 +918,8 @@ theorem calderon_zygmund_strong_lp {d : ℕ} {E F : Type*}
   rwa [he1, he2] at h
 
 /-- **Dual Strong `(p, p)` Theorem (`∀ 2 < p < ∞`)**: if `T*` is bounded on `L^q` (`1/p + 1/q = 1`)
-and `eLpNorm (T f) p` satisfies duality against `L^q`, then `‖T f‖_p ≤ C_q ‖f‖_p`. -/
+and `eLpNorm (T f) p` satisfies duality against `L^q`, then `‖T f‖_p ≤ C_q ‖f‖_p`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 4.13 (Riesz–Thorin / interpolation)" (relation := adapted)]
 theorem calderon_zygmund_strong_lp_dual {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {T Tadj : (α → ℝ) → (α → ℝ)} {p q C_q : ℝ} (hp : 1 < p) (hq : 1 < q)
@@ -973,7 +977,8 @@ section LipschitzKernelCriterion
 /-- **Standard Lipschitz-Kernel ⇒ Hörmander Criterion (`∀ d ≥ 1`)** via dyadic annulus summation:
 if `‖K x y - K x y₀‖ ≤ C_K * ‖y - y₀‖ / ‖x - y₀‖ ^ (d + 1)` on `{x | 2 ‖y - y₀‖ ≤ ‖x - y₀‖}`,
 then `∫⁻ x in {x | 2 ‖y - y₀‖ ≤ ‖x - y₀‖}, ‖K x y - K x y₀‖ₑ ≤`
-`ENNReal.ofReal (C_K * 2^d * (2^d - 1))`. -/
+`ENNReal.ofReal (C_K * 2^d * (2^d - 1))`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5, Covering and decomposition" (relation := adapted)]
 theorem hormander_of_lip_kernel {d : ℕ} (hd : 0 < d) {H : Type*} [NormedAddCommGroup H]
     {K : (Fin d → ℝ) → (Fin d → ℝ) → H} {C_K : ℝ} (hCK : 0 ≤ C_K)

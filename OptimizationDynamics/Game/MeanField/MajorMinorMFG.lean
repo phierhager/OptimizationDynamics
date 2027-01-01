@@ -156,8 +156,11 @@ theorem gibbs_variational_identity {ι : Type*} [Fintype ι] [Nonempty ι]
 /-- A finite-state **ergodic Mean-Field Game** with positive reference transition kernel `P₀`,
 KL regularization `ε > 0`, and mean-field running cost `cost : (S → ℝ) → S → ℝ`. -/
 structure ErgodicMFG (S : Type*) [Fintype S] where
+  /-- Reference Markov transition kernel. -/
   refKernel : S → S → ℝ
+  /-- Stage cost function. -/
   cost : (S → ℝ) → S → ℝ
+  /-- Entropy regularization parameter. -/
   reg : ℝ
   reg_pos : 0 < reg
   refKernel_pos : ∀ s s', 0 < refKernel s s'

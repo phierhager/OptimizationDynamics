@@ -223,6 +223,7 @@ lemma integrable_kernel {A : Type*} [MeasurableSpace A]
   exact (integrable_const C).mono' v.measurable_toFun.aestronglyMeasurable
     (ae_of_all _ fun s' ↦ by rw [Real.norm_eq_abs]; exact hC s')
 
+@[nolint unusedArguments]
 lemma measurable_integral_kernel {A : Type*} [MeasurableSpace A]
     (Q : Kernel (S × A) S) [IsMarkovKernel Q] (v : BM S) (a : A) :
     Measurable (fun s ↦ ∫ s', v s' ∂(Q (s, a))) :=
@@ -381,7 +382,8 @@ theorem bellmanBM_const_shift (M : BorelMDP S A) (v : BM S) (c : ℝ) (s : S) :
     have h1 := qVal_le_bellmanFun M (v + BM.const c) ha
     rw [hq a, hval] at h1; exact h1
 
-/-- **`β`-Contraction of the Bellman operator** on `BM S`. -/
+/-- **`β`-Contraction of the Bellman operator** on `BM S`.
+Adapted from [bertsekas1978]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bertsekas1978 "Chapter 6, Proposition 6.1" (relation := adapted)]
 theorem bellmanBM_contracting (M : BorelMDP S A) :
     ContractingWith ⟨M.β, M.hβ0⟩ (bellmanBM M) := by
@@ -405,20 +407,23 @@ def optimalValueBM (M : BorelMDP S A) : BM S :=
   (bellmanBM_contracting M).fixedPoint (bellmanBM M)
 
 /-- **Bellman Optimality Equation** for the unique fixed point `v*`:
-`v*(s) = max_{a ∈ A(s)} (r(s, a) + β ∫ v*(s') Q(s, a; ds'))` everywhere on `S`. -/
+`v*(s) = max_{a ∈ A(s)} (r(s, a) + β ∫ v*(s') Q(s, a; ds'))` everywhere on `S`.
+Adapted from [bellman1957]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bellman1957 "Chapter III" (relation := adapted)]
 theorem optimalValueBM_fixed (M : BorelMDP S A) :
     bellmanBM M (optimalValueBM M) = optimalValueBM M :=
   (bellmanBM_contracting M).fixedPoint_isFixedPt
 
-/-- **Uniqueness** of the Bellman fixed point in `BM S`. -/
+/-- **Uniqueness** of the Bellman fixed point in `BM S`.
+Adapted from [hernandezlerma1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite hernandezlerma1996 "Chapter 4, Theorem 4.2.3" (relation := adapted)]
 theorem optimalValueBM_unique (M : BorelMDP S A) {v : BM S} (hv : bellmanBM M v = v) :
     v = optimalValueBM M :=
   (bellmanBM_contracting M).fixedPoint_unique hv
 
 /-- **Geometric Convergence of Value Iteration**:
-`dist (T^[n] v₀) v* ≤ β^n * dist v₀ v*` for every `v₀ ∈ BM S` and `n : ℕ`. -/
+`dist (T^[n] v₀) v* ≤ β^n * dist v₀ v*` for every `v₀ ∈ BM S` and `n : ℕ`.
+Adapted from [hernandezlerma1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite hernandezlerma1996 "Chapter 4, Theorem 4.2.3" (relation := adapted)]
 theorem valueIterationBM_geom_conv (M : BorelMDP S A) (v₀ : BM S) (n : ℕ) :
     dist ((bellmanBM M)^[n] v₀) (optimalValueBM M) ≤
@@ -445,7 +450,8 @@ theorem valueIterationBM_aposteriori (M : BorelMDP S A) (v₀ : BM S) (n : ℕ) 
 /-- **Existence of a Borel-Measurable Optimal Stationary Deterministic Policy**
 (Bertsekas–Shreve 1978, Prop. 6.2; Hernández-Lerma–Lasserre 1996, Thm. 4.2.3):
 via `MeasurableBerge.exists_measurable_maximizer`, there exists a Borel-measurable selector
-`f* : S → A` with `f* s ∈ M.feas s` and `qVal M v* (s, f* s) = v* s` for every `s : S`! -/
+`f* : S → A` with `f* s ∈ M.feas s` and `qVal M v* (s, f* s) = v* s` for every `s : S`!
+Adapted from [bertsekas1978]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bertsekas1978 "Chapter 6, Proposition 6.2" (relation := adapted)]
 theorem exists_optimal_stationary_policy (M : BorelMDP S A) :
     ∃ f : S → A, Measurable f ∧ (∀ s, f s ∈ M.feas s) ∧
@@ -525,7 +531,8 @@ theorem policyValue_le_optimal (M : BorelMDP S A) (f : S → A) (hf : Measurable
         exact lt_of_le_of_lt (BM.abs_sub_le_dist _ _ s) (hN n hn)⟩
   exact le_of_tendsto hlim (Eventually.of_forall fun n ↦ hle n s)
 
-/-- **Optimality of the measurable Bellman selector**: `V^{f*}(s) = v*(s)` everywhere on `S`! -/
+/-- **Optimality of the measurable Bellman selector**: `V^{f*}(s) = v*(s)` everywhere on `S`!
+Adapted from [hernandezlerma1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite hernandezlerma1996 "Chapter 4, Theorem 4.2.3" (relation := adapted)]
 theorem policyValue_optimal_eq (M : BorelMDP S A) (f : S → A) (hf : Measurable f)
     (hopt : ∀ s, qVal M (optimalValueBM M) (s, f s) = optimalValueBM M s) :
@@ -724,7 +731,8 @@ lemma bellmanBCF_apply (M : FellerMDP S A) (v : S →ᵇ ℝ) (s : S) :
     bellmanBCF M v s = ⨆ a : A, qValF M v (s, a) := by
   simp [bellmanBCF]
 
-/-- **`β`-Contraction of the Feller Bellman operator** on `S →ᵇ ℝ`! -/
+/-- **`β`-Contraction of the Feller Bellman operator** on `S →ᵇ ℝ`!
+Adapted from [bertsekas1978]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bertsekas1978 "Chapter 6, Proposition 6.1" (relation := adapted)]
 theorem bellmanBCF_contracting (M : FellerMDP S A) :
     ContractingWith ⟨M.β, M.hβ0⟩ (bellmanBCF M) := by
@@ -774,7 +782,8 @@ theorem valueIterationBCF_geom_conv (M : FellerMDP S A) (v₀ : S →ᵇ ℝ) (n
           mul_le_mul_of_nonneg_left ih M.hβ0
       _ = M.β ^ (n + 1) * ‖v₀ - optimalValueBCF M‖ := by ring
 
-/-- **Borel-measurable optimal stationary policy** for a Feller MDP (via `MeasurableBerge`). -/
+/-- **Borel-measurable optimal stationary policy** for a Feller MDP (via `MeasurableBerge`).
+Adapted from [bertsekas1978]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bertsekas1978 "Chapter 6, Proposition 6.2" (relation := adapted)]
 theorem FellerMDP.exists_optimal_stationary_policy (M : FellerMDP S A) :
     ∃ f : S → A, Measurable f ∧
@@ -909,7 +918,8 @@ def shapleyOp [Nonempty A] [Nonempty B] (G : BorelZeroSumGame S A B) (v : BM S) 
         rintro _ ⟨b, rfl⟩; exact (abs_le.mp (abs_gameQ_le G v s a b)).1⟩ b₀).trans
         (abs_le.mp (abs_gameQ_le G v s a b₀)).2⟩⟩
 
-/-- **`β`-Contraction of the Shapley operator** (Shapley 1953) on `BM S`! -/
+/-- **`β`-Contraction of the Shapley operator** (Shapley 1953) on `BM S`!
+Adapted from [shapley1953]; differs from the cited statement in formalization scope. -/
 @[main_result, cite shapley1953 "Theorem 1" (relation := adapted)]
 theorem shapleyOp_contracting [Nonempty A] [Nonempty B] (G : BorelZeroSumGame S A B) :
     ContractingWith ⟨G.β, G.hβ0⟩ (shapleyOp G) := by

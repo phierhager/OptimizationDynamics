@@ -296,7 +296,8 @@ theorem mergeFronts_cancellation_eq {m : ℕ} (S : FrontState (m + 1)) (i : Fin 
 
 /-- **Strictly convex shock-collision theorem**: two colliding Lax shocks `uR < uM < uL` always
 merge into a **single Lax shock `uR < uL`** with strictly intermediate Rankine–Hugoniot speed
-`s_{MR} < s_{LR} < s_{LM}` (zero new rarefactions created!). -/
+`s_{MR} < s_{LR} < s_{LM}` (zero new rarefactions created!).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 3.4, shock collisions for convex fluxes"
   (relation := adapted)]
 theorem convex_shock_collision_is_lax_shock {f : ℝ → ℝ}

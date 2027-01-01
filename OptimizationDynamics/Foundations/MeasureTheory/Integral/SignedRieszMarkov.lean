@@ -75,6 +75,7 @@ lemma posPartC_sub_negPartC (f : C(K, ℝ)) : posPartC f - negPartC f = f := by
   · rw [max_eq_left h, max_eq_right (by linarith), sub_zero]
   · rw [max_eq_right h, max_eq_left (by linarith), zero_sub, neg_neg]
 
+/-- Pointwise absolute value `f⁺ + f⁻` in `C(K, ℝ)`. -/
 def absC (f : C(K, ℝ)) : C(K, ℝ) := posPartC f + negPartC f
 
 lemma absC_apply (f : C(K, ℝ)) (x : K) : absC f x = |f x| := by
@@ -480,8 +481,9 @@ private lemma regular_add {μ ν : Measure K} [μ.Regular] [ν.Regular] :
 
 /-- **Uniqueness for Signed Riesz–Markov–Kakutani**: if `(μ₁⁺, μ₁⁻)` and `(μ₂⁺, μ₂⁻)` are
 mutually singular regular finite Borel measures representing the same linear functional on
-`C(K, ℝ)`, then `μ₁⁺ = μ₂⁺ ∧ μ₁⁻ = μ₂⁻`. -/
-@[main_result]
+`C(K, ℝ)`, then `μ₁⁺ = μ₂⁺ ∧ μ₁⁻ = μ₂⁻` ([rudin1987]). This differs from the complex statement
+by specializing to real-valued functionals represented as `ν⁺ - ν⁻`. -/
+@[main_result, cite rudin1987 "Theorem 6.19 (Uniqueness)" (relation := adapted)]
 theorem signed_riesz_markov_unique
     {μ₁p μ₁m μ₂p μ₂m : Measure K}
     [IsFiniteMeasure μ₁p] [IsFiniteMeasure μ₁m] [IsFiniteMeasure μ₂p] [IsFiniteMeasure μ₂m]
@@ -534,8 +536,9 @@ theorem signed_riesz_markov_unique
 on any compact Hausdorff Borel space `K` (no metrizability or separability assumed), every
 `Λ : StrongDual ℝ C(K, ℝ)` is uniquely represented by a pair of mutually singular regular finite
 Borel measures `ν⁺, ν⁻ : Measure K` with exact total-variation norm
-`(ν⁺ univ + ν⁻ univ).toReal = ‖Λ‖`. -/
-@[main_result]
+`(ν⁺ univ + ν⁻ univ).toReal = ‖Λ‖` ([rudin1987]). This differs from the complex statement by
+representing real functionals as Jordan differences `ν⁺ - ν⁻` with `ν⁺ ⟂ₘ ν⁻`. -/
+@[main_result, cite rudin1987 "Theorem 6.19 (Signed Riesz–Markov–Kakutani)" (relation := adapted)]
 theorem signed_riesz_markov_kakutani (Λ : StrongDual ℝ C(K, ℝ)) :
     ∃ (νp νm : Measure K),
       IsFiniteMeasure νp ∧ IsFiniteMeasure νm ∧
@@ -703,8 +706,10 @@ theorem signed_riesz_markov_kakutani (Λ : StrongDual ℝ C(K, ℝ)) :
 
 /-- **Positive-Cone Riesz–Markov–Kakutani Corollary**:
 if `Λ : StrongDual ℝ C(K, ℝ)` is positive (`∀ f ≥ 0, 0 ≤ Λ f`), then there exists a unique
-regular finite Borel measure `μ` representing `Λ`, with exact mass `(μ univ).toReal = ‖Λ‖`. -/
-@[main_result]
+regular finite Borel measure `μ` representing `Λ`, with exact mass `(μ univ).toReal = ‖Λ‖`
+([rudin1987]). This differs from the signed statement by specializing to positive functionals. -/
+@[main_result, cite rudin1987 "Theorem 2.14 (Positive Riesz–Markov–Kakutani)"
+  (relation := adapted)]
 theorem pos_strongDual_riesz_measure (Λ : StrongDual ℝ C(K, ℝ))
     (hpos : ∀ f : C(K, ℝ), 0 ≤ f → 0 ≤ Λ f) :
     ∃! μ : Measure K,

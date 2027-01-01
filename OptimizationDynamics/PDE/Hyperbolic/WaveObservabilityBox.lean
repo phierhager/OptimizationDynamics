@@ -57,7 +57,8 @@ namespace OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityBox
 
 section PointwiseIdentities
 
-/-- **Exact pointwise energy-flux identity** for `u_{tt} = ∑_i u_{ii}` (all `d : ℕ`). -/
+/-- **Exact pointwise energy-flux identity** for `u_{tt} = ∑_i u_{ii}` (all `d : ℕ`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem wave_energy_density_id {d : ℕ} (ut utt : ℝ) (du dtu d2u : Fin d → ℝ)
     (hpde : utt = ∑ i : Fin d, d2u i) :
@@ -72,7 +73,8 @@ for any solution of `u_{tt} = ∑_i u_{ii}` with symmetric Hessian `u_{ij} = u_{
 $$\partial_t\Bigl[u_t\bigl(M u + \tfrac{d-1}{2} u\bigr)\Bigr]
   - \sum_i \partial_i\Bigl[u_i\bigl(M u + \tfrac{d-1}{2} u\bigr)
     + \tfrac{1}{2} m_i(u_t^2 - \|\nabla u\|^2)\Bigr]
-  = -\tfrac{1}{2}\bigl(u_t^2 + \|\nabla u\|^2\bigr).$$ -/
+  = -\tfrac{1}{2}\bigl(u_t^2 + \|\nabla u\|^2\bigr).$$
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem wave_morawetz_pointwise_id {d : ℕ} (u ut utt : ℝ)
     (m du dtu : Fin d → ℝ) (d2u : Fin d → Fin d → ℝ)
@@ -137,7 +139,8 @@ theorem wave_morawetz_pointwise_id {d : ℕ} (u ut utt : ℝ)
 /-- **Exact Lions–Komornik cross-term algebraic identity** (all `d : ℕ`):
 `(M u + ((d - 1)/2) u)² = (M u)² + ((d - 1)/2) * (∑_j ∂_j (m_j u²)) - ((d² - 1)/4) u²`.
 Since `d² - 1 ≥ 0` for all `d ≥ 1`, integrating over `Q` with `u = 0` on `∂Q` drops the
-lower-order `u²` term **with zero Poincaré constant**! -/
+lower-order `u²` term **with zero Poincaré constant**!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem wave_cross_term_algebra_id {d : ℕ} (u : ℝ) (m du : Fin d → ℝ) :
     let Mu : ℝ := ∑ j : Fin d, m j * du j
@@ -205,7 +208,8 @@ lemma box_partial_integral_eq_face {n : ℕ} {a b : Fin (n + 1) → ℝ}
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt (hderiv y hy) (hdF_slice y hy)
 
 /-- **Unconditional `d`-D box divergence theorem** (`∀ d = n + 1`):
-`∫_Q ∑_j ∂_j F_j = ∑_j ∫_{Q_j} (F_j(b_j, y) - F_j(a_j, y)) dy`. -/
+`∫_Q ∑_j ∂_j F_j = ∑_j ∫_{Q_j} (F_j(b_j, y) - F_j(a_j, y)) dy`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Appendix C.1" (relation := adapted)]
 theorem box_div_eq_face_sum {n : ℕ} {a b : Fin (n + 1) → ℝ}
     (hab : ∀ k : Fin (n + 1), a k ≤ b k)
@@ -232,7 +236,8 @@ if:
   `½ ∑_i ∫₀ᵀ ∫_{Q_i} [(b_i - x₀_i) (g_hi i t y)² + (x₀_i - a_i) (g_lo i t y)²] dy dt`,
 - **Exact Lions–Komornik cross-term bound:** `|X 0| ≤ R * E₀` and `|X T| ≤ R * E₀`,
 then
-`2 (T - 2 R) E₀ ≤ R ∑_i ∫₀ᵀ ∫_{Q_i} [1_{b_i > x₀_i} g_hi² + 1_{x₀_i > a_i} g_lo²] dy dt`! -/
+`2 (T - 2 R) E₀ ≤ R ∑_i ∫₀ᵀ ∫_{Q_i} [1_{b_i > x₀_i} g_hi² + 1_{x₀_i > a_i} g_lo²] dy dt`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem wave_observability_box {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ} {T R E₀ : ℝ}
     (_hR_pos : 0 < R)
@@ -299,7 +304,8 @@ theorem wave_observability_box {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ} {T R E
 /-- **Unconditional Lions–Komornik cross-term integral bound** (all `d = n + 1`):
 given `∫_Q (M u + ((d - 1)/2) u)² ≤ ∫_Q (M u)²` (from `wave_cross_term_algebra_id` +
 `box_div_eq_face_sum` with `u = 0` on `∂Q`) and `∑_i m_i² ≤ R²` on `Q`, proves
-`|∫_Q u_t (M u + ((d - 1)/2) u)| ≤ R (½ ∫_Q (u_t² + ∑_i u_i²))` with **zero Poincaré constant**! -/
+`|∫_Q u_t (M u + ((d - 1)/2) u)| ≤ R (½ ∫_Q (u_t² + ∑_i u_i²))` with **zero Poincaré constant**!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem wave_cross_term_bound_box {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ} {R : ℝ} (hR : 0 < R)
     (hRad : ∀ x ∈ pwBox a b, ∑ i : Fin (n + 1), (x i - x₀ i) ^ 2 ≤ R ^ 2)

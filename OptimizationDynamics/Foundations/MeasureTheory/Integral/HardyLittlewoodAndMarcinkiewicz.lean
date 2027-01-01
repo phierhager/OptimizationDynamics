@@ -127,7 +127,8 @@ private lemma lintegral_rpow_Ioi_zero_eq_top {p : ℝ} (hp : 0 < p) :
 
 /-- **Extended-real layer-cake formula (Cavalieri's principle)** with no `σ`-finiteness or
 finiteness hypothesis on `f`: for every `AEMeasurable f : α → ℝ≥0∞` and every `p > 0`,
-`∫⁻ ω, f ω ^ p ∂μ = ∫⁻ t in Ioi 0, ENNReal.ofReal (p * t ^ (p - 1)) * μ {ω | ofReal t < f ω}`. -/
+`∫⁻ ω, f ω ^ p ∂μ = ∫⁻ t in Ioi 0, ENNReal.ofReal (p * t ^ (p - 1)) * μ {ω | ofReal t < f ω}`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Section 4.3, Layer cake representation" (relation := adapted)]
 theorem lintegral_rpow_eq_lintegral_meas_lt {α : Type*} [MeasurableSpace α] (μ : Measure α)
     {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) {p : ℝ} (hp : 0 < p) :
@@ -510,7 +511,8 @@ private lemma inv_weak_bound {α β E : Type*} [MeasurableSpace α] [MeasurableS
 
 /-- **Marcinkiewicz Interpolation Theorem — `p₁ = ∞` endpoint** (arbitrary measurable spaces
 `(α, μ)` and `(β, ν)`, no `σ`-finiteness, arbitrary normed domain `E`, arbitrary `0 < p₀ < p < ∞`,
-and any a.e.-subadditive operator `T : (α → E) → (β → ℝ≥0∞)`). -/
+and any a.e.-subadditive operator `T : (α → E) → (β → ℝ≥0∞)`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 4.13 (Riesz–Thorin / interpolation)" (relation := adapted)]
 theorem marcinkiewicz_interpolation_top {α β E : Type*}
     [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup E]
@@ -683,7 +685,8 @@ theorem marcinkiewicz_interpolation_top_eLpNorm {α β E F : Type*}
 
 /-- **Marcinkiewicz Interpolation Theorem — Finite Endpoints `0 < p₀ < p < p₁ < ∞`**
 (arbitrary measurable spaces `(α, μ)` and `(β, ν)`, no `σ`-finiteness, arbitrary normed space `E`,
-and any a.e.-subadditive operator `T : (α → E) → (β → ℝ≥0∞)`). -/
+and any a.e.-subadditive operator `T : (α → E) → (β → ℝ≥0∞)`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 4.13 (Riesz–Thorin / interpolation)" (relation := adapted)]
 theorem marcinkiewicz_interpolation {α β E : Type*}
     [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup E]
@@ -970,7 +973,8 @@ def hlMax {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace α] [NormedAddC
   ⨆ (r : ℝ) (_ : 0 < r), (∫⁻ y in Metric.ball x r, ‖f y‖ₑ ∂μ) / μ (Metric.ball x r)
 
 /-- **Exact `τ = 3` Finite Vitali Covering Lemma** by greedy largest-radius selection on an
-arbitrary `PseudoMetricSpace`. -/
+arbitrary `PseudoMetricSpace`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5.1, Theorem 1 (Vitali covering lemma)"
   (relation := adapted)]
 theorem vitali_three_finset {α ι : Type*} [PseudoMetricSpace α]
@@ -1024,6 +1028,7 @@ theorem vitali_three_finset {α ι : Type*} [PseudoMetricSpace α]
 /-- **Unconditional lower semicontinuity of `hlMax`**: `{x | t < hlMax μ f x}` is open on every
 `PseudoMetricSpace` with `OpensMeasurableSpace` (no doubling, no `σ`-finiteness, no measurability
 assumed on `f`). -/
+@[nolint unusedArguments]
 theorem isOpen_hlMax_gt {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] [NormedAddCommGroup E] (μ : Measure α) (f : α → E) (t : ℝ≥0∞) :
     IsOpen {x : α | t < hlMax μ f x} := by
@@ -1123,7 +1128,8 @@ theorem hlMax_subadditive {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace
     _ ≤ hlMax μ f x + hlMax μ g x :=
         add_le_add (le_iSup₂_of_le r hr le_rfl) (le_iSup₂_of_le r hr le_rfl)
 
-/-- **Strong `(∞, ∞)` bound for `hlMax`** (unconditional, constant `1`). -/
+/-- **Strong `(∞, ∞)` bound for `hlMax`** (unconditional, constant `1`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5.1, Maximal function" (relation := adapted)]
 theorem hlMax_strong_top {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace α]
     [NormedAddCommGroup E] (μ : Measure α) (f : α → E) (x : α) :
@@ -1141,7 +1147,8 @@ theorem hlMax_strong_top {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace 
     _ = eLpNormEssSup f μ := ENNReal.mul_div_cancel_right h0 htop
 
 /-- **Weak `(1, 1)` Hardy–Littlewood Maximal Inequality on Arbitrary `3`-Doubling Metric Measure
-Spaces**: no `σ`-finiteness, no local finiteness, and no measurability assumed on `f`. -/
+Spaces**: no `σ`-finiteness, no local finiteness, and no measurability assumed on `f`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5.1, Maximal function" (relation := adapted)]
 theorem hlMax_weak_one_one {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] [SecondCountableTopology α] [NormedAddCommGroup E]
@@ -1225,7 +1232,8 @@ theorem hlMax_weak_one_one {α E : Type*} [PseudoMetricSpace α] [MeasurableSpac
 
 /-- **Strong `(p, p)` Hardy–Littlewood Maximal Theorem (`∀ 1 < p < ∞`) on Arbitrary `3`-Doubling
 Metric Measure Spaces** via `marcinkiewicz_interpolation_top`:
-`(∫⁻ x, hlMax μ f x ^ p ∂μ) ^ (1 / p) ≤ 2 * (p / (p - 1)) ^ (1 / p) * D ^ (1 / p) * ‖f‖_{L^p}`. -/
+`(∫⁻ x, hlMax μ f x ^ p ∂μ) ^ (1 / p) ≤ 2 * (p / (p - 1)) ^ (1 / p) * D ^ (1 / p) * ‖f‖_{L^p}`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5.1, Maximal function" (relation := adapted)]
 theorem hlMax_strong_lp {α E : Type*} [PseudoMetricSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] [SecondCountableTopology α] [NormedAddCommGroup E]
@@ -1261,7 +1269,8 @@ theorem addHaar_doubling_three {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     μ.addHaar_ball_center x r]
 
 /-- **Haar-measure weak `(1, 1)` Hardy–Littlewood Maximal Theorem** on any finite-dimensional real
-normed space `E` with any additive Haar measure `μ` (constant `3 ^ finrank ℝ E`). -/
+normed space `E` with any additive Haar measure `μ` (constant `3 ^ finrank ℝ E`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5.1, Maximal function" (relation := adapted)]
 theorem hlMax_weak_one_one_addHaar {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]
@@ -1271,7 +1280,8 @@ theorem hlMax_weak_one_one_addHaar {E F : Type*} [NormedAddCommGroup E] [NormedS
   hlMax_weak_one_one μ (fun x _ hr ↦ addHaar_doubling_three μ x hr) f t
 
 /-- **Haar-measure strong `(p, p)` Hardy–Littlewood Maximal Theorem (`∀ 1 < p < ∞`)** on any
-finite-dimensional real normed space `E` with any additive Haar measure `μ`. -/
+finite-dimensional real normed space `E` with any additive Haar measure `μ`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 1.5.1, Maximal function" (relation := adapted)]
 theorem hlMax_strong_lp_addHaar {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]

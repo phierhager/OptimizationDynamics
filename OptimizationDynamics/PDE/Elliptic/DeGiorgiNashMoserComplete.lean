@@ -44,10 +44,6 @@ dummy-variable extension to `d = 3`), ALL local Sobolev weak solutions `u ∈ W^
 `A` localized to `Ω` (possibly discontinuous and non-symmetric), with zero `hbmo` and zero
 `hshrink` assumptions.
 
-Note on citations: `gilbargtrudinger2001` and `moser1961` are not yet registered in
-`docs/references.bib`; headline theorems therefore omit `@[cite]` until those keys are added
-during the integration commit.
-
 ## Contents
 
 1. **Local Sobolev spaces & matrix localization**: `IsWeakGradLoc`, `IsWeakEllipticSol`,
@@ -71,10 +67,10 @@ during the integration commit.
 
 ## References
 
-* Gilbarg & Trudinger (2001), *Elliptic Partial Differential Equations of Second Order*,
-  Theorems 8.17, 8.20, 8.22 (bibkey `gilbargtrudinger2001` pending integration).
-* Moser (1961), *On Harnack's theorem for elliptic differential equations*,
-  Comm. Pure Appl. Math. 14:577–591 (bibkey `moser1961` pending integration).
+* [gilbargtrudinger2001] Gilbarg & Trudinger (2001), *Elliptic Partial Differential Equations of
+  Second Order*, Theorems 8.17, 8.20, 8.22.
+* [moser1961] Moser (1961), *On Harnack's theorem for elliptic differential equations*,
+  Comm. Pure Appl. Math. 14:577–591.
 -/
 
 set_option linter.style.longFile 8900
@@ -3741,6 +3737,7 @@ private lemma lintegral_comp_smul' {d : ℕ} (f : (Fin d → ℝ) → ℝ≥0∞
 def posClamp (δ t : ℝ) : ℝ :=
   if δ ≤ t then t else δ - (δ / 2) * (1 - Real.exp (2 * (t - δ) / δ))
 
+/-- Derivative of the smoothed positive-clamp truncation. -/
 def posClampDeriv (δ t : ℝ) : ℝ :=
   if δ ≤ t then 1 else Real.exp (2 * (t - δ) / δ)
 
@@ -3819,6 +3816,7 @@ satisfies `capSmooth M t ≤ t`, `0 < deriv ≤ 1`, and `t * deriv ≤ capSmooth
 def capSmooth (M t : ℝ) : ℝ :=
   if t ≤ M then t else M + 1 - Real.exp (M - t)
 
+/-- Derivative of the smoothed upper-cap truncation. -/
 def capSmoothDeriv (M t : ℝ) : ℝ :=
   if t ≤ M then 1 else Real.exp (M - t)
 
@@ -3902,6 +3900,7 @@ lemma contDiff_capSmooth (M : ℝ) : ContDiff ℝ 1 (capSmooth M) := by
 def posPartSmooth (ε t : ℝ) : ℝ :=
   if t ≤ 0 then 0 else if t ≤ ε then t ^ 2 / (2 * ε) else t - ε / 2
 
+/-- Derivative of the smoothed positive-part function. -/
 def posPartSmoothDeriv (ε t : ℝ) : ℝ :=
   if t ≤ 0 then 0 else if t ≤ ε then t / ε else 1
 
@@ -4609,6 +4608,7 @@ with derivative `0` on `(-∞, 0]`, bounded in `[0, (γ + 1) * (M + 1)^γ]` on `
 def posPowCap (M γ t : ℝ) : ℝ :=
   if t ≤ 0 then 0 else t * (capSmooth M t) ^ γ
 
+/-- Derivative of the smoothed capped positive-power truncation. -/
 def posPowCapDeriv (M γ t : ℝ) : ℝ :=
   if t ≤ 0 then 0
   else (capSmooth M t) ^ γ + γ * t * (capSmooth M t) ^ (γ - 1) * capSmoothDeriv M t
@@ -7884,10 +7884,12 @@ lemma isWeakEllipticSol_lift23 {Ω : Set (Fin 2 → ℝ)} (hΩ : IsOpen Ω)
 
 /-! ### Headline Theorem 1: Local Moser Harnack Inequality (`d ≥ 2`, `W^{1,2}_loc(B_{4R})`) -/
 
-/-- **Local Moser Harnack inequality (Gilbarg–Trudinger Theorem 8.20)** for ALL `d ≥ 2`,
-nonnegative weak solutions `u ∈ W^{1,2}_loc(euclBall x₀ (4 * R))`, and local measurable
-uniformly elliptic coefficient matrices `A` on `euclBall x₀ (4 * R)`! -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- **Local Moser Harnack inequality (Gilbarg–Trudinger Theorem 8.20, [gilbargtrudinger2001])**
+for ALL `d ≥ 2`, nonnegative weak solutions `u ∈ W^{1,2}_loc(euclBall x₀ (4 * R))`, and local
+measurable uniformly elliptic coefficient matrices `A` on `euclBall x₀ (4 * R)`. This differs from
+the textbook statement by giving an a.e. inequality with an explicit constant
+`moserLocalHarnackConst` for the homogeneous divergence-form equation. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 8.20" (relation := adapted)]
 theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ}
     {lam Lam R : ℝ} (x₀ : Fin d → ℝ)
@@ -8115,9 +8117,11 @@ theorem moser_local_harnack_ball {d : ℕ} (hd : 2 ≤ d)
 
 /-! ### Headline Theorem 2: Global Moser Harnack & Liouville (`d ≥ 2`, `W^{1,2}_loc`) -/
 
-/-- **Full-space Moser Harnack inequality** on any ball `B_R(x₀)` for an entire nonnegative
-`W^{1,2}_loc(ℝ^d)` weak solution (`d ≥ 2`). -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- **Full-space Moser Harnack inequality** ([gilbargtrudinger2001], Theorem 8.20) on any ball
+`B_R(x₀)` for an entire nonnegative `W^{1,2}_loc(ℝ^d)` weak solution (`d ≥ 2`). This differs from
+the local textbook statement by assuming an entire weak solution on `ℝ^d` and stating an a.e.
+bound with the explicit constant `moserLocalHarnackConst`. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 8.20" (relation := adapted)]
 theorem moser_full_harnack_any_ball {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ}
     {lam Lam R : ℝ} (x₀ : Fin d → ℝ)
@@ -8137,10 +8141,12 @@ theorem moser_full_harnack_any_ball {d : ℕ} (hd : 2 ≤ d)
 
 /-! ### Headline Theorem 3: Local Boundedness & De Giorgi–Nash–Moser `C^{0,α}` (`d ≥ 2`) -/
 
-/-- **De Giorgi–Nash–Moser local boundedness (Gilbarg–Trudinger Theorem 8.17)** for ALL `d ≥ 2`:
-every weak solution `u ∈ W^{1,2}_loc(euclBall x₀ R)` is essentially bounded on every strictly
-smaller ball `euclBall x₀ r` (`0 < r < R`), with NO a priori boundedness assumption! -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- **De Giorgi–Nash–Moser local boundedness (Gilbarg–Trudinger Theorem 8.17,
+[gilbargtrudinger2001])** for ALL `d ≥ 2`: every weak solution `u ∈ W^{1,2}_loc(euclBall x₀ R)`
+is essentially bounded on every strictly smaller ball `euclBall x₀ r` (`0 < r < R`), with NO a
+priori boundedness assumption. This differs from the textbook statement by asserting qualitative
+essential boundedness without exposing the explicit `L²`-norm bound. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 8.17" (relation := adapted)]
 theorem weak_sol_locally_bounded {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ}
     {lam Lam r R : ℝ} (x₀ : Fin d → ℝ)
@@ -8223,10 +8229,11 @@ theorem weak_sol_locally_bounded {d : ℕ} (hd : 2 ≤ d)
     exact weak_sol_locally_bounded_d3 x₀ hlam hLam hr hrR hA_meas hA_ell hA_bd hu
 
 
-/-- **Moser–Liouville theorem (bounded below, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)**:
-every entire weak solution of `-div(A ∇u) =
-  0` that is essentially bounded below is constant a.e.! -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- **Moser–Liouville theorem (bounded below, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)** ([moser1961]):
+every entire weak solution of `-div(A ∇u) = 0` that is essentially bounded below is constant a.e.
+This differs from the classical statement by working directly with `W^{1,2}_loc(ℝ^d)` weak
+solutions and stating constancy almost everywhere. -/
+@[main_result, cite moser1961 "Theorem 1 (Liouville corollary)" (relation := adapted)]
 theorem moser_liouville_bddBelow {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam m : ℝ}
     (hlam : 0 < lam) (hLam : 0 < Lam)
@@ -8322,8 +8329,10 @@ theorem moser_liouville_bddBelow {d : ℕ} (hd : 2 ≤ d)
       rw [ae_restrict_iff' (isOpen_euclBall 0 _).measurableSet, ae_iff] at h
       convert h using 1; congr 1; ext a; simp [not_imp]; rfl))
 
-/-- **Moser–Liouville theorem (bounded above, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)**. -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- **Moser–Liouville theorem (bounded above, `d ≥ 2`, `W^{1,2}_loc(ℝ^d)`)** ([moser1961]).
+This differs from the classical statement by working with `W^{1,2}_loc(ℝ^d)` weak solutions bounded
+above a.e. and concluding a.e. constancy via negation of `moser_liouville_bddBelow`. -/
+@[main_result, cite moser1961 "Theorem 1 (Liouville corollary)" (relation := adapted)]
 theorem moser_liouville_bddAbove {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam M : ℝ}
     (hlam : 0 < lam) (hLam : 0 < Lam)
@@ -8338,10 +8347,12 @@ theorem moser_liouville_bddAbove {d : ℕ} (hd : 2 ≤ d)
     hu.neg (hhigh.mono fun x hx ↦ by dsimp only [Pi.neg_apply]; linarith)
   exact ⟨-c, hc.mono fun x hx ↦ by dsimp at hx; linarith⟩
 
-/-- **De Giorgi–Nash–Moser oscillation decay (Gilbarg–Trudinger Theorem 8.22)** for ANY
-weak solution `u ∈ W^{1,2}_loc(euclBall z₀ R)` (`d ≥ 2`, local measurable uniformly elliptic `A`,
-NO a priori boundedness assumption!). -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- **De Giorgi–Nash–Moser oscillation decay (Gilbarg–Trudinger Theorem 8.22,
+[gilbargtrudinger2001])** for ANY weak solution `u ∈ W^{1,2}_loc(euclBall z₀ R)` (`d ≥ 2`, local
+measurable uniformly elliptic `A`, NO a priori boundedness assumption). This differs from the
+textbook statement by formulating the oscillation estimate via `essOsc` with explicit exponent
+`α = -log ((C - 1) / (C + 1)) / log 4` on concentric balls. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 8.22" (relation := adapted)]
 theorem degiorgi_nash_moser_osc_decay {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ}
     {lam Lam R : ℝ} (z₀ : Fin d → ℝ)
@@ -8525,9 +8536,11 @@ theorem degiorgi_nash_moser_osc_decay {d : ℕ} (hd : 2 ≤ d)
           (essOsc_nonneg hbdd_big.1 hbdd_big.2 (volume_euclBall_pos z₀ (by linarith)))
     _ = ((8 : ℝ) ^ α * essOsc u (euclBall z₀ (3 * R / 4))) * (r / R) ^ α := by ring
 
-/-- **Pointwise De Giorgi–Nash–Moser `C^{0,α}` Hölder continuity** for any continuous weak
-solution `u ∈ W^{1,2}_loc(euclBall z₀ R)` (`d ≥ 2`, local measurable uniformly elliptic `A`). -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- **Pointwise De Giorgi–Nash–Moser `C^{0,α}` Hölder continuity** ([gilbargtrudinger2001],
+Theorem 8.22) for any continuous weak solution `u ∈ W^{1,2}_loc(euclBall z₀ R)` (`d ≥ 2`, local
+measurable uniformly elliptic `A`). This differs from the textbook statement by assuming continuity
+on `euclBall z₀ (3 * R / 4)` to state the pointwise Hölder bound directly for `u`. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 8.22" (relation := adapted)]
 theorem degiorgi_nash_moser_pointwise_holder {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ}
     {lam Lam R : ℝ} (z₀ : Fin d → ℝ)
@@ -8647,9 +8660,11 @@ theorem degiorgi_nash_moser_pointwise_holder {d : ℕ} (hd : 2 ≤ d)
 
 section C1Compat
 
-/-- `C¹` compatibility corollary: every `ContDiff ℝ 1` solution of `-div(A ∇u) = 0` on
-`euclBall x₀ (4 * R)` satisfies the local Moser Harnack inequality (`d ≥ 2`). -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- `C¹` compatibility corollary ([gilbargtrudinger2001], Theorem 8.20): every `ContDiff ℝ 1`
+solution of `-div(A ∇u) = 0` on `euclBall x₀ (4 * R)` satisfies the local Moser Harnack inequality
+(`d ≥ 2`). This differs from the general weak-solution theorem by specializing to `C¹` solutions
+with pointwise bounds. -/
+@[main_result, cite gilbargtrudinger2001 "Theorem 8.20" (relation := adapted)]
 theorem moser_local_harnack_ball_c1 {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ}
     {lam Lam R : ℝ} (x₀ : Fin d → ℝ)
@@ -8701,9 +8716,10 @@ theorem moser_local_harnack_ball_c1 {d : ℕ} (hd : 2 ≤ d)
     exact hUy.ne' (by simpa [Measure.restrict_apply_univ] using ae_iff.mp hfy)
   exact hUx.ne' (by simpa [Measure.restrict_apply_univ] using ae_iff.mp hfx)
 
-/-- `C¹` compatibility corollary: Moser–Liouville (bounded below) for `ContDiff ℝ 1` entire
-solutions (`d ≥ 2`). -/
-@[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
+/-- `C¹` compatibility corollary ([moser1961]): Moser–Liouville (bounded below) for
+`ContDiff ℝ 1` entire solutions (`d ≥ 2`). This differs from the general weak-solution theorem by
+specializing to `C¹` solutions and concluding pointwise constancy. -/
+@[main_result, cite moser1961 "Theorem 1 (Liouville corollary)" (relation := adapted)]
 theorem moser_liouville_bddBelow_c1 {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam m : ℝ}
     (hlam : 0 < lam) (hLam : 0 < Lam)

@@ -83,7 +83,8 @@ lemma torusConv_summable_pointwise {d : ℕ} (f g : TorusL1 d) (k : Fin d → �
     ((torusL1_summable_norm f).mul_right ‖g‖)
 
 /-- Exact `ℓ¹(ℤ^d)` Young convolution bound: `f, g ∈ ℓ¹ ⇒ f * g ∈ ℓ¹` with
-`∑' k, ‖(f * g) k‖ ≤ ‖f‖ * ‖g‖` (proved via `ENNReal.tsum_comm`!). -/
+`∑' k, ‖(f * g) k‖ ≤ ‖f‖ * ‖g‖` (proved via `ENNReal.tsum_comm`!).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 4" (relation := adapted)]
 theorem torusConv_l1_bound {d : ℕ} (f g : TorusL1 d) :
     Memℓp (torusConv (fun k ↦ f k) (fun k ↦ g k)) 1 ∧
@@ -374,7 +375,8 @@ def torusCubeFDeriv2 (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
       dsimp only [C]; linarith)
 
 /-- Exact first Fréchet derivative of `y ↦ y³` from `H²(𝕋^d)` to `L²(𝕋^d)` (`d ≤ 3`):
-`DN(y)(h) = 3 y² h` with exact remainder `3 y h² + h³ = O(‖h‖²)`. -/
+`DN(y)(h) = 3 y² h` with exact remainder `3 y h² + h³ = O(‖h‖²)`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem hasFDerivAt_torusCube (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
     HasFDerivAt (torusCube d hd) (torusCubeFDeriv d hd y) y := by
@@ -543,7 +545,8 @@ theorem torus_cubic_state_hasFDerivAt_nhds (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
 /-- **Control-to-state Fréchet differentiability for `(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**:
 given a base pair `(u₀, S u₀)` where `L_{y₀} = E + torusCubeFDeriv (S u₀) : H²(𝕋^d) ≃L[ℝ] L²(𝕋^d)`
 is a bounded linear isomorphism and `S` is locally Lipschitz near `u₀`,
-`HasFDerivAt S L_{y₀}⁻¹ u₀`! -/
+`HasFDerivAt S L_{y₀}⁻¹ u₀`!
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_cubic_state_hasFDerivAt (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ}
     {S : TorusHs d 0 → TorusHs d 2} {u₀ : TorusHs d 0}
@@ -649,7 +652,8 @@ lemma torusCube_sub_norm_le (d : ℕ) (hd : d ≤ 3) {R : ℝ} (_hR : 0 ≤ R)
 /-- **Unconditional small-data Banach fixed-point existence, uniqueness, and Lipschitz continuity
 of the control-to-state map `S : L²(𝕋^d) → H²(𝕋^d)` for `(-Δ + c₀) y + y³ = u` (`d ≤ 3`)**
 (on `closedBall 0 (m * R / 2)` with `3 * ‖torusH2ToL1 d hd‖³ * R² ≤ m / 2`):
-zero assumed `hpde`, `L_isom`, or `hS_lip`! -/
+zero assumed `hpde`, `L_isom`, or `hS_lip`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 9, Section 9.2" (relation := adapted)]
 theorem torus_cubic_control_to_state_exists_unique (d : ℕ) (hd : d ≤ 3) {c₀ R : ℝ}
     (hc₀ : 0 < c₀) (hR : 0 < R)

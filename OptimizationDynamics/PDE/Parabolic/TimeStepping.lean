@@ -567,7 +567,7 @@ variable {V H : Type*}
 
 /-- **Concrete `O(τ)` backward Euler convergence on variational semigroup domain trajectories.**
 If `w₀ ∈ A v₀` and `z₀ ∈ A w₀`, then `‖R_τ^n v₀ - S(n τ) v₀‖ ≤ n τ² ‖z₀‖` for all `τ > 0`
-and `n : ℕ`. -/
+and `n : ℕ`. Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 3, implicit Euler approximation" (relation := adapted)]
 theorem backwardEuler_semigroup_domain_error_le {v₀ w₀ z₀ : H}
     (hw : w₀ ∈ parabolicOperator ι a v₀) (hz : z₀ ∈ parabolicOperator ι a w₀)
@@ -609,7 +609,8 @@ theorem backwardEuler_semigroup_domain_error_le {v₀ w₀ z₀ : H}
 
 /-- **Concrete `O(τ²)` Crank–Nicolson convergence on variational semigroup domain trajectories.**
 If `w₀ ∈ A v₀`, `z₀ ∈ A w₀`, and `u₀ ∈ A z₀`, then
-`‖C_τ^n v₀ - S(n τ) v₀‖ ≤ (n τ³ / 8) ‖u₀‖` for all `τ > 0` and `n : ℕ`. -/
+`‖C_τ^n v₀ - S(n τ) v₀‖ ≤ (n τ³ / 8) ‖u₀‖` for all `τ > 0` and `n : ℕ`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 3, resolvent approximation" (relation := adapted)]
 theorem crankNicolson_semigroup_domain_error_le {v₀ w₀ z₀ u₀ : H}
     (hw : w₀ ∈ parabolicOperator ι a v₀) (hz : z₀ ∈ parabolicOperator ι a w₀)

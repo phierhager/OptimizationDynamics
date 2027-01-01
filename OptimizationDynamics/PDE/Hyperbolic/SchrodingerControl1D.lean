@@ -78,13 +78,15 @@ lemma norm_schrodingerMode {N : ℕ} (a : Fin N → ℂ) (t : ℝ) (k : Fin N) :
     -Complex.I * (((((k.1 + 1 : ℕ) : ℝ) ^ 2 * t : ℝ) : ℂ)) by push_cast; ring,
     norm_exp_neg_I_mul_real, mul_one]
 
-/-- **Exact `L²` mass conservation** for the 1D Dirichlet Schrödinger group. -/
+/-- **Exact `L²` mass conservation** for the 1D Dirichlet Schrödinger group.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem schrodinger_mass_conserved {N : ℕ} (a : Fin N → ℂ) (t : ℝ) :
     ∑ k : Fin N, ‖schrodingerMode a t k‖ ^ 2 = ∑ k : Fin N, ‖a k‖ ^ 2 :=
   sum_congr rfl fun k _ ↦ by rw [norm_schrodingerMode]
 
-/-- **Exact `H¹` Hamiltonian energy conservation** for the 1D Dirichlet Schrödinger group. -/
+/-- **Exact `H¹` Hamiltonian energy conservation** for the 1D Dirichlet Schrödinger group.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem schrodinger_energy_conserved {N : ℕ} (a : Fin N → ℂ) (t : ℝ) :
     ∑ k : Fin N, ((k.1 + 1 : ℕ) : ℝ) ^ 2 * ‖schrodingerMode a t k‖ ^ 2 =
@@ -161,7 +163,8 @@ private lemma integral_exp_I_int_zero {m : ℤ} (hm : m ≠ 0) :
 
 /-- **Exact Parseval identity for the 1D Dirichlet Schrödinger boundary flux on `[0, 2 π]`**:
 `∫₀^{2π} ‖u_x(π, t)‖² dt = 4 ∑_k (k + 1)² ‖a_k‖²` (exact equality — zero off-diagonal terms
-since `(j + 1)² ≠ (k + 1)²` for `j ≠ k`). -/
+since `(j + 1)² ≠ (k + 1)²` for `j ≠ k`).
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem schrodinger_parseval_two_pi {N : ℕ} (a : Fin N → ℂ) :
     ∫ t in (0 : ℝ)..(2 * Real.pi), ‖schrodingerBoundaryFlux a t‖ ^ 2 =
@@ -301,7 +304,8 @@ equation** (reusing `ingham_lower_bound` and `ingham_upper_bound` from `BeamAndI
 for EVERY `T > 0` (even arbitrarily small), there exists a cutoff `N₀ : ℕ` such that every
 high-frequency mode packet `k ↦ N₀ + k` satisfies
 `(3 T / (4 π)) ∑ (N₀ + k + 1)² ‖a_k‖² ≤ ∫_{-T/2}^{T/2} ‖g(t)‖² dt
-  ≤ (5 T / π) ∑ (N₀ + k + 1)² ‖a_k‖²`. -/
+  ≤ (5 T / π) ∑ (N₀ + k + 1)² ‖a_k‖²`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem schrodinger_short_time_high_freq_two_sided {T : ℝ} (hT : 0 < T) :
     ∃ N₀ : ℕ, ∀ (N : ℕ) (a : Fin N → ℂ),
@@ -406,7 +410,8 @@ section MachtyngierAndCounterexample
 /-- **Machtyngier (1994) pointwise multiplier identity** for the 1D Schrödinger equation
 `i u_t + u_{xx} = 0` (`u_t = i u_{xx}`):
 with multiplier `m(x) = x`, proves identically:
-`∂_t (x Im(ū u_x)) - ∂_x (x Im(ū u_t) - x |u_x|² - Re(ū u_x)) = 2 |u_x|²`. -/
+`∂_t (x Im(ū u_x)) - ∂_x (x Im(ū u_t) - x |u_x|² - Re(ū u_x)) = 2 |u_x|²`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem machtyngier_pointwise_identity (x : ℝ) (u ux uxx uxt : ℂ) :
     let ut : ℂ := Complex.I * uxx
@@ -426,7 +431,8 @@ theorem machtyngier_pointwise_identity (x : ℝ) (u ux uxx uxt : ℂ) :
 /-- **Machtyngier direct and inverse boundary observability bounds**:
 from the integrated Machtyngier identity
 `L ∫₀ᵀ |u_x(L, t)|² dt = 2 T E₀ - (M(T) - M(0))` and momentum bound `|M(t)| ≤ C_m E₀`:
-`(2 T - 2 C_m) E₀ ≤ L ∫₀ᵀ |u_x(L, t)|² dt ≤ (2 T + 2 C_m) E₀`. -/
+`(2 T - 2 C_m) E₀ ≤ L ∫₀ᵀ |u_x(L, t)|² dt ≤ (2 T + 2 C_m) E₀`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 7" (relation := adapted)]
 theorem machtyngier_observability_bounds {L T E₀ M₀ MT C_m I_flux : ℝ}
     (hident : L * I_flux = 2 * T * E₀ - (MT - M₀))
@@ -439,7 +445,8 @@ theorem machtyngier_observability_bounds {L T E₀ M₀ MT C_m I_flux : ℝ}
 /-- **Periodic double-eigenvalue blind-mode counterexample**:
 `u(x, t) = cos(x) exp(-i t)` solves `i u_t + u_{xx} = 0` with `2π`-periodicity and nonzero
 amplitude at `t = 0`, yet its Neumann derivative `u_x(π, t) = -sin(π) exp(-i t)` vanishes
-identically for ALL `t ∈ ℝ` (so `∫₀ᵀ ‖u_x(π, t)‖² dt = 0` for every `T > 0`). -/
+identically for ALL `t ∈ ℝ` (so `∫₀ᵀ ‖u_x(π, t)‖² dt = 0` for every `T > 0`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem periodic_schrodinger_blind_mode (t : ℝ) (T : ℝ) :
     let u : ℝ → ℝ → ℂ := fun x s ↦ (Real.cos x : ℂ) * Complex.exp (-Complex.I * (s : ℂ))

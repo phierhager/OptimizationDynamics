@@ -88,7 +88,7 @@ open OptimizationDynamics.OptimalControl.InfDimLQR
 /-! ### Part 1: Parallelogram law & bounded polarization of the LQR value function -/
 
 /-- **Exact parallelogram law for the infimal LQR value function** over any real vector spaces
-`(H, U)` (using `a⁻¹ • w` for exact scaling `V (a • x) = a ^ 2 * V x`!). -/
+`(H, U)` (using `a⁻¹ • w` for exact scaling `V (a • x) = a ^ 2 * V x`!). Ref: [engel2000]. -/
 @[main_result, cite engel2000 "Chapter II (Exact quadratic LQR value parallelogram law)"]
 theorem lqr_value_parallelogram_module {H U : Type*} [AddCommGroup H] [Module ℝ H]
     [AddCommGroup U] [Module ℝ U]
@@ -153,7 +153,7 @@ form** `B(x, y) := (1 / 4) * (V (x + y) - V (x - y))` (Jordan–von Neumann theo
 if `0 ≤ V x ≤ C * ‖x‖²`, `V` obeys the parallelogram law, and `V (a • x) = a² * V x`, then:
 1. `B x x = V x`,
 2. `B x y = B y x`,
-3. **`|B x y| ≤ C * ‖x‖ * ‖y‖`**! -/
+3. **`|B x y| ≤ C * ‖x‖ * ‖y‖`**! Ref: [engel2000]. -/
 @[main_result, cite engel2000 "Chapter II (Boundedness of polarized LQR Riccati form)"]
 theorem polarForm_symm_and_bound {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {V : H → ℝ} {C : ℝ} (hC : 0 ≤ C)
@@ -311,7 +311,7 @@ theorem polarForm_symm_and_bound {H : Type*} [NormedAddCommGroup H] [NormedSpace
 for any `C₀`-semigroup `T_cl` on a real Hilbert space `H`, any coercive observation operator
 `α * ‖x‖² ≤ ‖C_obs x‖²` (`α > 0`), and any bounded Riccati operator `P` obeying the LQR energy
 bound `∫₀^τ ‖C_obs (T_cl.op t x)‖² ≤ ⟪x, P x⟫`:
-**`∃ M ω : ℝ, 0 < M ∧ 0 < ω ∧ ∀ t ≥ 0, ‖T_cl.op t‖ ≤ M * exp (-ω * t)`**! -/
+**`∃ M ω : ℝ, 0 < M ∧ 0 < ω ∧ ∀ t ≥ 0, ‖T_cl.op t‖ ≤ M * exp (-ω * t)`**! Ref: [pazy1983]. -/
 @[main_result, cite pazy1983 "Chapter 4, Theorem 4.1 (Unconditional LQR stabilization)"]
 theorem lqr_exp_stable_of_coercive_obs {H Y : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -367,7 +367,7 @@ theorem diagRiccatiEntry_pos {lam b c : ℝ} (hb : b ≠ 0) (hc : 0 < c) :
   exact div_pos hnum (sq_pos_of_ne_zero hb)
 
 /-- **Exact modewise Algebraic Riccati Equation**: `2 λ p - b² p² + c² = 0` for **ALL** `λ ∈ ℝ`,
-`b ≠ 0`, `c ∈ ℝ`! -/
+`b ≠ 0`, `c ∈ ℝ`! Ref: [engel2000]. -/
 @[main_result, cite engel2000 "Chapter II (Diagonal infinite-dimensional ARE)"]
 theorem diagRiccati_solves_are {lam b c : ℝ} (hb : b ≠ 0) :
     let p := diagRiccatiEntry lam b c
@@ -382,7 +382,7 @@ theorem diagRiccati_solves_are {lam b c : ℝ} (hb : b ≠ 0) :
 many unstable eigenvalues `λ_n > 0`!):
 if `|b_n| * c_n ≥ γ > 0` for all `n : ℕ`, then the closed-loop eigenvalue
 `μ_n := λ_n - b_n² * p_n = -√(λ_n² + b_n² c_n²)` obeys **`μ_n ≤ -γ`**, hence
-**`exp (μ_n * t) ≤ exp (-γ * t)`** for **all `n : ℕ` and all `t ≥ 0`**! -/
+**`exp (μ_n * t) ≤ exp (-γ * t)`** for **all `n : ℕ` and all `t ≥ 0`**! Ref: [pazy1983]. -/
 @[main_result, cite pazy1983 "Chapter 4 (Uniform stabilization of unstable diagonal semigroups)"]
 theorem diagRiccati_closed_loop_exp_stable (lam b c : ℕ → ℝ) {γ : ℝ} (hγ : 0 < γ)
     (hb : ∀ n, b n ≠ 0) (_hc : ∀ n, 0 < c n)
@@ -569,6 +569,7 @@ lemma restrictL2_norm_le_one {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
   rw [one_mul]
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h1
 
+@[nolint unusedArguments]
 lemma memLp_extendZero {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (T : ℝ) (f : Lp E 2 (l2MuFin T)) :
     MemLp ((Icc 0 T).indicator (f : ℝ → E)) 2 l2MuInf := by
@@ -3385,7 +3386,7 @@ theorem infDimLQR_weak_are_minimal (prob : InfDimLQRProblem H U Y)
   exact (hclosed.closure_subset_iff.mpr hsub) (hdense x)
 
 /-- **Unconditional exponential stability of the constructed closed-loop LQR semigroup** under
-coercive observation `α ‖x‖² ≤ ‖C x‖²` (`α > 0`) — ZERO `hcost` hypothesis! -/
+coercive observation `α ‖x‖² ≤ ‖C x‖²` (`α > 0`) — ZERO `hcost` hypothesis! Ref: [pazy1983]. -/
 @[main_result, cite pazy1983 "Chapter 4, Theorem 4.1"]
 theorem infDimLQR_exp_stable_of_coercive (prob : InfDimLQRProblem H U Y)
     {P_inf : H →L[ℝ] H} {S_cl : C0Semigroup ℝ H}
@@ -3398,7 +3399,7 @@ theorem infDimLQR_exp_stable_of_coercive (prob : InfDimLQRProblem H U Y)
 
 /-- **Unconditional infinite-dimensional LQR existence, feedback synthesis, weak ARE, AND
 uniform exponential stability** under finite-cost admissibility and coercive observation
-`α * ‖x‖² ≤ ‖C x‖²` (`α > 0`) — ZERO assumed `P`, `S_cl`, or `hcost`! -/
+`α * ‖x‖² ≤ ‖C x‖²` (`α > 0`) — ZERO assumed `P`, `S_cl`, or `hcost`! Ref: [pazy1983]. -/
 @[main_result, cite pazy1983 "Chapter 4, Theorem 4.1 (Complete coercive LQR synthesis)"]
 theorem infDimLQR_complete_coercive_exp_stable (prob : InfDimLQRProblem H U Y)
     (hfc : HasFiniteCostCondition prob)

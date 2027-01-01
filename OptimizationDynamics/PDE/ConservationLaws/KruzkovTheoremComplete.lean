@@ -656,7 +656,8 @@ section CompleteKatoAndUniqueness
 /-- **Unconditional doubled mollified Kružkov inequality** ([kruzkov1970]):
 directly from `IsKruzkovEntropySolution f T u` and `IsKruzkovEntropySolution f T v`,
 `AEStronglyMeasurable`, and a.e. `L^∞` bounds on `(0, T) × ℝ` — zero `hslice_u`, `hslice_v`,
-`hjoint1`, `hjoint2`, `hint1`, `hint2`, `hu_step`, `hv_step`, or pointwise `hu_bd`/`hv_bd`. -/
+`hjoint1`, `hjoint2`, `hint1`, `hint2`, `hu_step`, `hv_step`, or pointwise `hu_bd`/`hv_bd`.
+Adapted; differs from [kruzkov1970] in formalization scope. -/
 @[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (doubling)" (relation := adapted)]
 theorem kruzkov_doubled_mollified_complete {f : ℝ → ℝ} {T M L δ₀ R₀ δ ε : ℝ}
     {u v : ℝ → ℝ → ℝ}
@@ -1050,7 +1051,8 @@ set_option maxHeartbeats 800000 in
 directly from `IsKruzkovEntropySolution f T u`, `IsKruzkovEntropySolution f T v`,
 `AEStronglyMeasurable`, and a.e. `L^∞` bounds — passes `δ = ε → 0⁺` via
 `kruzkov_doubled_mollified_complete`, `mollifier_shift_l1_error_le`, and
-`integrable_translation_tendsto_zero_prod`. -/
+`integrable_translation_tendsto_zero_prod`.
+Adapted; differs from [kruzkov1970] in formalization scope. -/
 @[main_result, cite kruzkov1970 "Section 3, proof of Thm. 1 (Kato)" (relation := adapted)]
 theorem kruzkov_kato_inequality_complete {f : ℝ → ℝ} {T M L δ₀ R₀ : ℝ}
     {u v : ℝ → ℝ → ℝ}

@@ -319,7 +319,8 @@ section HardyInequalities
 
 /-- **Sharp 1D `L^p` Hardy Inequality (`∀ p > 1`)**: for any `R > 0` and `u ∈ C¹(ℝ)` with `u 0 = 0`
 and `u x = 0` for `x ≥ R`:
-`∫ x in Ioo 0 R, |u x| ^ p / x ^ p ≤ (p / (p - 1)) ^ p * ∫ x in Ioo 0 R, |deriv u x| ^ p`. -/
+`∫ x in Ioo 0 R, |u x| ^ p / x ^ p ≤ (p / (p - 1)) ^ p * ∫ x in Ioo 0 R, |deriv u x| ^ p`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Section 9.1, Sobolev and Hardy inequalities" (relation := adapted)]
 theorem hardy_1d_lp {p R : ℝ} (hp : 1 < p) (hR : 0 < R) {u : ℝ → ℝ}
     (hu : ContDiff ℝ 1 u) (hu0 : u 0 = 0) (huR : ∀ x, R ≤ x → u x = 0) :
@@ -541,7 +542,8 @@ theorem hardy_1d_lp {p R : ℝ} (hp : 1 < p) (hR : 0 < R) {u : ℝ → ℝ}
 
 /-- **Sharp `d`-D `L^p` Hardy Inequality (`∀ d ≥ 1, ∀ p > 1, p ≠ d`)**: for any `u ∈ C¹_c(ℝ^d)`
 vanishing on `euclidNorm x < ε₀` (`ε₀ > 0`):
-`∫ x, |u x| ^ p / euclidNorm x ^ p ≤ (p / |d - p|) ^ p * ∫ x, euclidNorm (gradVec u x) ^ p`. -/
+`∫ x, |u x| ^ p / euclidNorm x ^ p ≤ (p / |d - p|) ^ p * ∫ x, euclidNorm (gradVec u x) ^ p`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Section 9.1, Sobolev and Hardy inequalities" (relation := adapted)]
 theorem hardy_dd_lp {d : ℕ} (_hd : 0 < d) {p ε₀ : ℝ} (hp : 1 < p) (hpd : p ≠ (d : ℝ))
     (hε₀ : 0 < ε₀) {u : (Fin d → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactSupport u)
@@ -848,7 +850,8 @@ theorem hardy_dd_lp {d : ℕ} (_hd : 0 < d) {p ε₀ : ℝ} (hp : 1 < p) (hpd : 
     (hmain.trans (mul_le_mul_of_nonneg_left hholder hp_pos.le))
 
 /-- **Sharp `L²` Leray–Hardy Inequality (`∀ d ≥ 3`)**: exact constant `((d - 2) / 2)²`
-(`1 / 4` in `d = 3`). -/
+(`1 / 4` in `d = 3`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Section 9.1, Sobolev and Hardy inequalities" (relation := adapted)]
 theorem hardy_dd_l2 {d : ℕ} (hd : 3 ≤ d) {ε₀ : ℝ} (hε₀ : 0 < ε₀)
     {u : (Fin d → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactSupport u)
@@ -871,7 +874,8 @@ end HardyInequalities
 section NashAndGN
 
 /-- **Sharp 1D Nash Inequality (exact constant `1`)**:
-`(∫ x, u x ^ 2) ^ 3 ≤ (∫ x, |u x|) ^ 4 * (∫ x, deriv u x ^ 2)` for all `u ∈ C¹_c(ℝ)`. -/
+`(∫ x, u x ^ 2) ^ 3 ≤ (∫ x, |u x|) ^ 4 * (∫ x, deriv u x ^ 2)` for all `u ∈ C¹_c(ℝ)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6, Sobolev inequalities" (relation := adapted)]
 theorem nash_d1 {u : ℝ → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactSupport u) :
     (∫ x : ℝ, u x ^ 2) ^ 3 ≤ (∫ x : ℝ, |u x|) ^ 4 * (∫ x : ℝ, deriv u x ^ 2) := by
@@ -992,7 +996,8 @@ theorem nash_d1 {u : ℝ → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactSuppo
   exact le_of_mul_le_mul_left (by rwa [← pow_succ']) (lt_of_le_of_ne hI2_nn (Ne.symm h0))
 
 /-- **2D Nash Inequality (constant `1 / 2`)**:
-`(∫ u²)² ≤ (1 / 2) * (∫ |u|)² * (∫ ‖∇u‖₂²)` for all `u ∈ C¹_c(ℝ²)`. -/
+`(∫ u²)² ≤ (1 / 2) * (∫ |u|)² * (∫ ‖∇u‖₂²)` for all `u ∈ C¹_c(ℝ²)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6, Sobolev inequalities" (relation := adapted)]
 theorem nash_d2 {u : (Fin 2 → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hcs : HasCompactSupport u) :
     (∫ x : Fin 2 → ℝ, u x ^ 2) ^ 2 ≤
@@ -1216,7 +1221,8 @@ theorem nash_d2 {u : (Fin 2 → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hcs : Has
 
 /-- **Multiplicative Gagliardo–Nirenberg Interpolation (`∀ d = n + 2, 1 < p < d`)**:
 chains `RieszThorinInterpolation.eLpNorm_interp_le` and `GagliardoNirenbergSobolev.gns_lp_lintegral`
-for any `r ≥ 1`, `θ ∈ [0, 1]`, and `q` with `1 / q = θ / p* + (1 - θ) / r`. -/
+for any `r ≥ 1`, `θ ∈ [0, 1]`, and `q` with `1 / q = θ / p* + (1 - θ) / r`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6, Sobolev inequalities" (relation := adapted)]
 theorem gagliardo_nirenberg_interp {n : ℕ} {p r q θ : ℝ}
     (hp1 : 1 < p) (hpd : p < ((n + 2 : ℕ) : ℝ)) (hr : 1 ≤ r)
@@ -1283,7 +1289,8 @@ theorem gagliardo_nirenberg_interp {n : ℕ} {p r q θ : ℝ}
           ENNReal.ofReal_rpow_of_nonneg (div_nonneg hgam_nn (by positivity)) hθ0]; ring
 
 /-- **Higher-Dimensional Nash Inequality (`∀ n : ℕ`, `d = n + 3`)**:
-`eLpNorm u 2 ^ (1 + 2 / d) ≤ C_d * eLpNorm u 1 ^ (2 / d) * (∑ i, eLpNorm (∂_i u) 2)`. -/
+`eLpNorm u 2 ^ (1 + 2 / d) ≤ C_d * eLpNorm u 1 ^ (2 / d) * (∑ i, eLpNorm (∂_i u) 2)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6, Sobolev inequalities" (relation := adapted)]
 theorem nash_ge3 {n : ℕ} {u : (Fin (n + 3) → ℝ) → ℝ}
     (hu : ContDiff ℝ 1 u) (hcs : HasCompactSupport u) :
@@ -1327,7 +1334,8 @@ theorem nash_ge3 {n : ℕ} {u : (Fin (n + 3) → ℝ) → ℝ}
 /-- **Nash Ultracontractive `t^{-d/2}` ODE Decay (`∀ d > 0, c > 0, M > 0`)**:
 any positive differentiable function `y` on `[0, T]` obeying
 `y' t ≤ -c * y t ^ (1 + 2 / d) / M ^ (2 / d)` satisfies
-`y t ≤ (d / (2 * c)) ^ (d / 2) * M * t ^ (-(d / 2))` for all `t ∈ (0, T]` (independent of `y 0`). -/
+`y t ≤ (d / (2 * c)) ^ (d / 2) * M * t ^ (-(d / 2))` for all `t ∈ (0, T]` (independent of `y 0`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.6, Sobolev inequalities" (relation := adapted)]
 theorem nash_ode_decay {d c M T : ℝ} (hd : 0 < d) (hc : 0 < c) (hM : 0 < M)
     {y : ℝ → ℝ} (hy_pos : ∀ t ∈ Icc (0 : ℝ) T, 0 < y t)

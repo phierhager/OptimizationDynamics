@@ -198,7 +198,8 @@ theorem superRepSet_closed_of_limit {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
   exact ge_of_tendsto (hy_lim.add hω) (Eventually.of_forall hle)
 
 /-- **Weak martingale duality:** under any equivalent martingale measure `Q`
-(`∀ Z ∈ W, Integrable Z Q ∧ ∫ Z dQ = 0`), we have `E^Q[g] ≤ superRepValue Q W g`. -/
+(`∀ Z ∈ W, Integrable Z Q ∧ ∫ Z dQ = 0`), we have `E^Q[g] ≤ superRepValue Q W g`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 1.4 / 5.8 (Weak martingale duality for super-replication price)"
   (relation := adapted)]
@@ -217,7 +218,8 @@ theorem superRepValue_ge_expectation {Ω : Type*} [MeasurableSpace Ω] {Q : Meas
 
 /-- **Complete-market super-replication duality:**
 If `g` is exactly replicable as `g = E^Q[g] + Z*` a.s. with `Z* ∈ W` and every `Z ∈ W` has
-`E^Q[Z] = 0`, then `superRepValue Q W g = E^Q[g]`. -/
+`E^Q[Z] = 0`, then `superRepValue Q W g = E^Q[g]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.8 (Complete-market Black–Scholes super-replication equality)"
   (relation := adapted)]
@@ -244,7 +246,8 @@ theorem superRepValue_eq_expectation_complete {Ω : Type*} [MeasurableSpace Ω] 
 
 /-- **Soner–Touzi GDPP1 (backward reachability):**
 If `y > v` where `v = inf {y₀ : ∃ ν, Y_θ(y₀, ν) ≥ V_θ a.s.}` and `Y_θ` is monotone in initial
-capital `y₀`, then there exists an admissible control `ν` achieving `Y_θ(y, ν) ≥ V_θ` a.s. -/
+capital `y₀`, then there exists an admissible control `ν` achieving `Y_θ(y, ν) ≥ V_θ` a.s.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.8 (Soner–Touzi GDPP1: backward reachability above value)" (relation := adapted)]
 theorem gdpp1_backward_reachability {Ω 𝒜 : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -260,7 +263,8 @@ theorem gdpp1_backward_reachability {Ω 𝒜 : Type*} [MeasurableSpace Ω] {μ :
 /-- **Soner–Touzi GDPP2 (forward optimality):**
 If `y < v` where `v = inf {y₀ : ∃ ν, Y_θ(y₀, ν) ≥ V_θ a.s.}`, then for **every** admissible
 control `ν`, the shortfall event `{ω | Y_θ(y, ν)(ω) < V_θ(ω)}` has **strictly positive
-probability**! -/
+probability**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.8 (Soner–Touzi GDPP2: strict shortfall probability below value)"
   (relation := adapted)]
@@ -284,7 +288,8 @@ Suppose a smooth test function `φ` satisfies:
 2. The **exact delta-hedging / orthogonal-risk constraint** `σ_Y = φ_x · σ_X` so the martingale
    part of `Y - φ(·, X)` vanishes identically.
 3. The **drift supersolution inequality** `∂_t φ + L^ν φ ≤ μ_Y` (i.e. `-∂_t φ - μ_Y + L^ν φ ≥ 0`).
-Then `Y_T ≥ g(X_T)` whenever initial capital satisfies `Y_t ≥ φ(t, X_t)`. -/
+Then `Y_T ≥ g(X_T)` whenever initial capital satisfies `Y_t ≥ φ(t, X_t)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.8 (Soner–Touzi PDE verification under orthogonal-risk hedging constraint)"
   (relation := adapted)]
@@ -310,6 +315,7 @@ theorem sonerTouzi_smooth_verification {Y_t Y_T φ_t φ_T g_T : ℝ}
 def binomBSPrice (_S₀ d u R g_u g_d : ℝ) : ℝ :=
   R⁻¹ * (((R - d) / (u - d)) * g_u + ((u - R) / (u - d)) * g_d)
 
+/-- One-step binomial Black–Scholes hedging ratio. -/
 def binomBSDelta (S₀ d u g_u g_d : ℝ) : ℝ :=
   (g_u - g_d) / (S₀ * (u - d))
 
@@ -327,7 +333,8 @@ theorem binomial_unconstrained_replication {S₀ d u R g_u g_d : ℝ}
 If a strategy `(y, ν)` super-replicates `(g_u, g_d)` in a binomial market (`d < R < u`, `S₀ > 0`),
 then `v_BS ≤ y`, AND if the unconstrained Black–Scholes delta `ν_BS` lies strictly outside `[a, b]`
 (`b < ν_BS` or `ν_BS < a`), then **every** constrained super-replicating capital `y` is
-**strictly larger** than the unconstrained Black–Scholes price: `v_BS < y`! -/
+**strictly larger** than the unconstrained Black–Scholes price: `v_BS < y`!
+Adapted from [follmer1988]; differs from the cited statement in formalization scope. -/
 @[main_result, cite follmer1988
   "Constrained super-replication face-lifting effect in incomplete binomial markets"
   (relation := adapted)]
@@ -361,7 +368,8 @@ Given pricing density `Z ≥ 0`, nonnegative claim `g ≥ 0`, threshold `c ≥ 0
 event `A* = {ω | Z ω * g ω ≤ c}`: for **every** measurable event `A` achieving at least the
 same success probability `P.real A* ≤ P.real A`, the modified payoff `g * 1_A` has **at least
 as large** a replication cost under `Q = Z · P`:
-`∫ ω in A*, Z ω * g ω ∂P ≤ ∫ ω in A, Z ω * g ω ∂P`. -/
+`∫ ω in A*, Z ω * g ω ∂P ≤ ∫ ω in A, Z ω * g ω ∂P`.
+Adapted from [follmer1988]; differs from the cited statement in formalization scope. -/
 @[main_result, cite follmer1988
   "Neyman–Pearson optimality for Föllmer–Leukert quantile hedging" (relation := adapted)]
 theorem follmer_leukert_neyman_pearson {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -416,7 +424,8 @@ theorem follmer_leukert_neyman_pearson {Ω : Type*} [MeasurableSpace Ω] {P : Me
 On a 2-state binomial market `(S₀ = 1, d = 1/2, u = 2, R = 1)` with physical up-probability
 `p_P = 1/4` and call payoff `g(x) = max (x - 1) 0`:
 - Risk-neutral up-probability is `q = (1 - 1/2) / (2 - 1/2) = 1/3`, so `v_BS = 1/3`.
-- Naive physical expectation is `E^P[g(S_1)] = 1/4 < 1/3 = v_BS`. -/
+- Naive physical expectation is `E^P[g(S_1)] = 1/4 < 1/3 = v_BS`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 1.4 (Physical expectation strictly underprices binomial super-replication)"
   (relation := adapted)]
@@ -428,7 +437,8 @@ theorem naive_P_expectation_strictly_underprices :
 
 /-- **Counterexample 2 — violating the delta-hedging constraint causes strict shortfall:**
 Starting at initial wealth `y = v_BS` in a binomial market (`d < R < u`, `S₀ > 0`), **every**
-portfolio `ν ≠ ν_BS` strictly misses the payoff `(g_u, g_d)` in at least one state! -/
+portfolio `ν ≠ ν_BS` strictly misses the payoff `(g_u, g_d)` in at least one state!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.8 (Necessity of the orthogonal-risk hedging constraint)" (relation := adapted)]
 theorem violating_hedge_constraint_shortfall {S₀ d u R g_u g_d ν : ℝ}

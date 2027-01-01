@@ -215,7 +215,8 @@ private lemma tendsto_one_sub_mul_cesaroAvg {P : Matrix S S ℝ}
     simp only [cesaroAvgCLM, smul_mul_assoc, (geom_telescope (matrixCLM P) N).2]
 
 /-- Existence and uniqueness of the Cesàro limiting matrix `P* = lim (1 / N) ∑_{k < N} P^k`
-for every finite row-stochastic matrix `P` (without irreducibility or aperiodicity). -/
+for every finite row-stochastic matrix `P` (without irreducibility or aperiodicity).
+Adapted from [puterman1994]; differs from the cited statement in formalization scope. -/
 @[main_result, cite puterman1994 "Theorem A.1, Cesaro limit of stochastic matrices"
   (relation := adapted)]
 theorem exists_unique_cesaroLimit {P : Matrix S S ℝ} (hP : P ∈ Matrix.rowStochastic ℝ S) :
@@ -468,7 +469,8 @@ theorem deviationCLM_spec {P : Matrix S S ℝ} (hP : P ∈ Matrix.rowStochastic 
 
 /-- **Exact Laurent expansion of the discounted resolvent `(I - P + ρ I)⁻¹`** for `ρ > 0` with
 `ρ * ‖H_P‖ < 1`:
-`(I - P + ρ I)⁻¹ = ρ⁻¹ P* + ∑' k, (-ρ)^k H_P^(k+1)`. -/
+`(I - P + ρ I)⁻¹ = ρ⁻¹ P* + ∑' k, (-ρ)^k H_P^(k+1)`.
+Adapted from [puterman1994]; differs from the cited statement in formalization scope. -/
 @[main_result, cite puterman1994 "Theorem 8.2.3, Laurent series expansion" (relation := adapted)]
 theorem resolvent_laurent_expansion {P : Matrix S S ℝ} (hP : P ∈ Matrix.rowStochastic ℝ S)
     {ρ : ℝ} (hρ : 0 < ρ) (hsmall : ρ * ‖deviationCLM P hP‖ < 1) :
@@ -843,7 +845,8 @@ lemma policyValue_resolvent_eq (π : StationaryPolicy S A) {γ : NNReal} (hγ0 :
 omit [∀ s, Nonempty (A s)] in
 /-- **Laurent expansion of the finite MDP discounted policy value** (Puterman Thm 8.2.3):
 for `γ ∈ (0, 1)` with `ρ = (1 - γ) / γ` and `ρ * ‖H_{P_π}‖ < 1`,
-`v_γ^π = (1 - γ)⁻¹ g_π + (1 + ρ) h_π + (1 + ρ) ∑' k, (-ρ)^(k+1) H_{P_π}^(k+2) c_π`. -/
+`v_γ^π = (1 - γ)⁻¹ g_π + (1 + ρ) h_π + (1 + ρ) ∑' k, (-ρ)^(k+1) H_{P_π}^(k+2) c_π`.
+Adapted from [puterman1994]; differs from the cited statement in formalization scope. -/
 @[main_result, cite puterman1994 "Theorem 8.2.3, policy value Laurent expansion"
   (relation := adapted)]
 theorem policyValue_laurent_expansion (π : StationaryPolicy S A)
@@ -897,7 +900,7 @@ theorem policyValue_laurent_expansion (π : StationaryPolicy S A)
 
 omit [∀ s, Nonempty (A s)] in
 /-- **Multichain policy evaluation equations** (Puterman Thm 8.2.6):
-`g_π = P_π g_π`, `g_π + h_π = c_π + P_π h_π`, and `P_π* h_π = 0`. -/
+`g_π = P_π g_π`, `g_π + h_π = c_π + P_π h_π`, and `P_π* h_π = 0`. Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 8.2.6, multichain evaluation equations"
   (relation := exact)]
 theorem multichain_policy_eval_eq (π : StationaryPolicy S A) :
@@ -1084,7 +1087,8 @@ def IsBlackwellOptimal (π : StationaryPolicy S A) : Prop :=
 
 omit [DecidableEq S] in
 /-- **Existence of a deterministic Blackwell-optimal stationary policy** (Puterman Thm 10.1.5):
-proved via Cramer's rule and constant sign of finitely many real polynomials near `0⁺`. -/
+proved via Cramer's rule and constant sign of finitely many real polynomials near `0⁺`.
+Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 10.1.5, Blackwell optimality" (relation := exact)]
 theorem exists_blackwell_optimal_policy :
     ∃ f : (s : S) → A s, M.IsBlackwellOptimal (FiniteControlledProcess.purePolicy f) := by
@@ -1381,7 +1385,8 @@ theorem tendsto_policyValue_sub_gain_eq_bias (π : StationaryPolicy S A) :
 omit [∀ s, Nonempty (A s)] in
 /-- **Blackwell optimality implies multichain gain optimality** (Puterman Thm 10.1.3):
 any Blackwell-optimal stationary policy achieves the minimum average-cost gain vector
-simultaneously at every state `s` over all stationary randomized policies. -/
+simultaneously at every state `s` over all stationary randomized policies.
+Adapted from [puterman1994]; differs from the cited statement in formalization scope. -/
 @[main_result, cite puterman1994 "Theorem 10.1.3, Blackwell implies gain and bias optimal"
   (relation := adapted)]
 theorem blackwell_optimal_implies_gain_optimal {π : StationaryPolicy S A}
@@ -1402,7 +1407,8 @@ theorem blackwell_optimal_implies_gain_optimal {π : StationaryPolicy S A}
 
 omit [∀ s, Nonempty (A s)] in
 /-- **Blackwell optimality implies both multichain gain optimality and bias optimality**
-(Puterman Thm 10.1.3). -/
+(Puterman Thm 10.1.3).
+Adapted from [puterman1994]; differs from the cited statement in formalization scope. -/
 @[main_result, cite puterman1994 "Theorem 10.1.3, Blackwell implies gain and bias optimal"
   (relation := adapted)]
 theorem blackwell_optimal_implies_multichain_gain_and_bias_optimal {π : StationaryPolicy S A}
@@ -1427,7 +1433,8 @@ theorem blackwell_optimal_implies_multichain_gain_and_bias_optimal {π : Station
 
 /-- **Existence of an exact multichain Average-Cost Optimality Equation (ACOE) solution**
 (Puterman Thm 9.1.7): the gain `g*` and bias `h*` of a Blackwell-optimal deterministic policy `f*`
-solve both coupled multichain optimality equations simultaneously at every state `s`. -/
+solve both coupled multichain optimality equations simultaneously at every state `s`.
+Adapted from [puterman1994]; differs from the cited statement in formalization scope. -/
 @[main_result, cite puterman1994 "Theorem 9.1.7, multichain optimality equations"
   (relation := adapted)]
 theorem exists_multichain_acoe_solution :

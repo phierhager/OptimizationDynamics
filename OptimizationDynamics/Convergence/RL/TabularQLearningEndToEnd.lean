@@ -84,6 +84,7 @@ private lemma stronglyMeasurable_maxQ {S A Ω : Type*} [Fintype A] [Nonempty A]
         exact hQm a
   exact haux Finset.univ Finset.univ_nonempty
 
+@[nolint unusedArguments]
 private lemma condExp_sum_ae_eq {Ω ι : Type*} {m m0 : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] (s : Finset ι) (f : ι → Ω → ℝ)
     (hint : ∀ i ∈ s, Integrable (f i) μ) :
@@ -117,10 +118,11 @@ table satisfies `|Q_0(s, a)| ≤ M0`, then every iterate of the sample-based tab
 Q-learning update remains uniformly bounded by `max M0 (Rmax / (1 - γ))`.
 
 This requires no Borkar–Meyn stability assumption: the convex combination preserves the invariant
-interval `[-M_Q, M_Q]`. -/
+interval `[-M_Q, M_Q]`. Adapted; differs from [watkins1992] in formalization scope. -/
 @[main_result, cite watkins1992 "Section 3, uniform boundedness of tabular Q-learning iterates"
   (relation := adapted),
-  convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := lastIterate)]
+  convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := lastIterate),
+  nolint unusedArguments]
 theorem tabular_q_learning_uniform_bound {S A : Type*} [Fintype S] [Fintype A]
     [Nonempty S] [Nonempty A] (M : FiniteDiscountedMDP S A) {Rmax M0 : ℝ}
     (hR : ∀ s a, |M.reward s a| ≤ Rmax) (_hM0 : 0 ≤ M0)
@@ -199,10 +201,12 @@ states `S'_n(s, a)`, and conditional transition probabilities
 4. `μ[(ξ n · p)² | ℱ n] ≤ᵐ[μ] (2 γ M_Q)²`.
 
 This removes the unverified `ξ`, `hmean`, and `hvar` assumptions from
-`q_learning_asynchronous_almost_sure_convergence`. -/
+`q_learning_asynchronous_almost_sure_convergence`.
+Adapted from [tsitsiklis1994]; differs from the cited statement in formalization scope. -/
 @[main_result, cite tsitsiklis1994 "Section 3, martingale-difference noise of Q-learning"
   (relation := adapted),
-  convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := almostSure)]
+  convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := almostSure),
+  nolint unusedArguments]
 theorem tabular_q_learning_martingale_diff_bounds {S A Ω : Type*}
     [Fintype S] [Fintype A] [Nonempty S] [Nonempty A]
     [MeasurableSpace S] [MeasurableSingletonClass S]
@@ -413,7 +417,8 @@ On any finite discounted MDP `(S, A)` with optimal Q-function `Q*` and bounded r
 with random `ℱ`-adapted step sizes `α_n(s, a) ∈ [0, 1]` satisfying `∑_n α_n(s, a) = ∞` and
 `∑_n α_n(s, a)² < ∞` a.s., bounded initialization `|Q_0(s, a)| ≤ M0`, and sampled next states
 `S'_n(s, a)` with conditional law `M.trans s a`. Then `Q_n(s, a) → Q*(s, a)` almost surely for all
-`(s, a)` — with **no pre-centered noise `ξ`, `hmean`, or `hvar` assumptions**. -/
+`(s, a)` — with **no pre-centered noise `ξ`, `hmean`, or `hvar` assumptions**.
+Adapted; differs from [tsitsiklis1994] in formalization scope. -/
 @[main_result, cite tsitsiklis1994 "Theorem 4, end-to-end sample-based asynchronous Q-learning"
   (relation := adapted),
   convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := almostSure)]
@@ -460,7 +465,7 @@ theorem q_learning_sample_async_almost_sure_convergence
 `[chen2020]`).**
 Chains `q_learning_pnorm_expectation_recursion` directly across `t : ℕ` under the explicit step-size
 bound `2 * α * (p - 1) * (1 + γ d^(1/p))² ≤ 1 - γ d^(1/p)`, eliminating the `hrec` hypothesis from
-`q_learning_sync_constant_step_bound`. -/
+`q_learning_sync_constant_step_bound`. Adapted; differs from [chen2020] in formalization scope. -/
 @[main_result, cite chen2020 "Theorem 3.1 (End-to-end constant-step finite-time SA bound)"
   (relation := adapted),
   convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := inExpectation)
@@ -530,7 +535,8 @@ theorem q_learning_sync_end_to_end_const_step_rate {Ω ι : Type*} [MeasurableSp
 /-- **End-to-end diminishing-step `O(1/T)` rate for synchronous Q-learning (`15.12`,
 `[chen2020]`).**
 Chains `q_learning_pnorm_expectation_recursion` directly across `t : ℕ` for `α_t = h / (t + t₀)`,
-eliminating the `hrec` hypothesis from `q_learning_sync_diminishing_step_rate`. -/
+eliminating the `hrec` hypothesis from `q_learning_sync_diminishing_step_rate`.
+Adapted; differs from [chen2020] in formalization scope. -/
 @[main_result, cite chen2020 "Theorem 3.2 (End-to-end diminishing-step finite-time SA rate)"
   (relation := adapted),
   convergence (problem := discountedMDP) (algorithm := robbinsMonro) (mode := inExpectation)

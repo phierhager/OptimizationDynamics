@@ -217,7 +217,8 @@ lemma isCompactOperator_diagTruncL2 {d : ℕ} (w : (Fin d → ℕ) → ℝ) {B :
   exact hP_cpt.clm_comp I
 
 /-- **Unconditional diagonal compactness criterion on `ℓ²(ℕ^d)`**:
-if `|w k| ≤ ε N` whenever `k ∉ modeBox d N` and `ε N → 0`, then `diagMulL2 w` is compact! -/
+if `|w k| ≤ ε N` whenever `k ∉ modeBox d N` and `ε N → 0`, then `diagMulL2 w` is compact!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.6" (relation := adapted)]
 theorem isCompactOperator_diagMulL2_of_tendsto {d : ℕ} (w : (Fin d → ℕ) → ℝ)
     {B : ℝ} (hB : 0 ≤ B) (hw : ∀ k : Fin d → ℕ, |w k| ≤ B)
@@ -321,7 +322,8 @@ lemma boxNeumannEig_tail_ge {d : ℕ} {L : Fin d → ℝ} {M : ℝ}
   exact mul_le_mul_of_nonneg_left (hsingle.trans hsum) (sq_nonneg _)
 
 /-- **Unconditional `d`-D Rellich–Kondrachov compactness (Neumann `H¹(Q) ↪↪ L²(Q)`)**
-on ANY box `Q = Π_i [0, L_i]` (`L_i > 0`, ALL `d : ℕ`)! -/
+on ANY box `Q = Π_i [0, L_i]` (`L_i > 0`, ALL `d : ℕ`)!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.7" (relation := adapted)]
 theorem rellich_kondrachov_neumann_box {d : ℕ} (L : Fin d → ℝ) (hL : ∀ i, 0 < L i) :
     IsCompactOperator (diagMulL2 (fun k ↦ (Real.sqrt (1 + boxNeumannEig L k))⁻¹)
@@ -370,7 +372,8 @@ theorem rellich_kondrachov_neumann_box {d : ℕ} (L : Fin d → ℝ) (hL : ∀ i
     linarith [boxNeumannEig_tail_ge hL hM hM_pos hk]
 
 /-- **Unconditional `d`-D Rellich–Kondrachov compactness (Dirichlet `H¹₀(Q) ↪↪ L²(Q)`)**
-on ANY box `Q = Π_i [0, L_i]` (`L_i > 0`, ALL `d : ℕ`)! -/
+on ANY box `Q = Π_i [0, L_i]` (`L_i > 0`, ALL `d : ℕ`)!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.7" (relation := adapted)]
 theorem rellich_kondrachov_dirichlet_box {d : ℕ} (L : Fin d → ℝ) (hL : ∀ i, 0 < L i) :
     IsCompactOperator (diagMulL2 (fun k ↦ (Real.sqrt (1 + boxDirichletEig L k))⁻¹)
@@ -419,7 +422,8 @@ theorem rellich_kondrachov_dirichlet_box {d : ℕ} (L : Fin d → ℝ) (hL : ∀
     linarith [boxNeumannEig_tail_ge hL hM hM_pos hk, boxNeumannEig_le_dirichletEig hL k]
 
 /-- **Unconditional compact resolvent of `(-Δ + c₀)`** on `L²(Q)` with Dirichlet BCs
-(ALL `d : ℕ`, ALL `c₀ > 0`, ALL `L_i > 0`)! -/
+(ALL `d : ℕ`, ALL `c₀ > 0`, ALL `L_i > 0`)!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 9.26" (relation := adapted)]
 theorem compact_resolvent_dirichlet_box {d : ℕ} (L : Fin d → ℝ) (hL : ∀ i, 0 < L i)
     {c₀ : ℝ} (hc₀ : 0 < c₀) :
@@ -466,7 +470,8 @@ theorem compact_resolvent_dirichlet_box {d : ℕ} (L : Fin d → ℝ) (hL : ∀ 
 
 /-- **Exact sharp spectral Poincaré–Friedrichs inequality on `Q = Π_i [0, L_i]`**:
 `∑' k, u_k² ≤ (λ₁(Q))⁻¹ * ∑' k, λ_k^D u_k²` with the **exact** first Dirichlet eigenvalue
-`λ₁(Q) = boxDirichletEig L 0 = π² ∑_i L_i⁻²`! -/
+`λ₁(Q) = boxDirichletEig L 0 = π² ∑_i L_i⁻²`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.5" (relation := adapted)]
 theorem spectral_poincare_friedrichs_box {d : ℕ} (hd : 0 < d) (L : Fin d → ℝ)
     (hL : ∀ i, 0 < L i) (u : (Fin d → ℕ) → ℝ)
@@ -761,7 +766,8 @@ lemma rkMollify_sub_eLpNorm_le {d : ℕ} (δ : ℝ) (hδ : 0 < δ) {p : ℝ≥0�
 
 /-- **Fréchet–Kolmogorov Compactness Theorem on `L^p(ℝ^d)`** (`1 ≤ p < ∞`, all `d ≥ 1`,
 Evans §5.7 / Brezis Theorem 4.26): every `L^p`-bounded, `L^p`-equitranslational sequence
-supported in a bounded set `closedBall 0 R` has an `L^p`-convergent subsequence. -/
+supported in a bounded set `closedBall 0 R` has an `L^p`-convergent subsequence.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 4.26 (Fréchet–Kolmogorov)" (relation := adapted)]
 theorem frechet_kolmogorov_compact_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hptop : p ≠ ⊤)
     {R M : ℝ} (hR : 0 ≤ R) (hM : 0 ≤ M)
@@ -1273,7 +1279,8 @@ lemma HasWeakPartialR.rkMollify_pDeriv {d : ℕ} {j : Fin d} {u g : (Fin d → �
           dsimp [φ]; rw [sub_sub_cancel, mul_comm])
 
 /-- **Uniform `L^p` translation bound for weak `W^{1,p}(ℝ^d)` functions** (`1 ≤ p < ∞`):
-`eLpNorm (fun x ↦ u (x + h) - u x) p volume ≤ ‖h‖ * ∑ i, eLpNorm (g i) p volume`. -/
+`eLpNorm (fun x ↦ u (x + h) - u x) p volume ≤ ‖h‖ * ∑ i, eLpNorm (g i) p volume`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Proposition 9.3 (Difference quotients)" (relation := adapted)]
 theorem eLpNorm_sub_translate_le_weak {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hptop : p ≠ ⊤)
     {u : (Fin d → ℝ) → ℝ} {g : Fin d → (Fin d → ℝ) → ℝ}
@@ -1459,7 +1466,8 @@ theorem eLpNorm_sub_translate_le_weak {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
 (Evans §5.7 Theorem 1 / Brezis Theorem 9.16): for ANY bounded measurable `Ω ⊆ closedBall 0 R`,
 ANY `d ≥ 1`, ANY `1 ≤ p < ∞`, and ANY bounded sequence `(u_n)` in `W^{1,p}(ℝ^d)` vanishing outside
 `Ω` (with weak gradient `g_n`), there exist `v ∈ L^p(Ω)` (vanishing outside `Ω`) and a strictly
-increasing subsequence `σ` such that `eLpNorm (u (σ k) - v) p volume → 0`. -/
+increasing subsequence `σ` such that `eLpNorm (u (σ k) - v) p volume → 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.7, Theorem 1 (Rellich–Kondrachov)" (relation := adapted)]
 theorem rellich_kondrachov_w1p_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hptop : p ≠ ⊤)
     {Ω : Set (Fin d → ℝ)} (hΩ : MeasurableSet Ω) {R M : ℝ} (hR : 0 ≤ R) (hM : 0 ≤ M)
@@ -1503,7 +1511,8 @@ theorem rellich_kondrachov_w1p_lp {d : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp
 
 /-- **Subcritical Rellich–Kondrachov `W^{1,p}_0(Ω) ↪↪ L^q(Ω)` for `p ≤ q < p*`**
 (via Hölder interpolation between strong `L^p` convergence and a uniform `L^{p*}` bound,
-Evans §5.7 Theorem 1 / Brezis Theorem 9.16). -/
+Evans §5.7 Theorem 1 / Brezis Theorem 9.16).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 5.7, Theorem 1 (Rellich–Kondrachov)" (relation := adapted)]
 theorem rellich_kondrachov_w1p_lq_of_lpstar {d : ℕ} {p q r : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hptop : p ≠ ⊤) (hpq : p ≤ q) (hqr : q < r) (hrtop : r ≠ ⊤)

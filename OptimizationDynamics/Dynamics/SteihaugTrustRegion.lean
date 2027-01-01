@@ -68,7 +68,8 @@ def trBoundaryStep (p d : E) (Δ : ℝ) : ℝ :=
   (-⟪p, d⟫_ℝ + √(⟪p, d⟫_ℝ ^ 2 + ‖d‖ ^ 2 * (Δ ^ 2 - ‖p‖ ^ 2))) / ‖d‖ ^ 2
 
 /-- **Exact trust-region boundary intersection**: for `‖p‖ < Δ` (`0 ≤ Δ`) and `d ≠ 0`,
-`τ = trBoundaryStep p d Δ` satisfies `0 < τ` and **`‖p + τ • d‖ = Δ`**. -/
+`τ = trBoundaryStep p d Δ` satisfies `0 < τ` and **`‖p + τ • d‖ = Δ`**.
+Adapted from [nocedal2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nocedal2006 "Section 7.1, Steihaug boundary root" (relation := adapted)]
 theorem trBoundaryStep_pos_and_norm_eq {p d : E} {Δ : ℝ}
     (hΔ : 0 ≤ Δ) (hp : ‖p‖ < Δ) (hd : d ≠ 0) :
@@ -131,7 +132,8 @@ lemma trModel_along_ray (f : ℝ) (g : E) (B : E →L[ℝ] E)
 /-- **Steihaug–Toint negative-curvature escape**:
 along any descent direction `d` (`⟪g + B p, d⟫ < 0`) with nonpositive curvature `⟪d, B d⟫ ≤ 0`,
 stepping to the boundary `τ = trBoundaryStep p d Δ` strictly decreases `trModel` and reaches
-`‖p + τ • d‖ = Δ`. -/
+`‖p + τ • d‖ = Δ`.
+Adapted from [conn2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite conn2000 "Theorem 7.5.1, Steihaug–Toint negative curvature"
   (relation := adapted)]
 theorem steihaug_neg_curv_boundary_decrease (f : ℝ) (g : E) (B : E →L[ℝ] E)
@@ -195,7 +197,8 @@ theorem steihaug_norm_strictMono {p d : E} {t : ℝ}
 
 /-- **Steihaug–Toint beats the Cauchy point**:
 combining `trModel f g B p_ST ≤ trModel f g B p_C` with `cauchy_point_decrease` from
-`SQPAndTrustRegion.lean` yields the full Cauchy-level model decrease guarantee! -/
+`SQPAndTrustRegion.lean` yields the full Cauchy-level model decrease guarantee!
+Adapted from [nocedal2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nocedal2006 "Theorem 7.1, Steihaug–Toint Cauchy decrease"
   (relation := adapted)]
 theorem steihaug_beats_cauchy (f : ℝ) {g : E} (B : E →L[ℝ] E) {Δ : ℝ}

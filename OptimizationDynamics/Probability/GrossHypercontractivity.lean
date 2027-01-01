@@ -47,7 +47,7 @@ open OptimizationDynamics.Probability.GrossGaussianLSI
 open OptimizationDynamics.Foundations.MeasureTheory.BrezisLiebAndYoung
 open scoped ENNReal NNReal BigOperators
 
-set_option linter.style.longFile 4200
+set_option linter.style.longFile 4300
 
 namespace OptimizationDynamics.Probability.GrossHypercontractivity
 
@@ -234,9 +234,10 @@ private lemma integral_uniformBool_eq (h : Bool → ℝ) :
 
 /-- **Gross (1975) abstract hypercontractivity from LSI**: along `q(t) = 1 + (p - 1) e^{2 t / c}`,
 if `M` is continuous on `[0, T]` and satisfies the Gross dissipation inequality on `(0, T)`, then
-`(M T)^{1/q(T)} ≤ (M 0)^{1/p}`. -/
+`(M T)^{1/q(T)} ≤ (M 0)^{1/p}`.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
-  "Chapter 27 (Gross equivalence theorem: LSI implies hypercontractivity)" (relation := adapted)]
+  "Theorem 2 (LSI implies hypercontractivity)" (relation := adapted)]
 theorem gross_hypercontractivity_of_lsi {c p T : ℝ} (hc : 0 < c) (hp : 1 < p) (hT : 0 ≤ T)
     {M E D : ℝ → ℝ} (hM_cont : ContinuousOn M (Set.Icc 0 T))
     (hM_pos : ∀ t ∈ Set.Icc 0 T, 0 < M t)
@@ -299,9 +300,10 @@ theorem gross_hypercontractivity_of_lsi {c p T : ℝ} (hc : 0 < c) (hp : 1 < p) 
   rw [Real.rpow_def_of_pos (hM_pos T ⟨hT, le_rfl⟩), Real.rpow_def_of_pos (hM_pos 0 ⟨le_rfl, hT⟩)]
   exact Real.exp_le_exp.mpr (by linarith)
 
-/-- **Gross (1975) converse: hypercontractivity implies LSI** (differentiating at `t = 0⁺`). -/
+/-- **Gross (1975) converse: hypercontractivity implies LSI** (differentiating at `t = 0⁺`).
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
-  "Chapter 27 (Gross equivalence theorem: hypercontractivity implies LSI)" (relation := adapted)]
+  "Theorem 2 (Hypercontractivity implies LSI)" (relation := adapted)]
 theorem gross_lsi_of_hypercontractivity {c δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)
     {M : ℝ → ℝ} {ent0 E0 : ℝ} (hM0 : 0 < M 0)
     (hM_d0 : HasDerivAt M ((1 / c) * (ent0 + M 0 * Real.log (M 0)) - 2 * E0) 0)
@@ -338,9 +340,10 @@ theorem gross_lsi_of_hypercontractivity {c δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)
 /-! ### 2. Bonami–Beckner Hypercontractivity on `Fin n → Bool` -/
 
 /-- **Gross (1975) Lemma 2.2** for all `a, b ≥ 0` and `q > 1`:
-`(a^{q/2} - b^{q/2})² ≤ (q² / (4 (q - 1))) * (a - b) * (a^{q-1} - b^{q-1})`. -/
+`(a^{q/2} - b^{q/2})² ≤ (q² / (4 (q - 1))) * (a - b) * (a^{q-1} - b^{q-1})`.
+Adapted from [gross1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gross1975
-  "Chapter 27 (Gross Lemma 2.2 two-point power inequality)" (relation := adapted)]
+  "Lemma 2.2 (Two-point power inequality)" (relation := adapted)]
 theorem two_point_gross_lemma {q a b : ℝ} (hq : 1 < q) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (a ^ (q / 2) - b ^ (q / 2)) ^ 2 ≤
       (q ^ 2 / (4 * (q - 1))) * (a - b) * (a ^ (q - 1) - b ^ (q - 1)) := by
@@ -628,9 +631,10 @@ def boolNoiseOp (n : ℕ) (ρ : ℝ) (f : (Fin n → Bool) → ℝ) (x : Fin n �
   ∫ y, f y ∂(Measure.pi fun i : Fin n ↦ berBias (x i) ρ)
 
 /-- **Bonami–Beckner Hypercontractivity Theorem** on `Fin n → Bool` (ALL `n`, `1 < p ≤ q < ∞`,
-`0 ≤ ρ ≤ √((p - 1) / (q - 1))`, arbitrary `f`). -/
+`0 ≤ ρ ≤ √((p - 1) / (q - 1))`, arbitrary `f`).
+Adapted from [bonami1970]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bonami1970
-  "Chapter 27 (Bonami–Beckner hypercontractivity on the discrete hypercube)" (relation := adapted)]
+  "Bonami–Beckner hypercontractivity on the discrete hypercube" (relation := adapted)]
 theorem bonami_beckner_hypercontractivity : ∀ (n : ℕ) {p q ρ : ℝ}, 1 < p → p ≤ q →
     0 ≤ ρ → ρ ≤ Real.sqrt ((p - 1) / (q - 1)) →
     ∀ (f : (Fin n → Bool) → ℝ),
@@ -772,9 +776,10 @@ theorem boolNoiseOp_walshChar {n : ℕ} {ρ : ℝ} (hρ : -1 ≤ ρ ∧ ρ ≤ 1
         ρ * (if x i then (-1 : ℝ) else 1)),
     Finset.prod_mul_distrib, Finset.prod_const]
 
-/-- **Bonami–Beckner `L⁴–L²` inequality for degree-`≤ k` Walsh polynomials**. -/
+/-- **Bonami–Beckner `L⁴–L²` inequality for degree-`≤ k` Walsh polynomials**.
+Adapted from [beckner1975]; differs from the cited statement in formalization scope. -/
 @[main_result, cite beckner1975
-  "Chapter 27 (Bonami–Beckner L⁴–L² inequality for degree-k Boolean functions)"
+  "Bonami–Beckner L⁴–L² inequality for degree-k Boolean functions"
   (relation := adapted)]
 theorem bonami_beckner_l4_l2_degree {n k : ℕ}
     (c : Finset (Fin n) → ℝ) (hdeg : ∀ S : Finset (Fin n), k < S.card → c S = 0) :
@@ -902,9 +907,10 @@ private lemma ou_hasDerivAt_space (r : ℝ) {φ φ' : ℝ → ℝ} {B B' : ℝ}
       (by dsimp only [id_eq]; ring))).2).congr_deriv (integral_const_mul _ _)
 
 /-- **Nelson (1973) 1D Ornstein–Uhlenbeck hypercontractivity** for `C²` `f` with `0 < m ≤ f ≤ M`,
-bounded `f', f''`, `1 < p ≤ q`, and `e^{-2 t} ≤ (p - 1) / (q - 1)`. -/
+bounded `f', f''`, `1 < p ≤ q`, and `e^{-2 t} ≤ (p - 1) / (q - 1)`.
+Adapted from [nelson1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nelson1973
-  "Chapter 27 (Nelson 1D Ornstein–Uhlenbeck hypercontractivity)" (relation := adapted)]
+  "Theorem 3 (1D Ornstein–Uhlenbeck hypercontractivity)" (relation := adapted)]
 theorem nelson_ou_hypercontractivity_1d {f f' f'' : ℝ → ℝ}
     (hf_d : ∀ x, HasDerivAt f (f' x) x) (hf'_d : ∀ x, HasDerivAt f' (f'' x) x)
     (hf''_m : Measurable f'') {m M C₁ C₂ p q t : ℝ} (hm : 0 < m)
@@ -1289,9 +1295,10 @@ def ouSemigroupPi (d : ℕ) (t : ℝ) (f : (Fin d → ℝ) → ℝ) (x : Fin d �
 
 /-- **Nelson (1973) `d`-D Ornstein–Uhlenbeck hypercontractivity** on
 `Measure.pi (fun _ : Fin d ↦ gaussianReal 0 1)` (ALL `d : ℕ`, `1 < p ≤ q < ∞`,
-`e^{-2 t} ≤ (p - 1) / (q - 1)`), tensorized via `minkowski_lintegral_le`. -/
+`e^{-2 t} ≤ (p - 1) / (q - 1)`), tensorized via `minkowski_lintegral_le`.
+Adapted from [nelson1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nelson1973
-  "Chapter 27 (Nelson d-dimensional Ornstein–Uhlenbeck hypercontractivity)"
+  "Theorem 3 (d-dimensional Ornstein–Uhlenbeck hypercontractivity)"
   (relation := adapted)]
 theorem nelson_ou_hypercontractivity_pi : ∀ (d : ℕ) {f : (Fin d → ℝ) → ℝ}
     {f' f'' : Fin d → (Fin d → ℝ) → ℝ}, Measurable f →

@@ -58,7 +58,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 /-! ### Part 1: Sharp `γ⁻¹`-Lipschitzness & global Yosida ODE existence -/
 
 /-- **Sharp global `γ⁻¹`-Lipschitz bound for `-yosida γ J`** (from `γ`-cocoercivity +
-Cauchy–Schwarz: `γ ‖A_γ x - A_γ y‖² ≤ ‖A_γ x - A_γ y‖ ‖x - y‖`). -/
+Cauchy–Schwarz: `γ ‖A_γ x - A_γ y‖² ≤ ‖A_γ x - A_γ y‖ ‖x - y‖`). Ref: [bauschke2017]. -/
 @[main_result, cite bauschke2017 "Corollary 23.11 (γ⁻¹-Lipschitz Yosida approximation)"]
 theorem neg_yosida_lipschitzWith {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ) :
@@ -78,7 +78,7 @@ theorem neg_yosida_lipschitzWith {A : SetValuedOperator H} {γ : ℝ} {J : H →
   rwa [← mul_assoc, inv_mul_cancel₀ hγ.ne', one_mul] at hmul
 
 /-- **Unconditional global existence & velocity bound for the Yosida ODE** on ALL of `ℝ`
-(via `ODE.exists_integralCurve_of_lipschitzWith`!). -/
+(via `ODE.exists_integralCurve_of_lipschitzWith`!). Ref: [brezis1973]. -/
 @[main_result, cite brezis1973 "Theorem 3.1 (Global Yosida ODE existence)"]
 theorem yosida_ode_exists_global [CompleteSpace H]
     {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
@@ -190,7 +190,7 @@ theorem maximal_monotone_graph_closed {A : SetValuedOperator H} (hA : A.IsMaxima
 
 /-- **Exact Yosida weak-limit inclusion closure (`w ∈ A u`)**:
 if `γ_n > 0` with `γ_n → 0`, `x_n → u` strongly, `‖A_{γ_n}(x_n)‖ ≤ M`, and
-`A_{γ_n}(x_n) ⇀ w` weakly in `H`, then **`w ∈ A u`** unconditionally! -/
+`A_{γ_n}(x_n) ⇀ w` weakly in `H`, then **`w ∈ A u`** unconditionally! Ref: [brezis1973]. -/
 @[main_result, cite brezis1973 "Theorem 3.1 (Yosida weak-limit graph inclusion)"]
 theorem yosida_weak_limit_mem {A : SetValuedOperator H} (hA : A.IsMaximallyMonotone)
     {γ : ℕ → ℝ} {J : ℕ → H → H} {xSeq : ℕ → H} {u w : H} {M : ℝ}
@@ -229,7 +229,7 @@ private lemma hasDerivAt_norm_sq_local {f : ℝ → H} {f' : H} {t : ℝ}
 
 /-- **Unconditional nonexpansive contraction of Brezis–Kōmura strong solutions**:
 for ANY two trajectories `u, v : ℝ → H` solving `-u'(s) ∈ A(u s)` and `-v'(s) ∈ A(v s)` on
-`[0, t]`, **`‖u t - v t‖ ≤ ‖u 0 - v 0‖`**! -/
+`[0, t]`, **`‖u t - v t‖ ≤ ‖u 0 - v 0‖`**! Ref: [brezis1973]. -/
 @[main_result, cite brezis1973 "Theorem 3.1 (Contraction of strong solutions)"]
 theorem brezis_strong_solution_contraction {A : SetValuedOperator H} (hA : A.IsMonotone)
     {u v u' v' : ℝ → H} {t : ℝ} (ht : 0 ≤ t)
@@ -254,7 +254,7 @@ theorem brezis_strong_solution_contraction {A : SetValuedOperator H} (hA : A.IsM
         linarith
   exact le_of_sq_le_sq (hanti ⟨le_rfl, ht⟩ ⟨ht, le_rfl⟩ ht) (norm_nonneg _)
 
-/-- **Unconditional uniqueness of Brezis–Kōmura strong solutions**. -/
+/-- **Unconditional uniqueness of Brezis–Kōmura strong solutions**. Ref: [brezis1973]. -/
 @[main_result, cite brezis1973 "Theorem 3.1 (Uniqueness of strong solutions)"]
 theorem brezis_strong_solution_unique {A : SetValuedOperator H} (hA : A.IsMonotone)
     {u v u' v' : ℝ → H} {t : ℝ} (ht : 0 ≤ t)
@@ -275,7 +275,7 @@ given ANY monotone operator `A` with resolvents `J_n` at `γ_n = 1 / (n + 1)`, A
 ANY `v₀ ∈ A x₀`, constructs the global Yosida ODE solutions `u_n` (`u_n 0 = x₀`), proves
 `‖u_n'(t)‖ ≤ ‖v₀‖` and the Brezis–Kōmura Cauchy estimate automatically, and extracts the
 `‖v₀‖`-Lipschitz limit curve **`uLim : ℝ → H`** on `[0, T]` with **zero external `hu`, `hu_bd`,
-`hcauchy`, or `hlip` hypotheses**! -/
+`hcauchy`, or `hlip` hypotheses**! Ref: [brezis1973]. -/
 @[main_result, cite brezis1973 "Theorem 3.1 (End-to-end Brezis–Kōmura evolution)"]
 theorem brezis_komura_complete [CompleteSpace H]
     {A : SetValuedOperator H} (hA : A.IsMonotone)

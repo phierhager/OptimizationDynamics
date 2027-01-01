@@ -116,7 +116,8 @@ theorem fullerQ_add_inv : fullerQ + fullerQ⁻¹ = fullerS := by
   have hne : fullerQ ≠ 0 := fullerQ_pos.ne'
   field_simp [hne]; linarith
 
-/-- **Fuller's Exact Quartic Equation:** `q_F⁴ - 3 q_F³ - 4 q_F² - 3 q_F + 1 = 0`! -/
+/-- **Fuller's Exact Quartic Equation:** `q_F⁴ - 3 q_F³ - 4 q_F² - 3 q_F + 1 = 0`!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 8, Fuller exact quartic contraction equation"
   (relation := adapted)]
 theorem fullerQ_quartic :
@@ -170,7 +171,8 @@ theorem fullerQ_bounds :
     linarith
 
 /-- **Exact closed-form radical for Fuller's switching constant:**
-`C_F² = (√33 - 1) / 24`. -/
+`C_F² = (√33 - 1) / 24`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Chapter 8, Exact radical formula for Fuller's constant"
   (relation := adapted)]
 theorem fullerC_sq_eq : fullerC ^ 2 = (Real.sqrt 33 - 1) / 24 := by
@@ -249,7 +251,8 @@ noncomputable def fullerPv (t : ℝ) : ℝ :=
 on `[0, 1 + q_F]` with constant control `u = -1`:
 1. `x' = v, v' = -1, p_x' = -x, p_v' = -p_x` everywhere;
 2. Starts at `(-C_F, 1)` with `p_v(0) = 0` and lands at the reflected switching point
-   **`(C_F q_F², -q_F)`** with **`p_v(1 + q_F) = 0`** and **`p_x(1 + q_F) = -q_F³ p_x(0)`**! -/
+   **`(C_F q_F², -q_F)`** with **`p_v(1 + q_F) = 0`** and **`p_x(1 + q_F) = -q_F³ p_x(0)`**!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Self-similar switching arc and Pontryagin adjoint of Fuller's problem"
   (relation := adapted)]
@@ -331,7 +334,8 @@ theorem fuller_arc_and_adjoint :
 
 /-- **Strict Pontryagin sign condition on the entire switching arc:**
 `p_v(t) > 0` strictly for ALL `t ∈ (0, 1 + q_F)`, confirming that `u = -1 = -sgn(p_v(t))`
-strictly minimizes the Hamiltonian `H = p_x v + p_v u + ½ x²` everywhere on `(0, 1 + q_F)`! -/
+strictly minimizes the Hamiltonian `H = p_x v + p_v u + ½ x²` everywhere on `(0, 1 + q_F)`!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Strict sign of the Fuller switching function" (relation := adapted)]
 theorem fullerPv_pos {t : ℝ} (ht0 : 0 < t) (htT : t < fullerT) : 0 < fullerPv t := by
@@ -383,7 +387,8 @@ for every `v₀ > 0`:
 2. **`Tendsto (fullerSwitchTime v₀) atTop (𝓝 (fullerAccumTime v₀))`** (finite accumulation time
    `T_∞(v₀) < ∞`!);
 3. **`Tendsto (fun k ↦ fullerQ ^ k * v₀) atTop (𝓝 0)`** (exact origin convergence of speed,
-   position `C_F q_F^{2k} v₀²`, and adjoint `½ C_F² q_F^{3k} v₀³`!). -/
+   position `C_F q_F^{2k} v₀²`, and adjoint `½ C_F² q_F^{3k} v₀³`!).
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Finite-time Zeno accumulation of Fuller's chattering control" (relation := adapted)]
 theorem fuller_zeno_convergence {v₀ : ℝ} (hv₀ : 0 < v₀) :
@@ -503,7 +508,8 @@ theorem timeOptCost_eq_integrals {r : ℝ} (_hr : 0 < r) (hr_sq : r ^ 2 = 1 / 2 
 /-- **Sharp Optimality Separation — Fuller Chattering Strictly Beats Time-Optimal Control:**
 starting from the exact switching point `(-C_F, 1)`, Fuller's infinite-switching Zeno trajectory
 accumulates strictly **less** `∫ ½ x(t)² dt` cost than the single-switch time-optimal bang-bang
-control (**`fullerTotalCost < timeOptCost √(1/2 - C_F)`**)! -/
+control (**`fullerTotalCost < timeOptCost √(1/2 - C_F)`**)!
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998
   "Chapter 8, Fuller infinite-switching strictly beats single-switch time-optimal control"
   (relation := adapted)]

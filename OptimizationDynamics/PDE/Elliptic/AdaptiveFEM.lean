@@ -555,7 +555,7 @@ private lemma p1_residual_reliability_aux {α₀ β₀ κ_c c₀ : ℝ} (hαβ :
 for `y` solving `-κ_c y'' + c₀ y = f` in `BoxH1Zero1D α₀ β₀` and `yh ∈ p1Space α₀ β₀ hαβ N`,
 given exact vanishing of the affine slope integral against the nodal-zero error `v := e - I_h e`
 and cell Poincaré `‖v‖_{L²} ≤ h * ‖e'‖_{L²}`,
-`energyNorm a (y - yh) ≤ (1 / √κ_c) * √(p1ResidualEstSq α₀ β₀ hαβ N c₀ f yh)`. -/
+`energyNorm a (y - yh) ≤ (1 / √κ_c) * √(p1ResidualEstSq α₀ β₀ hαβ N c₀ f yh)`. Ref: [cascon2008]. -/
 @[main_result, cite cascon2008 "Section 2, Reliability of 1D P1 residual estimator"]
 theorem p1_residual_reliability_le {α₀ β₀ κ_c c₀ : ℝ} (hαβ : α₀ < β₀)
     (hκ : 0 < κ_c) (hc₀ : 0 ≤ c₀) (N : ℕ)

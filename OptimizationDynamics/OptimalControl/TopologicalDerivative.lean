@@ -230,7 +230,8 @@ lemma tendsto_symmetric_avg {φ : ℝ → ℝ} {x₀ : ℝ} (hcont : Continuous 
 /-- **Exact 1D elliptic conduction topological derivative (compliance energy)**:
 for ANY continuous unperturbed flux `q₀ : ℝ → ℝ`, background conductivity `a₀ > 0`, inclusion
 conductivity `a₁ > 0`, and gauge `f(ε) = 2 * ε`:
-**`D_T J(x₀) = (1 / a₁ - 1 / a₀) * q₀(x₀)² = ((a₀ - a₁) / a₁) * a₀ * (q₀(x₀) / a₀)²`**! -/
+**`D_T J(x₀) = (1 / a₁ - 1 / a₀) * q₀(x₀)² = ((a₀ - a₁) / a₁) * a₀ * (q₀(x₀) / a₀)²`**!
+Adapted from [sokolowski1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sokolowski1992 "Chapter 5, 1D elliptic compliance topological derivative"
   (relation := adapted)]
 theorem compliance1D_hasGaugeTopDeriv {a₀ a₁ x₀ : ℝ} (ha₀ : 0 < a₀) (ha₁ : 0 < a₁)

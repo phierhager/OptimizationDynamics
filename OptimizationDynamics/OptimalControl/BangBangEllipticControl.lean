@@ -58,7 +58,8 @@ section PointwiseAndLipschitz
 
 /-- **Pointwise bang-bang characterization** (`α = 0, β = 0`):
 for `a < b`, `uStar ∈ Icc a b`, and `p ≠ 0`, the variational inequality
-`∀ v ∈ Icc a b, 0 ≤ p * (v - uStar)` holds iff `(0 < p → uStar = a) ∧ (p < 0 → uStar = b)`. -/
+`∀ v ∈ Icc a b, 0 ≤ p * (v - uStar)` holds iff `(0 < p → uStar = a) ∧ (p < 0 → uStar = b)`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem bb_pointwise_iff {a b p uStar : ℝ} (hab : a < b) (hu : uStar ∈ Icc a b) (hp : p ≠ 0) :
     (∀ v ∈ Icc a b, 0 ≤ p * (v - uStar)) ↔ (0 < p → uStar = a) ∧ (p < 0 → uStar = b) := by
@@ -76,7 +77,8 @@ theorem bb_pointwise_iff {a b p uStar : ℝ} (hab : a < b) (hu : uStar ∈ Icc a
 
 /-- **Pointwise sparse bang-off-bang optimality** (`β = 0, α > 0`):
 for `a < 0 < b` and any global minimizer `uStar ∈ Icc a b` of `v ↦ p * v + α * |v|`,
-we have `p > α ⇒ uStar = a`, `|p| < α ⇒ uStar = 0`, and `p < -α ⇒ uStar = b`. -/
+we have `p > α ⇒ uStar = a`, `|p| < α ⇒ uStar = 0`, and `p < -α ⇒ uStar = b`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem bb_sparse_pointwise {a b α p uStar : ℝ}
     (ha : a < 0) (hb : 0 < b) (_hα : 0 < α) (hu : uStar ∈ Icc a b)
@@ -142,7 +144,8 @@ private lemma clampBox_lipschitz {a b : ℝ} (_hab : a ≤ b) (z₁ z₂ : ℝ) 
 
 /-- **Exact `β⁻¹`-Lipschitz stability** of the regularized sparse optimal control operator
 `p ↦ clampBox a b (β⁻¹ * softThresh α (-p))` (reusing `SparsePDEControl.softThresh` and
-`clampBox`). -/
+`clampBox`).
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem bb_softThresh_lipschitz {a b α β : ℝ} (hab : a ≤ b) (hα : 0 ≤ α) (hβ : 0 < β)
     (p₁ p₂ : ℝ) :
@@ -163,7 +166,8 @@ section CasasStructuralGrowth
 /-- **Casas (2012) general-`κ` structural `L¹` growth condition** for bang-bang control:
 on any measure space `(X, μ)`, if `u*, u ∈ [a, b]` (`M := b - a > 0`), `p (u - u*) = |p| |u - u*|`
 pointwise (bang-bang optimality), and `μ { x | |p x| ≤ ε } ≤ C ε^κ` (`C, κ > 0`), then:
-`(2 * (2 * M * C) ^ (1 / κ))⁻¹ * (∫ |u - u*| dμ) ^ (1 + 1 / κ) ≤ ∫ p (u - u*) dμ`. -/
+`(2 * (2 * M * C) ^ (1 / κ))⁻¹ * (∫ |u - u*| dμ) ^ (1 + 1 / κ) ≤ ∫ p (u - u*) dμ`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem casas_structural_growth {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {a b C κ : ℝ} (hab : a < b) (hC : 0 < C) (hκ : 0 < κ)
@@ -235,7 +239,8 @@ theorem casas_structural_growth {X : Type*} [MeasurableSpace X] {μ : Measure X}
   exact le_rfl
 
 /-- **Sharp `κ = 1` quadratic `L¹` growth corollary** (Casas 2012):
-`(4 (b - a) C)⁻¹ (∫ |u - u*| dμ)² ≤ ∫ p (u - u*) dμ`. -/
+`(4 (b - a) C)⁻¹ (∫ |u - u*| dμ)² ≤ ∫ p (u - u*) dμ`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem casas_structural_growth_kappa1 {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {a b C : ℝ} (hab : a < b) (hC : 0 < C)
@@ -290,7 +295,8 @@ section ConcreteExampleAndCounterexample
 
 /-- **Concrete 1D verification of Casas's structural assumption (`κ = 1, C = 2`)**:
 for `p(x) = x - 1/2` on `[0, 1]`, the Lebesgue measure of `{ x ∈ [0, 1] | |x - 1/2| ≤ ε }`
-is at most `2 ε` for every `ε > 0`. -/
+is at most `2 ε` for every `ε > 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 5" (relation := adapted)]
 theorem linear_adjoint_casas_measure {ε : ℝ} (hε : 0 < ε) :
     (volume { x : ℝ | x ∈ Icc (0 : ℝ) 1 ∧ |x - 1 / 2| ≤ ε }).toReal ≤ 2 * ε := by
@@ -308,7 +314,8 @@ theorem linear_adjoint_casas_measure {ε : ℝ} (hε : 0 < ε) :
 
 /-- **Singular-arc counterexample — non-uniqueness and non-bang-bang optimality**:
 when the adjoint vanishes identically (`p = 0`), for `a < b`, the strictly interior control
-`(a + b) / 2` achieves the exact same optimal linear cost `0` as both endpoints `a` and `b`. -/
+`(a + b) / 2` achieves the exact same optimal linear cost `0` as both endpoints `a` and `b`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem singular_arc_nonunique_counterexample {a b : ℝ} (hab : a < b) :
     let uMid : ℝ := (a + b) / 2
@@ -334,7 +341,8 @@ operator `S : Lp ℝ 2 μ →L[ℝ] Y`, any target `yd : Y`, and any global mini
 `uStar ∈ boxAdmissible a b` of `sparseObj S yd 0 0` whose adjoint `p = sparseAdjoint S yd uStar`
 satisfies the structural measure bound `μ { x | |p x| ≤ ε } ≤ C ε^κ`:
 `(2 * (2 * (b - a) * C) ^ (1 / κ))⁻¹ * (∫ |u - u*| dμ) ^ (1 + 1 / κ) + ½ ‖S (u - u*)‖² ≤
-  J(u) - J(u*)`, and `u*` is the **unique** global minimizer in `Lp ℝ 2 μ`. -/
+  J(u) - J(u*)`, and `u*` is the **unique** global minimizer in `Lp ℝ 2 μ`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem casas_elliptic_tracking_growth {X Y : Type*} [MeasurableSpace X] {μ : Measure X}
     [IsFiniteMeasure μ]
@@ -620,7 +628,8 @@ theorem casas_elliptic_tracking_growth {X Y : Type*} [MeasurableSpace X] {μ : M
   exact Lp.ext (by filter_upwards [hae] with x hx; exact sub_eq_zero.mp (abs_eq_zero.mp hx))
 
 /-- **Sharp `κ = 1` elliptic PDE tracking growth corollary**:
-`(4 (b - a) C)⁻¹ ‖u - u*‖_{L¹}² + ½ ‖S (u - u*)‖² ≤ J(u) - J(u*)` and uniqueness. -/
+`(4 (b - a) C)⁻¹ ‖u - u*‖_{L¹}² + ½ ‖S (u - u*)‖² ≤ J(u) - J(u*)` and uniqueness.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 2" (relation := adapted)]
 theorem casas_elliptic_tracking_growth_kappa1 {X Y : Type*} [MeasurableSpace X] {μ : Measure X}
     [IsFiniteMeasure μ]

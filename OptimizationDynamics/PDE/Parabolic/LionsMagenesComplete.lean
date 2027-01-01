@@ -603,6 +603,7 @@ private lemma mollConvDeriv_integrable {V : Type*} [NormedAddCommGroup V] [Norme
       rw [norm_smul, Real.norm_eq_abs]
       exact mul_le_mul_of_nonneg_right (mollEpsDeriv_bound hε _) (norm_nonneg _))
 
+@[nolint unusedArguments]
 lemma mollConv_continuous {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
     {a b ε : ℝ} (hab : a ≤ b) (hε : 0 < ε) {u : ℝ → V} (hu : IntegrableOn u (Icc a b) volume) :
     Continuous (mollConv a b ε u) := by
@@ -621,6 +622,7 @@ lemma mollConv_continuous {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     unfold mollConv
     rw [intervalIntegral.integral_of_le hab, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
 
+@[nolint unusedArguments]
 lemma mollConvDeriv_continuous {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
     {a b ε : ℝ} (hab : a ≤ b) (hε : 0 < ε) {u : ℝ → V} (hu : IntegrableOn u (Icc a b) volume) :
@@ -1652,8 +1654,9 @@ theorem lions_magenes_interior_energy (E : EvolutionTriple V H)
 
 /-- **Full Lions–Magenes Embedding & Exact Energy Equality on `[0, T]`**
 (Evans §5.9.2 Theorem 3 / Lions–Magenes Vol. I Ch. I Theorem 3.1) via even/odd reflection at both
-endpoints `0` and `T` — **zero** `HasDerivAt`, **zero** `ContinuousOn` assumption! -/
-@[main_result, cite lionsmagenes1972 "Chapter 5, Section 5.9.2, Theorem 3 (Lions–Magenes embedding)"
+endpoints `0` and `T` — **zero** `HasDerivAt`, **zero** `ContinuousOn` assumption!
+Adapted from [lionsmagenes1972]; differs from the cited statement in formalization scope. -/
+@[main_result, cite lionsmagenes1972 "Volume I, Ch. I, Theorem 3.1 (Lions–Magenes embedding)"
   (relation := adapted)]
 theorem lions_magenes_energy_eq (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 < T) (u₀ : H)
@@ -2398,8 +2401,9 @@ theorem lions_magenes_energy_eq (E : EvolutionTriple V H)
       · rw [hut_R s ⟨le_of_not_ge hsL, hs.2⟩, hut_R t ⟨le_of_not_ge htL, ht.2⟩]
         exact hR_ftc s ⟨le_of_not_ge hsL, hs.2⟩ t ⟨le_of_not_ge htL, ht.2⟩ v
 
-/-- **Polarized Lions–Magenes Integration by Parts** for any two `W(0, T)` functions. -/
-@[main_result, cite lionsmagenes1972 "Chapter 5, Section 5.9.2, Theorem 3 (Polarized IBP)"
+/-- **Polarized Lions–Magenes Integration by Parts** for any two `W(0, T)` functions.
+Adapted from [lionsmagenes1972]; differs from the cited statement in formalization scope. -/
+@[main_result, cite lionsmagenes1972 "Volume I, Ch. I, Theorem 3.1 (Polarized IBP)"
   (relation := adapted)]
 theorem lions_magenes_ibp (E : EvolutionTriple V H)
     {T : ℝ} (hT : 0 < T) {u₀ v₀ : H}
@@ -2715,9 +2719,10 @@ lemma isWeakParabolicSol_iff_hasWeakTimeDerivInit (E : EvolutionTriple V H)
     fun h v φ h1 h2 h3 h4 ↦ by have := h v φ h1 h2 h3 h4; rw [heq v φ h1] at this; linarith⟩
 
 /-- **Full Lions–Magenes Parabolic Well-Posedness Theorem** (Evans §7.1.2 Theorems 1–4 /
-Lions–Magenes Vol. I Ch. III Theorem 1.2) on an arbitrary separable Hilbert Gelfand triple. -/
+Lions–Magenes Vol. I Ch. III Theorem 1.2) on an arbitrary separable Hilbert Gelfand triple.
+Adapted from [lionsmagenes1972]; differs from the cited statement in formalization scope. -/
 @[main_result, cite lionsmagenes1972
-  "Chapter 3, Section 1 (Parabolic well-posedness)"
+  "Volume I, Ch. III, Theorem 1.2 (Parabolic well-posedness)"
   (relation := adapted)]
 theorem lions_magenes_parabolic_wellposed (E : EvolutionTriple V H)
     {T α lam M : ℝ} (hT : 0 < T) (hα : 0 < α) (hM : 0 ≤ M)
@@ -3017,8 +3022,9 @@ omit [TopologicalSpace.SeparableSpace V] in
 /-- **Exact Weak-Form Green's Formula / Adjoint Duality** (zero `HasDerivAt`, zero
 `ContinuousOn` assumption!): for ANY weak forward solution `(u, u₀, f)` and ANY weak backward
 adjoint solution `(ψ, ψ_T, q)`,
-`⟪ũ T, ψ_T⟫_H - ⟪u₀, ψ̃ 0⟫_H = ∫₀ᵀ (⟪f r, ψ r⟫ - ⟪q r, u r⟫) dr`. -/
-@[main_result, cite lionsmagenes1972 "Chapter 7, Section 7.1.2 (Weak parabolic adjoint duality)"
+`⟪ũ T, ψ_T⟫_H - ⟪u₀, ψ̃ 0⟫_H = ∫₀ᵀ (⟪f r, ψ r⟫ - ⟪q r, u r⟫) dr`.
+Adapted from [lionsmagenes1972]; differs from the cited statement in formalization scope. -/
+@[main_result, cite lionsmagenes1972 "Volume I, Ch. III, Section 1 (Weak parabolic adjoint duality)"
   (relation := adapted)]
 theorem lions_magenes_adjoint_duality (E : EvolutionTriple V H)
     {T M : ℝ} (hT : 0 < T) (hM : 0 ≤ M)

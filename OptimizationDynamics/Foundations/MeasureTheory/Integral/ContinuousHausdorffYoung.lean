@@ -90,7 +90,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 /-- **Continuous `L¹ → L^∞` Fourier bound** on any finite-dimensional real inner product space `E`
-(exact constant `1` under Mathlib's `e(-2π i ⟨x, ξ⟩)` convention). -/
+(exact constant `1` under Mathlib's `e(-2π i ⟨x, ξ⟩)` convention). Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (L^1 → L^∞ Fourier bound)"]
 theorem fourier_l1_to_linfty {f : E → ℂ} (hf : AEStronglyMeasurable f volume) :
     eLpNorm (𝓕 f) ⊤ volume ≤ eLpNorm f 1 volume := by
@@ -148,7 +148,7 @@ private lemma integral_conj_fourier_mul_schwartz {f : E → ℂ} (hf : Integrabl
   exact integral_integral_swap hprod_int
 
 /-- For any `f ∈ L¹(E) ∩ L²(E)`, the pointwise Fourier integral `𝓕 f` agrees almost everywhere
-with the unitary `L²` Fourier transform `𝓕 (hf₂.toLp f)`. -/
+with the unitary `L²` Fourier transform `𝓕 (hf₂.toLp f)`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Consistency of L^1 and L^2 Fourier transforms)"]
 theorem fourier_eq_ae_L2 {f : E → ℂ} (hf₁ : Integrable f volume) (hf₂ : MemLp f 2 volume) :
     𝓕 f =ᵐ[volume] ((𝓕 (hf₂.toLp f) : Lp ℂ 2 volume) : E → ℂ) := by
@@ -198,7 +198,7 @@ theorem fourier_eq_ae_L2 {f : E → ℂ} (hf₁ : Integrable f volume) (hf₂ : 
   simpa using congrArg conj hξ
 
 /-- **Exact `L²` Plancherel equality** for all `f ∈ L¹(E) ∩ L²(E)`:
-`eLpNorm (𝓕 f) 2 volume = eLpNorm f 2 volume`. -/
+`eLpNorm (𝓕 f) 2 volume = eLpNorm f 2 volume`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Plancherel identity on L^1 ∩ L^2)"]
 theorem fourier_plancherel_eq {f : E → ℂ} (hf₁ : Integrable f volume) (hf₂ : MemLp f 2 volume) :
     eLpNorm (𝓕 f) 2 volume = eLpNorm f 2 volume := by
@@ -218,7 +218,8 @@ theorem fourier_plancherel_eq {f : E → ℂ} (hf₁ : Integrable f volume) (hf�
 
 /-- **Continuous `d`-D Hausdorff–Young Inequality** on ANY finite-dimensional real inner product
 space `E`, ALL `1 ≤ p ≤ 2`, `p⁻¹ + q⁻¹ = 1`, and ALL `f : E → ℂ` with `Integrable f volume`
-(exact constant `1`, chained directly from `RieszThorinInterpolation.riesz_thorin_simple`). -/
+(exact constant `1`, chained directly from `RieszThorinInterpolation.riesz_thorin_simple`).
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Continuous Hausdorff–Young inequality)"]
 theorem hausdorff_young_of_integrable {p q : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hp2 : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1)
@@ -448,7 +449,8 @@ theorem hausdorff_young_of_integrable {p q : ℝ≥0∞}
   have h := ENNReal.rpow_le_rpow (hfatou.trans hlim_le) (div_nonneg zero_le_one hqr_pos.le)
   rwa [← ENNReal.rpow_mul, mul_one_div_cancel hqr_pos.ne', ENNReal.rpow_one] at h
 
-/-- **Continuous Hausdorff–Young Inequality for Schwartz Functions** `f : 𝓢(E, ℂ)`. -/
+/-- **Continuous Hausdorff–Young Inequality for Schwartz Functions** `f : 𝓢(E, ℂ)`.
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Hausdorff–Young inequality on Schwartz space)"]
 theorem hausdorff_young_schwartz {p q : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hp2 : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) (f : 𝓢(E, ℂ)) :
@@ -459,7 +461,8 @@ theorem hausdorff_young_schwartz {p q : ℝ≥0∞}
 
 /-- Exact `d`-dimensional virial / integration-by-parts identity for any `f : 𝓢(E, ℂ)`:
 `(Module.finrank ℝ E : ℝ) * ∫ x, ‖f x‖ ^ 2 = -2 * ∫ x, (fderiv ℝ f x x * conj (f x)).re`.
-Proved by differentiating `t ↦ ∫ x, ‖f (t • x)‖ ^ 2 = t ^ (-d) * ∫ x, ‖f x‖ ^ 2` at `t = 1`. -/
+Proved by differentiating `t ↦ ∫ x, ‖f (t • x)‖ ^ 2 = t ^ (-d) * ∫ x, ‖f x‖ ^ 2` at `t = 1`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 4 (Dilation integration-by-parts identity)"]
 theorem schwartz_dilation_ibp (f : 𝓢(E, ℂ)) :
     (Module.finrank ℝ E : ℝ) * ∫ x : E, ‖f x‖ ^ 2 =
@@ -625,7 +628,7 @@ theorem schwartz_dilation_ibp (f : 𝓢(E, ℂ)) :
 /-- **`d`-Dimensional Heisenberg–Pauli–Weyl Uncertainty Principle** on ANY finite-dimensional
 real inner product space `E` and ANY Schwartz function `f : 𝓢(E, ℂ)`:
 `(Module.finrank ℝ E / (4 * Real.pi)) * ∫ x, ‖f x‖ ^ 2 ≤
-  √(∫ x, ‖x‖ ^ 2 * ‖f x‖ ^ 2) * √(∫ ξ, ‖ξ‖ ^ 2 * ‖𝓕 f ξ‖ ^ 2)`. -/
+  √(∫ x, ‖x‖ ^ 2 * ‖f x‖ ^ 2) * √(∫ ξ, ‖ξ‖ ^ 2 * ‖𝓕 f ξ‖ ^ 2)`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Heisenberg–Pauli–Weyl uncertainty principle)"]
 theorem heisenberg_uncertainty_innerProduct (f : 𝓢(E, ℂ)) :
     (Module.finrank ℝ E : ℝ) / (4 * Real.pi) * ∫ x : E, ‖f x‖ ^ 2 ≤
@@ -782,6 +785,7 @@ theorem heisenberg_uncertainty_innerProduct (f : 𝓢(E, ℂ)) :
 /-- **Exact Gaussian Self-Duality & Heisenberg Uncertainty Saturation** in ALL dimensions `d : ℕ`:
 for `g(x) = exp(-π ‖x‖²)` on ANY finite-dimensional real inner product space `E`,
 `𝓕 g = g` AND `(d / (4 * π)) * ∫ ‖g‖ ^ 2 = √(∫ ‖x‖ ^ 2 * ‖g x‖ ^ 2) * √(∫ ‖ξ‖ ^ 2 * ‖𝓕 g ξ‖ ^ 2)`.
+Ref: [brezis2011].
 -/
 @[main_result, cite brezis2011 "Chapter 4 (Gaussian optimality in Heisenberg uncertainty)"]
 theorem gaussian_heisenberg_eq :
@@ -919,6 +923,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 /-- `ℂ`-linear inclusion `𝓢(E, ℂ) →ₗ[ℂ] Lp ℂ p volume`. -/
+@[nolint unusedArguments]
 noncomputable def schwartzToLpLinear (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     𝓢(E, ℂ) →ₗ[ℂ] Lp ℂ p (volume : Measure E) where
   toFun f := f.toLp p volume
@@ -987,7 +992,8 @@ lemma fourierTransformLp_toLp {p q : ℝ≥0∞}
   exact LinearMap.extendOfNorm_eq (denseRange_schwartzToLpLinear hp_nt)
     ⟨1, norm_fourierSchwartzToLp_le hp1 hp2 hpq⟩ f
 
-/-- **Operator norm bound `‖𝓕_p‖_{L^p → L^q} ≤ 1`** on ALL of `L^p(E, ℂ)` (`1 ≤ p ≤ 2`). -/
+/-- **Operator norm bound `‖𝓕_p‖_{L^p → L^q} ≤ 1`** on ALL of `L^p(E, ℂ)` (`1 ≤ p ≤ 2`).
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Hausdorff–Young operator norm on L^p)"]
 theorem hausdorff_young_lp_opNorm_le {p q : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hp2 : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) [Fact (1 ≤ p)] [Fact (1 ≤ q)] :
@@ -998,7 +1004,7 @@ theorem hausdorff_young_lp_opNorm_le {p q : ℝ≥0∞}
     (norm_fourierSchwartzToLp_le hp1 hp2 hpq) f
 
 /-- **Full `L^p(E, ℂ) → L^q(E, ℂ)` Hausdorff–Young Inequality** (exact constant `1`) on ALL of
-`Lp ℂ p volume` (`1 ≤ p ≤ 2`, `p⁻¹ + q⁻¹ = 1`). -/
+`Lp ℂ p volume` (`1 ≤ p ≤ 2`, `p⁻¹ + q⁻¹ = 1`). Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Full L^p Hausdorff–Young inequality)"]
 theorem hausdorff_young_lp {p q : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hp2 : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
@@ -1244,7 +1250,8 @@ lemma exists_schwartz_approx_l1_lp {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp_nt : p �
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hinv0 (fun _ ↦ zero_le) hφp⟩
 
 /-- For every `f ∈ L¹(E, ℂ) ∩ L^p(E, ℂ)` (`1 ≤ p ≤ 2`, `p⁻¹ + q⁻¹ = 1`), the extended `L^p → L^q`
-Fourier transform `fourierTransformLp` agrees a.e. with the classical Fourier integral `𝓕 f`. -/
+Fourier transform `fourierTransformLp` agrees a.e. with the classical Fourier integral `𝓕 f`.
+Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Consistency of L^1 and L^p Fourier transforms)"]
 theorem hausdorff_young_lp_ae_eq_fourier {p q : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hp2 : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
@@ -1924,7 +1931,7 @@ lemma hasWeakDirDeriv_smul_cutoff {v : E} {f g : E → ℂ} (hfg : HasWeakDirDer
   rw [hR]; abel
 
 /-- **Exact `L²` Fourier Differentiation Identity** for ANY `f, g ∈ L²(E, ℂ)` with
-`HasWeakDirDeriv v f g`: `𝓕 g =ᵐ 2π i ⟪ξ, v⟫ 𝓕 f`. -/
+`HasWeakDirDeriv v f g`: `𝓕 g =ᵐ 2π i ⟪ξ, v⟫ 𝓕 f`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (L^2 Fourier differentiation formula)"]
 theorem fourierLp_weakDirDeriv {v : E} {f g : E → ℂ}
     (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) (hfg : HasWeakDirDeriv v f g) :
@@ -2222,7 +2229,7 @@ theorem fourierLp_weakDirDeriv {v : E} {f g : E → ℂ}
 
 /-- **Exact Plancherel Gradient Identity for Weak Derivatives**: for ALL `f, g ∈ L²(E, ℂ)` with
 `HasWeakDirDeriv v f g`, `⟪ξ, v⟫ 𝓕 f ∈ L²(E, ℂ)` and
-`∫ x, ‖g x‖² = (2π)² ∫ ξ, ⟪ξ, v⟫² ‖𝓕 f ξ‖²`. -/
+`∫ x, ‖g x‖² = (2π)² ∫ ξ, ⟪ξ, v⟫² ‖𝓕 f ξ‖²`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Plancherel identity for weak derivatives)"]
 theorem integral_norm_sq_weakDirDeriv_eq_freq {v : E} {f g : E → ℂ}
     (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) (hfg : HasWeakDirDeriv v f g) :
@@ -2266,7 +2273,7 @@ theorem integral_norm_sq_weakDirDeriv_eq_freq {v : E} {f g : E → ℂ}
 (position-space form)**: for ANY `f ∈ L²(E, ℂ)` with `‖x‖ • f ∈ L²(E, ℂ)` and weak directional
 derivatives `g_i ∈ L²(E, ℂ)` along `stdOrthonormalBasis ℝ E` (NO Schwartz, NO `ContDiff`,
 NO compact support assumptions!),
-`(d / 2) * ∫ ‖f‖² ≤ √(∫ ‖x‖² ‖f‖²) * √(∑_i ∫ ‖g_i‖²)`. -/
+`(d / 2) * ∫ ‖f‖² ≤ √(∫ ‖x‖² ‖f‖²) * √(∑_i ∫ ‖g_i‖²)`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Heisenberg–Pauli–Weyl uncertainty principle on H^1)"]
 theorem heisenberg_uncertainty_H1_position {f : E → ℂ}
     {g : Fin (Module.finrank ℝ E) → E → ℂ}
@@ -2602,7 +2609,7 @@ theorem heisenberg_uncertainty_H1_position {f : E → ℂ}
 /-- **Full `H¹(E, ℂ) ∩ {f | ‖x‖ f ∈ L²(E, ℂ)}` Heisenberg–Pauli–Weyl Uncertainty Principle**
 (Fourier-space form): for ANY `f ∈ L²(E, ℂ)` with `‖x‖ • f ∈ L²(E, ℂ)` and weak directional
 derivatives `g_i ∈ L²(E, ℂ)` along `stdOrthonormalBasis ℝ E` (NO Schwartz assumption!),
-`(d / (4 * π)) * ∫ ‖f‖² ≤ √(∫ ‖x‖² ‖f‖²) * √(∫ ‖ξ‖² ‖𝓕 f ξ‖²)`. -/
+`(d / (4 * π)) * ∫ ‖f‖² ≤ √(∫ ‖x‖² ‖f‖²) * √(∫ ‖ξ‖² ‖𝓕 f ξ‖²)`. Ref: [brezis2011]. -/
 @[main_result, cite brezis2011 "Chapter 4 (Heisenberg–Pauli–Weyl uncertainty principle on H^1)"]
 theorem heisenberg_uncertainty_H1 {f : E → ℂ}
     {g : Fin (Module.finrank ℝ E) → E → ℂ}

@@ -64,7 +64,8 @@ variable {H Y : Type*}
 
 omit [CompleteSpace H] in
 /-- **Unique continuous extension of an admissible observation operator** from a dense
-subspace `D ⊆ H` (e.g. `D(A)`) to all of `H`, preserving the sharp admissibility bound `K`. -/
+subspace `D ⊆ H` (e.g. `D(A)`) to all of `H`, preserving the sharp admissibility bound `K`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem obs_extension_unique_continuous (D : Submodule ℝ H) (hdense : Dense (D : Set H))
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -102,7 +103,8 @@ theorem obs_extension_unique_continuous (D : Submodule ℝ H) (hdense : Dense (D
 omit [CompleteSpace H] [InnerProductSpace ℝ Y] [CompleteSpace Y] in
 /-- **Weiss semigroup-shift growth law** for observation admissibility on concatenated
 intervals `[0, τ₁]` and `[τ₁, τ₁ + τ₂]`:
-`K_{τ₁ + τ₂}² ≤ K₁² + M² e^{2 ω τ₁} K₂²`. -/
+`K_{τ₁ + τ₂}² ≤ K₁² + M² e^{2 ω τ₁} K₂²`.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II" (relation := adapted)]
 theorem isAdmissibleObs_shift_add {τ₁ τ₂ K₁ K₂ M ω : ℝ}
     (hτ₁ : 0 ≤ τ₁) (hτ₂ : 0 ≤ τ₂) (hM : 0 ≤ M)
@@ -142,7 +144,8 @@ omit [CompleteSpace H] [InnerProductSpace ℝ Y] [CompleteSpace Y] in
 /-- **Finite-time implies all-time observation admissibility** (Weiss 1989):
 if `T` satisfies `‖T(t)‖ ≤ M e^{ω t}` (`M ≥ 1`) and admissibility holds on one interval of
 length `τ > 0` with constant `K`, then for every `n : ℕ` it holds on `[0, n τ]` with
-`∫₀^{n τ} ‖f(t)‖² dt ≤ M² K² (∑_{j=0}^{n-1} e^{2 ω j τ}) ‖x‖²`. -/
+`∫₀^{n τ} ‖f(t)‖² dt ≤ M² K² (∑_{j=0}^{n-1} e^{2 ω j τ}) ‖x‖²`.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II" (relation := adapted)]
 theorem isAdmissibleObs_mul_nat {τ K M ω : ℝ} (hτ : 0 ≤ τ) (hM : 1 ≤ M)
     {T : C0Semigroup ℝ H}
@@ -192,7 +195,8 @@ theorem isAdmissibleObs_mul_nat {τ K M ω : ℝ} (hτ : 0 ≤ τ) (hM : 1 ≤ M
 
 omit [CompleteSpace H] [InnerProductSpace ℝ Y] [CompleteSpace Y] in
 /-- **Infinite-time observation admissibility for exponentially stable semigroups** (`ω < 0`):
-uniform bound `∫₀^{n τ} ‖f(t)‖² dt ≤ (M² K² / (1 - e^{2 ω τ})) ‖x‖²` for ALL `n : ℕ`. -/
+uniform bound `∫₀^{n τ} ‖f(t)‖² dt ≤ (M² K² / (1 - e^{2 ω τ})) ‖x‖²` for ALL `n : ℕ`.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II" (relation := adapted)]
 theorem isAdmissibleObs_infinite_horizon {τ K M ω : ℝ}
     (hτ : 0 < τ) (hM : 1 ≤ M) (hω : ω < 0)
@@ -227,7 +231,8 @@ theorem isAdmissibleObs_infinite_horizon {τ K M ω : ℝ}
 
 omit [CompleteSpace Y] in
 /-- **Every bounded observation operator `C : H →L[ℝ] Y` is admissible** on every `[0, τ]`
-with constant `√τ * ‖C‖ * semigroupBoundOn T τ`. -/
+with constant `√τ * ‖C‖ * semigroupBoundOn T τ`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem isAdmissibleObs_of_bounded (T : C0Semigroup ℝ H) (C : H →L[ℝ] Y)
     {τ : ℝ} (hτ : 0 ≤ τ) (x : H) :
@@ -269,7 +274,8 @@ omit [CompleteSpace H] [CompleteSpace E] in
 for a dense subspace `D ⊆ H` and densely paired linear maps `Φ : E →ₗ[ℝ] H` and `Ψ : D →ₗ[ℝ] E`
 satisfying `∀ u : E, ∀ x : D, ⟪Φ u, x.1⟫_H = ⟪u, Ψ x⟫_E`,
 `Φ` is `K`-admissible (`∀ u, ‖Φ u‖_H ≤ K ‖u‖_E`) if and only if
-`Ψ` is `K`-admissible (`∀ x : D, ‖Ψ x‖_E ≤ K ‖x.1‖_H`). -/
+`Ψ` is `K`-admissible (`∀ x : D, ‖Ψ x‖_E ≤ K ‖x.1‖_H`).
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem isAdmissibleCtrl_iff_dual_isAdmissibleObs
     (D : Submodule ℝ H) (hdense : Dense (D : Set H))
@@ -313,7 +319,8 @@ theorem isAdmissibleCtrl_iff_dual_isAdmissibleObs
 
 /-- **Direct duality bridge for `InfDimLTISystem`** (reusing `InfDimControllability`):
 the reachability map `Φ_τ` has norm `≤ K` if and only if the dual observability map
-`Ψ_τ^*` has norm `≤ K`. -/
+`Ψ_τ^*` has norm `≤ K`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem infDimLTISystem_admissible_duality {U Y : Type*}
     [NormedAddCommGroup U] [InnerProductSpace ℝ U] [CompleteSpace U]
@@ -364,7 +371,8 @@ omit [CompleteSpace H] [CompleteSpace U] [CompleteSpace Y] in
 /-- **Pritchard–Salamon well-posedness estimate**:
 for a well-posed linear system with state transition `S(τ) x₀ + Φ_τ u` and output
 `y = Ψ_T x₀ + 𝔽_τ u`, boundedness of `(Φ_τ, Ψ_τ, 𝔽_τ)` yields explicit simultaneous
-state and `L²`-output bounds. -/
+state and `L²`-output bounds.
+Adapted from [engel2000]; differs from the cited statement in formalization scope. -/
 @[main_result, cite engel2000 "Chapter II" (relation := adapted)]
 theorem pritchard_salamon_wellposed_bounds
     (T : C0Semigroup ℝ H) (Φ : U →L[ℝ] H) (Ψ : H →L[ℝ] Y) (F : U →L[ℝ] Y)
@@ -399,7 +407,8 @@ lemma admissible_obs_perturbation {Ψ_T Ψ_S : H →ₗ[ℝ] Y} {K η : ℝ}
 for eigenmodes `λ_k = (k + 1)² π²` with boundary trace weights `c_k = √(2 λ_k)`, proves for
 EVERY finite mode packet `a : Fin N → ℝ` and EVERY horizon `τ ≥ 0`:
 `∫₀^τ (∑_{k=0}^{N-1} 2 λ_k e^{-2 λ_k t} a_k²) dt = ∑ a_k² (1 - e^{-2 λ_k τ}) ≤ ∑ a_k²`.
-This is the exact infinite-time Weiss admissibility benchmark for parabolic boundary traces. -/
+This is the exact infinite-time Weiss admissibility benchmark for parabolic boundary traces.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem heat1D_boundary_flux_admissible (N : ℕ) (a : Fin N → ℝ) {τ : ℝ} (hτ : 0 ≤ τ) :
     let lam : Fin N → ℝ := fun k ↦ ((k.1 + 1 : ℕ) : ℝ) ^ 2 * Real.pi ^ 2

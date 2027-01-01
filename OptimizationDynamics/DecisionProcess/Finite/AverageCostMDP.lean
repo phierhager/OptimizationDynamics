@@ -134,7 +134,7 @@ omit [Nonempty S] in
 for any unichain ACOE solution `(g, h)` and any deterministic stationary policy `π`, the
 `T`-step cumulative expected reward from `s` satisfies
 `∑_{t < T} P_π^t r_π (s) ≤ T * g + h(s) - P_π^T h (s)` — with **exact equality** whenever `π`
-attains the Bellman maximum! -/
+attains the Bellman maximum! Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 8.4.1 (Unichain ACOE verification)"]
 theorem unichain_acoe_horizon_bound (M : AvgMDP S A) {g : ℝ} {h : S → ℝ}
     (hacoe : IsUnichainACOE M g h) (π : (s : S) → A s) (T : ℕ) (s : S) :
@@ -196,7 +196,8 @@ theorem unichain_acoe_horizon_bound (M : AvgMDP S A) {g : ℝ} {h : S → ℝ}
     push_cast; linarith
 
 /-- **Exact uniqueness of optimal gain for unichain ACOE solutions** (`Puterman 1994`,
-Thm. 8.4.1): any two solutions `(g₁, h₁)` and `(g₂, h₂)` of `g + h = T h` satisfy **`g₁ = g₂`**! -/
+Thm. 8.4.1): any two solutions `(g₁, h₁)` and `(g₂, h₂)` of `g + h = T h` satisfy **`g₁ = g₂`**!
+Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 8.4.1 (Uniqueness of unichain gain)"]
 theorem unichain_acoe_gain_unique (M : AvgMDP S A) {g₁ g₂ : ℝ} {h₁ h₂ : S → ℝ}
     (h1 : IsUnichainACOE M g₁ h₁) (h2 : IsUnichainACOE M g₂ h₂) :
@@ -289,7 +290,7 @@ theorem abs_sub_le_spanNorm (f : S → ℝ) (s₁ s₂ : S) :
 
 /-- **Exact Dobrushin coupling inequality**: for any two probability distributions `p, q` on `S`
 with `½ ∑_s |p s - q s| ≤ 1 - δ`,
-**`∑_s (p s - q s) * f s ≤ (1 - δ) * spanNorm f`**! -/
+**`∑_s (p s - q s) * f s ≤ (1 - δ) * spanNorm f`**! Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 8.5.2 (Dobrushin span contraction)"]
 theorem dobrushin_tv_pairing_bound (p q : S → ℝ) {δ : ℝ}
     (hp_sum : ∑ s : S, p s = 1) (hq_sum : ∑ s : S, q s = 1)
@@ -315,7 +316,7 @@ theorem dobrushin_tv_pairing_bound (p q : S → ℝ) {δ : ℝ}
 /-- **Puterman (1994) Theorem 8.5.2: Span-seminorm contraction of the average-cost Bellman
 operator** under the uniform Dobrushin/ergodicity coefficient
 `∀ s₁ s₂ a₁ a₂, ½ ∑_{s'} |P(s₁, a₁, s') - P(s₂, a₂, s')| ≤ 1 - δ`:
-**`spanNorm (T f - T g) ≤ (1 - δ) * spanNorm (f - g)`**! -/
+**`spanNorm (T f - T g) ≤ (1 - δ) * spanNorm (f - g)`**! Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 8.5.2 (Span contraction of Bellman operator)"]
 theorem avgBellman_span_contraction (M : AvgMDP S A) {δ : ℝ}
     (hdob : ∀ (s₁ s₂ : S) (a₁ : A s₁) (a₂ : A s₂),
@@ -373,7 +374,7 @@ def rviStep (M : AvgMDP S A) (s₀ : S) (h : S → ℝ) (s : S) : ℝ :=
 /-- **Geometric convergence of Relative Value Iteration** to any unichain ACOE solution `(g*, h*)`
 (normalized with `h*(s₀) = 0`) under Dobrushin contraction `δ ∈ (0, 1]`:
 `spanNorm (h_k - h*) ≤ (1 - δ)^k * spanNorm (h₀ - h*)` AND
-`|(T h_k)(s₀) - g*| ≤ (1 - δ)^k * spanNorm (h₀ - h*)`! -/
+`|(T h_k)(s₀) - g*| ≤ (1 - δ)^k * spanNorm (h₀ - h*)`! Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 8.5.4 (Convergence of relative value iteration)"]
 theorem rvi_geometric_convergence (M : AvgMDP S A) (s₀ : S) {δ : ℝ} (hδ1 : δ ≤ 1)
     (hdob : ∀ (s₁ s₂ : S) (a₁ : A s₁) (a₂ : A s₂),
@@ -445,7 +446,7 @@ omit [Nonempty S] in
 if `(v_k)` satisfies the `γ_k`-discounted Bellman equation
 `v_k(s) = max_a (r(s, a) + γ_k ∑_{s'} P(s' | s, a) v_k(s'))` with `γ_k → 1⁻`,
 `(1 - γ_k) * v_k(s₀) → g`, and `v_k(s) - v_k(s₀) → h(s)` for every `s`, then
-**`(g, h)` solves the exact unichain ACOE `g + h(s) = (T h)(s)`**! -/
+**`(g, h)` solves the exact unichain ACOE `g + h(s) = (T h)(s)`**! Ref: [puterman1994]. -/
 @[main_result, cite puterman1994 "Theorem 8.4.3 (Vanishing-discount limit to ACOE)"]
 theorem vanishing_discount_to_acoe (M : AvgMDP S A) (s₀ : S)
     {γ : ℕ → ℝ} {v : ℕ → S → ℝ} {g : ℝ} {h : S → ℝ}

@@ -192,7 +192,8 @@ section LogCaccioppoliAndBMO
 /-- **Unconditional `d`-D logarithmic Caccioppoli inequality** (ALL `d : ℕ`, measurable
 discontinuous non-symmetric uniformly elliptic `A`, strictly positive `C¹` weak supersolution `u`
 of `-div(A ∇u) ≥ 0`, any `C¹_c` cutoff `ζ`):
-`∫⁻ ζ² ‖∇(log u)‖₂² ≤ ofReal (4 (Λ / λ)²) * ∫⁻ ‖∇ζ‖₂²`. -/
+`∫⁻ ζ² ‖∇(log u)‖₂² ≤ ofReal (4 (Λ / λ)²) * ∫⁻ ‖∇ζ‖₂²`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem log_caccioppoli {d : ℕ}
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam : ℝ}
@@ -324,7 +325,8 @@ theorem log_caccioppoli {d : ℕ}
 `Q = pwBox (x₀ - L/2) (x₀ + L/2) ⊂ ℝ^d` (`d ≥ 1`, side length `L > 0`):
 chaining `log_caccioppoli` with `PoincareWirtingerInd.poincare_wirtinger_box_l2` gives
 `(L^d)⁻¹ ∫_Q (log u - (log u)_Q)² ≤ (18 / d) * (4 √d)^d * (Λ / λ)²`,
-completely independent of `u`, `x₀`, and `L`! -/
+completely independent of `u`, `x₀`, and `L`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem log_supersol_bmo_l2_box {d : ℕ} (hd : 0 < d) (x₀ : Fin d → ℝ) {L : ℝ} (hL : 0 < L)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam : ℝ}
@@ -484,7 +486,8 @@ section NegativeExponentMoser
 /-- **Unconditional negative-exponent Caccioppoli inequality** (ALL `d : ℕ`, measurable
 discontinuous non-symmetric uniformly elliptic `A`, **ALL `β > 0`**!):
 testing `-div(A ∇u) ≥ 0` against `ζ² u^{-(2β + 1)}` yields the sharper `β`-independent bound
-`∫⁻ ‖∇(ζ u^{-β})‖₂² ≤ ofReal (2 (1 + (Λ / λ)²)) * ∫⁻ ‖∇ζ‖₂² u^{-2β}`. -/
+`∫⁻ ‖∇(ζ u^{-β})‖₂² ≤ ofReal (2 (1 + (Λ / λ)²)) * ∫⁻ ‖∇ζ‖₂² u^{-2β}`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem caccioppoli_inv_power_weighted {d : ℕ}
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ} {lam Lam β : ℝ}
@@ -681,7 +684,8 @@ theorem caccioppoli_inv_power_weighted {d : ℕ}
 
 /-- **Moser infimum bound / negative-exponent `L^{p₀} → L^∞` estimate (Gilbarg–Trudinger
 Theorem 8.18)** for ALL `d = n + 3 ≥ 3`, ALL `x₀ : Fin d → ℝ`, ALL `R > 0`, **ALL `p₀ > 0`**,
-and ALL measurable discontinuous non-symmetric uniformly elliptic `A`! -/
+and ALL measurable discontinuous non-symmetric uniformly elliptic `A`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem moser_inf_bound_ball {n : ℕ}
     {A : (Fin (n + 3) → ℝ) → Matrix (Fin (n + 3)) (Fin (n + 3)) ℝ}
@@ -924,7 +928,8 @@ section HarnackAndHolder
 
 /-- **Exponential-BMO crossover inequality** on an arbitrary measure space `(X, μ)`:
 if `∫⁻_s exp(p₀ |g - c|) ≤ M * μ s`, then
-`(avg_s exp(p₀ g))^{1/p₀} * (avg_s exp(-p₀ g))^{1/p₀} ≤ M^{2 / p₀}` (independent of `c`!). -/
+`(avg_s exp(p₀ g))^{1/p₀} * (avg_s exp(-p₀ g))^{1/p₀} ≤ M^{2 / p₀}` (independent of `c`!).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem exp_bmo_crossover {X : Type*} [MeasurableSpace X] {μ : Measure X} {s : Set X}
     {g : X → ℝ} {p₀ c : ℝ} {M : ℝ≥0∞} (hp₀ : 0 < p₀)
@@ -987,7 +992,8 @@ theorem exp_bmo_crossover {X : Type*} [MeasurableSpace X] {μ : Measure X} {s : 
 `C¹` weak solutions `u` of `-div(A ∇u) = 0` on `ℝ^d` (`d = n + 3 ≥ 3`, measurable discontinuous
 non-symmetric uniformly elliptic `A`):
 combines `moser_local_boundedness_ball`, `moser_inf_bound_ball`, and `exp_bmo_crossover` to obtain
-the scale-invariant pointwise Harnack inequality `∀ x ∈ B_{R/2}, ∀ y ∈ B_{R/2}, u x ≤ C_H * u y`! -/
+the scale-invariant pointwise Harnack inequality `∀ x ∈ B_{R/2}, ∀ y ∈ B_{R/2}, u x ≤ C_H * u y`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem moser_full_harnack_ball {n : ℕ}
     {A : (Fin (n + 3) → ℝ) → Matrix (Fin (n + 3)) (Fin (n + 3)) ℝ}
@@ -1175,7 +1181,8 @@ theorem moser_full_harnack_ball {n : ℕ}
 
 /-- **Exact Harnack oscillation shrink (Gilbarg–Trudinger Theorem 8.22)**:
 if `u - m_R` and `M_R - u` both satisfy `sup_{B_{R/2}} v ≤ C_H * inf_{B_{R/2}} v` (`C_H ≥ 1`),
-then `M_{R/2} - m_{R/2} ≤ ((C_H - 1) / (C_H + 1)) * (M_R - m_R)`! -/
+then `M_{R/2} - m_{R/2} ≤ ((C_H - 1) / (C_H + 1)) * (M_R - m_R)`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem harnack_oscillation_shrink {C_H m_R M_R m_half M_half : ℝ} (hCH : 1 ≤ C_H)
     (h_lo : M_half - m_R ≤ C_H * (m_half - m_R))
@@ -1190,7 +1197,8 @@ theorem harnack_oscillation_shrink {C_H m_R M_R m_half M_half : ℝ} (hCH : 1 �
 /-- **Interior `C^{0,α}` Hölder oscillation decay from Harnack inequality**:
 chains `harnack_oscillation_shrink` directly into
 `KrylovSafonovRegularity.holder_osc_continuous_decay` for any `0 < α < 1` with
-`(C_H - 1) / (C_H + 1) < 2^(-α)`! -/
+`(C_H - 1) / (C_H + 1) < 2^(-α)`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.3" (relation := adapted)]
 theorem moser_holder_decay_from_harnack {C_H α R : ℝ} {ω : ℝ → ℝ}
     (hCH : 1 < C_H) (hα0 : 0 < α) (hα1 : α < 1)

@@ -313,7 +313,8 @@ theorem hopfLax_tendsto_initial {L g : H → ℝ} {K : ℝ≥0} {x : H}
   exact lt_of_le_of_lt hbd ht
 
 /-- **Hopf–Lax satisfies the viscosity subsolution inequality on any real inner-product space**
-without assuming infimum attainment. -/
+without assuming infimum attainment.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§10.2, Example 1; §3.3.2(b)" (relation := adapted)]
 theorem hopfLax_isLocalSubsolution {L g : H → ℝ} {K : ℝ≥0}
     (hL : ConvexOn ℝ univ L) (hLsup : IsSuperlinear L) (hg : LipschitzWith K g) :
@@ -381,7 +382,8 @@ theorem hopfLax_isLocalSupersolution_of_minimizers {L g : H → ℝ} {K : ℝ≥
 
 /-- **Classical solution at every point of differentiability** (Evans §3.3.2(b), Theorem 4):
 at any `(t, x)` with `t > 0` where `hopfLax L · g` is Fréchet differentiable and attains its
-infimum, `ut + L*(ux) = 0`. -/
+infimum, `ut + L*(ux) = 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§3.3.2(b), Theorem 4, pp. 127–128" (relation := adapted)]
 theorem hopfLax_classical_of_differentiableAt {L g : H → ℝ} {K : ℝ≥0}
     {t : ℝ} {x : H} {ut : ℝ} {ux : H}
@@ -488,7 +490,8 @@ theorem exists_hopfLax_minimizer {L g : H → ℝ} {K : ℝ≥0} {t : ℝ} {x : 
 
 /-- **The Hopf–Lax formula is a viscosity solution of `∂ₜu + L*(Du) = 0` on `(0, ∞) × H`**
 in finite dimensions for any convex, lower semicontinuous, superlinear Lagrangian `L` and
-Lipschitz initial data `g`. -/
+Lipschitz initial data `g`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "§10.2; §3.3.2(b)" (relation := adapted)]
 theorem hopfLax_isLocalSolution {L g : H → ℝ} {K : ℝ≥0}
     (hL : ConvexOn ℝ univ L) (hLlsc : LowerSemicontinuous L) (hLsup : IsSuperlinear L)

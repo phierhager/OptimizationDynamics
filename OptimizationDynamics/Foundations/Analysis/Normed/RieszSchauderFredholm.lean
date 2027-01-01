@@ -93,7 +93,8 @@ lemma clmDual_sub {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
 
 /-- **Schauder's Dual Compactness Theorem**: if `T : E →L[𝕜] E` is a compact operator on a normed
 space over `𝕜` (`[RCLike 𝕜]`), then its Banach-space transpose `clmDual T` is also compact on
-`StrongDual 𝕜 E`. -/
+`StrongDual 𝕜 E`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.4 (Schauder)" (relation := adapted)]
 theorem isCompactOperator_dualMap {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -218,7 +219,8 @@ lemma isCompactOperator_of_finiteDimensional_range {𝕜 E F : Type*} [RCLike �
   exact hcomp.of_isClosed_subset isClosed_closure (closure_minimal hsub hcomp.isClosed)
 
 /-- **Finite-Dimensional Kernel** for `1 - T` (`T` compact, arbitrary `[NontriviallyNormedField 𝕜]`
-with `[CompleteSpace 𝕜]`, arbitrary normed space `E`). -/
+with `[CompleteSpace 𝕜]`, arbitrary normed space `E`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted)]
 theorem finiteDimensional_ker_id_sub {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -250,8 +252,10 @@ theorem finiteDimensional_ker_id_sub {𝕜 E : Type*} [NontriviallyNormedField �
     exact hK_closed.isClosedEmbedding_subtypeVal.isCompact_iff.mpr hcomp_img
   exact FiniteDimensional.of_isCompact_closedBall 𝕜 zero_lt_one hcb_compact
 
-/-- **Closed Range** for `1 - T` (`T` compact on a Banach space `E` over `[RCLike 𝕜]`). -/
-@[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted)]
+/-- **Closed Range** for `1 - T` (`T` compact on a Banach space `E` over `[RCLike 𝕜]`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
+@[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted),
+  nolint unusedArguments]
 theorem isClosed_range_id_sub {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     {T : E →L[𝕜] E} (hT : IsCompactOperator T) :
@@ -381,7 +385,8 @@ theorem isClosed_range_id_sub {𝕜 E : Type*} [RCLike 𝕜]
   exact ⟨w0 + y, hgoal⟩
 
 /-- **Exact Riesz–Schauder Dichotomy** for `1 - T` (`T` compact on a Banach space `E` over
-`[RCLike 𝕜]`): `1 - T` is injective iff it is surjective. -/
+`[RCLike 𝕜]`): `1 - T` is injective iff it is surjective.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted)]
 theorem injective_iff_surjective_id_sub {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -484,7 +489,8 @@ theorem injective_iff_surjective_id_sub {𝕜 E : Type*} [RCLike 𝕜]
     dsimp only [Function.comp_apply] at hlt
     linarith [hsep (hφ_mono (Nat.lt_succ_self N))]
 
-/-- `1 - T` is bijective iff it is injective (`T` compact on a Banach space). -/
+/-- `1 - T` is bijective iff it is injective (`T` compact on a Banach space).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted)]
 theorem bijective_iff_injective_id_sub {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -492,7 +498,8 @@ theorem bijective_iff_injective_id_sub {𝕜 E : Type*} [RCLike 𝕜]
     Function.Bijective ((1 : E →L[𝕜] E) - T) ↔ Function.Injective ((1 : E →L[𝕜] E) - T) :=
   ⟨fun h ↦ h.1, fun hinj ↦ ⟨hinj, (injective_iff_surjective_id_sub hT).mp hinj⟩⟩
 
-/-- `1 - T` is a unit in `E →L[𝕜] E` iff it is injective (`T` compact on a Banach space). -/
+/-- `1 - T` is a unit in `E →L[𝕜] E` iff it is injective (`T` compact on a Banach space).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted)]
 theorem isUnit_iff_injective_id_sub {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -518,7 +525,8 @@ end RieszSchauderCore
 section FredholmAlternative
 
 /-- **Annihilator Characterization of `range (1 - T)`**:
-`y ∈ range (1 - T) ↔ ∀ φ ∈ ker (1 - T*), φ y = 0`. -/
+`y ∈ range (1 - T) ↔ ∀ φ ∈ ker (1 - T*), φ y = 0`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted)]
 theorem range_id_sub_eq_annihilator {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -556,7 +564,8 @@ theorem range_id_sub_eq_annihilator {𝕜 E : Type*} [RCLike 𝕜]
 
 /-- **Exact Fredholm Index `0` on Arbitrary Banach Spaces**:
 `Module.finrank 𝕜 (ker (1 - T)) = Module.finrank 𝕜 (ker (1 - T*))` for every compact operator
-`T : E →L[𝕜] E` over `[RCLike 𝕜]`. -/
+`T : E →L[𝕜] E` over `[RCLike 𝕜]`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.6 (Fredholm alternative)" (relation := adapted)]
 theorem finrank_ker_eq_finrank_ker_dual {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -809,8 +818,10 @@ section Spectrum
 
 /-- **Discrete Nonzero Spectrum**: for any compact operator `T : E →L[𝕜] E` on a Banach space over
 `[RCLike 𝕜]` and any `r > 0`, only finitely many `μ : 𝕜` with `r ≤ ‖μ‖` fail to have injective
-`μ • (1 : E →L[𝕜] E) - T`. -/
-@[main_result, cite brezis2011 "Theorem 6.8 (Spectrum of compact operators)" (relation := adapted)]
+`μ • (1 : E →L[𝕜] E) - T`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
+@[main_result, cite brezis2011 "Theorem 6.8 (Spectrum of compact operators)" (relation := adapted),
+  nolint unusedArguments]
 theorem finite_non_injective_eigenvals {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     {T : E →L[𝕜] E} (hT : IsCompactOperator T) {r : ℝ} (hr : 0 < r) :
@@ -979,7 +990,8 @@ theorem finite_non_injective_eigenvals {𝕜 E : Type*} [RCLike 𝕜]
   linarith [hsep (hφ_mono (Nat.lt_succ_self N))]
 
 /-- **Nonzero Spectrum = Nonzero Point Spectrum** (reusing Mathlib's
-`IsCompactOperator.hasEigenvalue_iff_mem_spectrum`). -/
+`IsCompactOperator.hasEigenvalue_iff_mem_spectrum`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.8 (Spectrum of compact operators)" (relation := adapted)]
 theorem mem_spectrum_iff_eigenvalue_of_ne_zero {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
@@ -994,7 +1006,8 @@ theorem mem_spectrum_iff_eigenvalue_of_ne_zero {𝕜 E : Type*} [NontriviallyNor
     exact Module.End.hasEigenvalue_of_hasEigenvector
       ⟨by simpa [Module.End.mem_eigenspace_iff] using hTx, hx⟩
 
-/-- **`0 ∈ spectrum 𝕜 T` in Infinite Dimensions** (`T` compact on a Banach space `E`). -/
+/-- **`0 ∈ spectrum 𝕜 T` in Infinite Dimensions** (`T` compact on a Banach space `E`).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.8 (Spectrum of compact operators)" (relation := adapted)]
 theorem zero_mem_spectrum_of_not_finiteDimensional {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -1014,7 +1027,8 @@ theorem zero_mem_spectrum_of_not_finiteDimensional {𝕜 E : Type*} [Nontriviall
       simp)
   exact hinf (FiniteDimensional.of_isCompact_closedBall 𝕜 zero_lt_one hcb)
 
-/-- **Countability of the Spectrum** of any compact operator on a Banach space over `[RCLike 𝕜]`. -/
+/-- **Countability of the Spectrum** of any compact operator on a Banach space over `[RCLike 𝕜]`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Theorem 6.8 (Spectrum of compact operators)" (relation := adapted)]
 theorem countable_spectrum {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]

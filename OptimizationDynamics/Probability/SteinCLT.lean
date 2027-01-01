@@ -15,10 +15,9 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 /-! # Stein's Method: Quantitative `O(1/√n)` CLT and Stein–Chen Poisson Approximation
 
 Formalizes Stein's method for normal approximation and the Stein–Chen / Le Cam inequality for
-Poisson approximation ([kallenberg2021]; [karatzasshreve1991]; Stein 1972/1986; Chen 1975;
-Barbour–Holst–Janson 1992; Chen–Goldstein–Shao 2011 — *note: `stein1972`, `stein1986`,
-`chen1975`, `barbourholstjanson1992`, and `chengoldsteinshao2011` are not yet in
-`docs/references.bib`*):
+Poisson approximation ([kallenberg2021]; [karatzasshreve1991]; [chengoldsteinshao2011];
+Stein 1972/1986; Chen 1975; Barbour–Holst–Janson 1992 — *note: `stein1972`, `stein1986`,
+`chen1975`, and `barbourholstjanson1992` are not yet in `docs/references.bib`*):
 
 1. **Stein's lemma & exact Stein ODE solution:**
    - `stein_lemma_gaussian`: `∫ (f' x - x f x) ∂N(0, 1) = 0` under exponential growth.
@@ -73,7 +72,8 @@ private lemma tendsto_exp_lin_sub_half_sq_bot (a : ℝ) :
     simp [abs_neg]
 
 /-- **Stein's lemma (1972):** for any `C¹` function `f : ℝ → ℝ` with exponential growth
-`|f x| ≤ C * exp(a * |x|)`, `∫ (f' x - x * f x) ∂N(0, 1) = 0`. -/
+`|f x| ≤ C * exp(a * |x|)`, `∫ (f' x - x * f x) ∂N(0, 1) = 0`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 1 (Stein's lemma characterizing the standard Gaussian law)" (relation := adapted)]
 theorem stein_lemma_gaussian {f f' : ℝ → ℝ} {C a : ℝ}
@@ -138,7 +138,8 @@ def steinSol (h : ℝ → ℝ) (x : ℝ) : ℝ :=
 
 /-- **Exact Stein ODE satisfaction:**
 For any continuous bounded `h : ℝ → ℝ`, `steinSol h` satisfies
-`f_h'(x) - x f_h(x) = h(x) - E[h(Z)]` at every `x ∈ ℝ`! -/
+`f_h'(x) - x f_h(x) = h(x) - E[h(Z)]` at every `x ∈ ℝ`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 1 (Exact solution of the Gaussian Stein ODE)" (relation := adapted)]
 theorem steinSol_hasDerivAt {h : ℝ → ℝ} (hcont : Continuous h)
@@ -287,7 +288,8 @@ theorem stein_leave_one_out_pointwise {f f' : ℝ → ℝ} {M₂ : ℝ} (hM₂ :
 
 /-- **Quantitative Stein CLT bound** for any finite sum `W = ∑ X_i` satisfying the
 leave-one-out variance/centering identity:
-`|E[f'(W) - W f(W)]| ≤ 2 * M₂ * ∑_i E[|X_i|³]`. -/
+`|E[f'(W) - W f(W)]| ≤ 2 * M₂ * ∑_i E[|X_i|³]`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 1 (Quantitative Stein CLT Berry–Esseen / Wasserstein bound)" (relation := adapted)]
 theorem stein_clt_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {n : ℕ}
@@ -364,7 +366,8 @@ def chenSteinOp (lam : ℝ≥0) (g : ℕ → ℝ) (k : ℕ) : ℝ :=
   (lam : ℝ) * g (k + 1) - (k : ℝ) * g k
 
 /-- **Exact Chen–Stein Poisson characterization:**
-For every bounded function `g : ℕ → ℝ`, `∫ chenSteinOp lam g k ∂poissonMeasure lam = 0`. -/
+For every bounded function `g : ℕ → ℝ`, `∫ chenSteinOp lam g k ∂poissonMeasure lam = 0`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 4 (Chen–Stein characterization of the Poisson distribution)" (relation := adapted)]
 theorem chenStein_poisson_char (lam : ℝ≥0) {g : ℕ → ℝ} {M : ℝ}
@@ -441,7 +444,8 @@ theorem chenStein_poisson_char (lam : ℝ≥0) {g : ℕ → ℝ} {M : ℝ}
   simp_rw [hshift]; ring
 
 /-- **Exact single-variable Bernoulli–Poisson total variation distance:**
-`d_TV(Bern(p), Poisson(p)) = p * (1 - exp(-p)) ≤ p²` for every `p ∈ [0, 1]`. -/
+`d_TV(Bern(p), Poisson(p)) = p * (1 - exp(-p)) ≤ p²` for every `p ∈ [0, 1]`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 4 (Exact Bernoulli–Poisson total variation and Le Cam inequality)"
   (relation := adapted)]
@@ -479,7 +483,8 @@ theorem leCam_binomial_rate {n : ℕ} (hn : 0 < n) (lam : ℝ) :
 
 /-- **Sharp counterexample — independence cannot be dropped from Stein–Chen:**
 For `n` identical copies `W = ∑_{i=1}^n B = n * B` of `B ~ Bern(p)` (`0 < p < 1`),
-`Var(W) = n² p (1 - p)` strictly exceeds the Poisson variance `n p` whenever `n > 1 / (1 - p)`! -/
+`Var(W) = n² p (1 - p)` strictly exceeds the Poisson variance `n p` whenever `n > 1 / (1 - p)`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 4 (Failure of Poisson approximation for perfectly correlated Bernoullis)"
   (relation := adapted)]

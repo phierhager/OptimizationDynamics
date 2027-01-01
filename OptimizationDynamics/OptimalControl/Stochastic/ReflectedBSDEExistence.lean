@@ -78,7 +78,8 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEExistence
 
 /-! ### 1. Penalized driver monotonicity & unconditional sequence extraction -/
 
-/-- Pointwise monotonicity of the penalized BSDE drivers in the penalty parameter `n : ℕ`. -/
+/-- Pointwise monotonicity of the penalized BSDE drivers in the penalty parameter `n : ℕ`.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "Monotonicity of penalized reflected BSDE generators in the penalty parameter"
   (relation := adapted)]
@@ -99,7 +100,8 @@ theorem penalizedDriver_ge_base (f : ℝ≥0 → C(ℝ≥0, ℝ) → ℝ → ℝ
 
 /-- **Unconditional extraction of the full penalized Wiener BSDE sequence** `(Y_n, Z_n, β_n, Y₀_n)`
 for every `n : ℕ` from `existsUnique_penalized_wiener_bsde` (no `HasMartingaleRepresentation`
-hypothesis required). -/
+hypothesis required).
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "Theorem 3.1 (Full sequence of penalized Wiener BSDE solutions)" (relation := adapted)]
 theorem exists_penalized_sequence {T Ly Lz : ℝ≥0}
@@ -762,7 +764,8 @@ lemma cmpTest_pointwise_drift_le {Ly Lz : ℝ≥0} {R : ℝ} (hR : 1 ≤ R)
 (El Karoui, Peng, and Quenez 1997, Theorem 2.2; [pardouxpeng1990]).
 If `(Y₁, Z₁, β₁, Y₁₀)` solves `(f₁, ξ₁)` and `(Y₂, Z₂, β₂, Y₂₀)` solves `(f₂, ξ₂)` with `f₁`
 Lipschitz `(Ly, Lz)`, `ξ₁ ≤ ξ₂` a.s., and `f₁(s, ω, Y₂, Z₂) ≤ f₂(s, ω, Y₂, Z₂)` a.e. on
-`trimMeasureT T`, then **`Y₁ t ω ≤ Y₂ t ω` for ALL `t ≤ T` almost surely**! -/
+`trimMeasureT T`, then **`Y₁ t ω ≤ Y₂ t ω` for ALL `t ≤ T` almost surely**!
+Adapted from [elkarouipengquenez1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkarouipengquenez1997
   "Comparison theorem for Lipschitz Wiener BSDEs (El Karoui–Peng–Quenez 1997, Thm. 2.2)"
   (relation := adapted)]
@@ -5047,7 +5050,8 @@ and `IsStronglyPredictable wienerFiltration Y` with **zero** assumed limit proce
 regularity, violation decay rates, or Skorokhod flatness hypotheses.
 
 *(Note: `elkaroui1997` is not yet registered in `docs/references.bib`; `@[cite]` retains verified
-key `pardouxpeng1990` until the integration commit adds `elkaroui1997`.)* -/
+key `pardouxpeng1990` until the integration commit adds `elkaroui1997`.)*
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "El Karoui–Kapoudjian–Pardoux–Peng–Quenez (1997) Theorem 5.2 (Reflected Wiener BSDE existence)"
   (relation := adapted)]
@@ -6466,7 +6470,8 @@ For any `c > 0` and `T > 0`:
 3. **Uniform push bound:** `0 ≤ K_n(T) ≤ c` for all `n : ℕ` with `K_n(0) = 0`.
 4. **Terminal discontinuity:** for every `t < T`, `y_n(t) → c` and `K_n(t) → 0`, while
    `y_n(T) = 0` and `K_n(T) → c > 0` — proving terminal compatibility `S_T ≤ ξ` is
-   strictly indispensable for continuity of the limiting Skorokhod push `K`! -/
+   strictly indispensable for continuity of the limiting Skorokhod push `K`!
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "Exact penalized backward ODE showing necessity of S_T ≤ ξ for continuity of K"
   (relation := adapted)]

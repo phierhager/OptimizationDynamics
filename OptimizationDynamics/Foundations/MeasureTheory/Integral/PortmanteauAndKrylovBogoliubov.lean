@@ -65,7 +65,8 @@ namespace OptimizationDynamics.Foundations.MeasureTheory.PortmanteauAndKrylovBog
 /-- **Portmanteau Theorem (Alexandrov 1940, 5-way `List.TFAE`)**:
 on any `[MetricSpace E] [MeasurableSpace E] [BorelSpace E]`, weak convergence of a sequence of
 probability measures is equivalent to bounded-Lipschitz integral convergence, closed-set
-`limsup` bounds, open-set `liminf` bounds, and convergence on `μ`-continuity sets. -/
+`limsup` bounds, open-set `liminf` bounds, and convergence on `μ`-continuity sets.
+Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 5 (Portmanteau theorem)"]
 theorem portmanteau_tfae {E : Type*} [MetricSpace E] [MeasurableSpace E] [BorelSpace E]
     (μs : ℕ → ProbabilityMeasure E) (μ : ProbabilityMeasure E) :
@@ -160,7 +161,7 @@ theorem portmanteau_tfae {E : Type*} [MetricSpace E] [MeasurableSpace E] [BorelS
 
 /-- **Lower-semicontinuous Fatou / Portmanteau inequality**:
 if `μs` converges weakly to `μ` (`Tendsto μs L (𝓝 μ)`) and `V : E → ℝ≥0∞` is
-lower semicontinuous, then `∫⁻ V dμ ≤ L.liminf (fun i ↦ ∫⁻ V dμs i)`. -/
+lower semicontinuous, then `∫⁻ V dμ ≤ L.liminf (fun i ↦ ∫⁻ V dμs i)`. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 5 (Portmanteau for l.s.c. integrands)"]
 theorem lintegral_le_liminf_of_lsc {E ι : Type*} [MetricSpace E] [MeasurableSpace E]
     [BorelSpace E] {L : Filter ι} [L.NeBot] {μs : ι → ProbabilityMeasure E}
@@ -372,8 +373,9 @@ theorem lintegral_le_liminf_of_lsc {E ι : Type*} [MetricSpace E] [MeasurableSpa
 
 /-- **Cluster-point l.s.c. Fatou / Portmanteau inequality**:
 if `μ` is a weak cluster point of `μs` (`MapClusterPt μ L μs`) and `V : E → ℝ≥0∞` is
-lower semicontinuous, then `∫⁻ V dμ ≤ L.limsup (fun i ↦ ∫⁻ V dμs i)`. -/
-@[main_result, cite kallenberg2021 "Chapter 5 (Portmanteau for l.s.c. cluster points)"]
+lower semicontinuous, then `∫⁻ V dμ ≤ L.limsup (fun i ↦ ∫⁻ V dμs i)`. Ref: [kallenberg2021]. -/
+@[main_result, cite kallenberg2021 "Chapter 5 (Portmanteau for l.s.c. cluster points)",
+  nolint unusedArguments]
 theorem lintegral_le_limsup_of_lsc_clusterPt {E ι : Type*} [MetricSpace E] [MeasurableSpace E]
     [BorelSpace E] {L : Filter ι} [L.NeBot] {μs : ι → ProbabilityMeasure E}
     {μ : ProbabilityMeasure E} (hcl : MapClusterPt μ L μs)
@@ -397,8 +399,9 @@ theorem lintegral_le_limsup_of_lsc_clusterPt {E ι : Type*} [MetricSpace E] [Mea
 /-- **Compact-sublevel Lyapunov Tightness Criterion**:
 on any `[TopologicalSpace E] [MeasurableSpace E] [BorelSpace E]`, if `V : E → ℝ≥0∞` is
 measurable with compact sublevel sets `{x | V x ≤ ENNReal.ofReal M}` and a family of measures `S`
-satisfies `∀ μ ∈ S, ∫⁻ V dμ ≤ ENNReal.ofReal C`, then `S` is tight. -/
-@[main_result, cite kallenberg2021 "Chapter 5 (Tightness via Lyapunov functions)"]
+satisfies `∀ μ ∈ S, ∫⁻ V dμ ≤ ENNReal.ofReal C`, then `S` is tight. Ref: [kallenberg2021]. -/
+@[main_result, cite kallenberg2021 "Chapter 5 (Tightness via Lyapunov functions)",
+  nolint unusedArguments]
 theorem isTightMeasureSet_of_lyapunov {E : Type*} [TopologicalSpace E] [MeasurableSpace E]
     [BorelSpace E] {S : Set (Measure E)} {V : E → ℝ≥0∞}
     (hV_m : Measurable V)
@@ -537,6 +540,7 @@ private lemma integral_fellerOp {E : Type*} [TopologicalSpace E] [MeasurableSpac
 
 /-- Core abstract **Krylov–Bogoliubov** lemma for ANY Markov kernel `κ` with Feller property
 whose Cesàro orbit averages `{cesaroProb ν n}` are tight. -/
+@[nolint unusedArguments]
 private theorem krylov_bogoliubov_kernel_of_tight {E : Type*} [MetricSpace E] [MeasurableSpace E]
     [BorelSpace E] [PolishSpace E] (κ : Kernel E E) [IsMarkovKernel κ]
     (hFeller : ∀ f : E →ᵇ ℝ, Continuous (fun x ↦ ∫ y, f y ∂κ x))
@@ -633,7 +637,7 @@ private lemma drift_iter_bound {α C v0 : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
 
 /-- **Krylov–Bogoliubov Theorem for Feller Markov Kernels on Compact Metric Spaces (1937)**:
 every Feller Markov kernel `κ` on a nonempty compact metric space admits an invariant
-probability measure `μ` (`κ ∘ₘ μ = μ`). -/
+probability measure `μ` (`κ ∘ₘ μ = μ`). Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 19 (Krylov–Bogoliubov theorem)"]
 theorem krylov_bogoliubov_kernel_compact {E : Type*} [MetricSpace E] [CompactSpace E]
     [Nonempty E] [MeasurableSpace E] [BorelSpace E]
@@ -655,7 +659,7 @@ if `κ : Kernel E E` is a Feller Markov kernel on a Polish space admitting a low
 Lyapunov function `V : E → ℝ≥0∞` with compact sublevel sets and geometric drift
 `∫⁻ V d(κ x) ≤ ofReal α * V x + ofReal C` (`0 ≤ α < 1`, `C ≥ 0`), finite at some `x₀ : E`, then
 `κ` admits an invariant probability measure `μ` (`κ ∘ₘ μ = μ`) satisfying the stationary moment
-bound `∫⁻ V dμ ≤ ofReal (C / (1 - α))`. -/
+bound `∫⁻ V dμ ≤ ofReal (C / (1 - α))`. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 19 (Foster–Lyapunov Krylov–Bogoliubov)"]
 theorem krylov_bogoliubov_kernel_lyapunov {E : Type*} [MetricSpace E] [PolishSpace E]
     [MeasurableSpace E] [BorelSpace E]
@@ -760,7 +764,7 @@ theorem krylov_bogoliubov_kernel_lyapunov {E : Type*} [MetricSpace E] [PolishSpa
 
 /-- **Krylov–Bogoliubov Theorem for Continuous Maps on Compact Metric Spaces (1937)**:
 every continuous self-map `T : E → E` on a nonempty compact metric space preserves some Borel
-probability measure `μ`. -/
+probability measure `μ`. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 19 (Deterministic Krylov–Bogoliubov theorem)"]
 theorem krylov_bogoliubov_map_compact {E : Type*} [MetricSpace E] [CompactSpace E]
     [Nonempty E] [MeasurableSpace E] [BorelSpace E] {T : E → E} (hT : Continuous T) :
@@ -780,7 +784,7 @@ theorem krylov_bogoliubov_map_compact {E : Type*} [MetricSpace E] [CompactSpace 
 every continuous self-map `T : E → E` on a Polish space admitting a lower-semicontinuous
 Lyapunov function `V : E → ℝ≥0∞` with compact sublevel sets and `V (T x) ≤ ofReal α * V x +
 ofReal C` (`0 ≤ α < 1`, `C ≥ 0`), finite at some `x₀ : E`, preserves a Borel probability measure
-`μ` with `∫⁻ V dμ ≤ ofReal (C / (1 - α))`. -/
+`μ` with `∫⁻ V dμ ≤ ofReal (C / (1 - α))`. Ref: [kallenberg2021]. -/
 @[main_result, cite kallenberg2021 "Chapter 19 (Deterministic Foster–Lyapunov KB)"]
 theorem krylov_bogoliubov_map_lyapunov {E : Type*} [MetricSpace E] [PolishSpace E]
     [MeasurableSpace E] [BorelSpace E] {T : E → E} (hT : Continuous T)

@@ -84,6 +84,7 @@ structure VariationalSPDEData (H : Type*) [NormedAddCommGroup H] [InnerProductSp
   /-- **(H3) Coercivity constants `θ > 0`, `C ≥ 0`.** -/
   θ : ℝ
   hθ : 0 < θ
+  /-- Coercivity constant. -/
   C : ℝ
   hC : 0 ≤ C
   coercive : ∀ u : H,
@@ -97,7 +98,8 @@ structure VariationalSPDEData (H : Type*) [NormedAddCommGroup H] [InnerProductSp
 
 /-- **Continuous integral Grönwall lemma** with nondecreasing forcing term `a(t)`:
 if `f` is continuous on `[0, ∞)`, `a` is nondecreasing, `C ≥ 0`, and
-`f t ≤ a t + C * ∫ s in 0..t, f s` for all `t ≥ 0`, then `f t ≤ exp(C * t) * a t`. -/
+`f t ≤ a t + C * ∫ s in 0..t, f s` for all `t ≥ 0`, then `f t ≤ exp(C * t) * a t`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Appendix B.2 (Integral Grönwall inequality for energy estimates)" (relation := adapted)]
 theorem integral_gronwall_exp_bound {f a : ℝ → ℝ} {C : ℝ} (hC : 0 ≤ C)
@@ -184,7 +186,8 @@ theorem integral_gronwall_exp_bound {f a : ℝ → ℝ} {C : ℝ} (hC : 0 ≤ C)
 If `v : ℝ → ℝ` is continuous on `[0, ∞)` and satisfies
 `v t - v s ≤ ∫ u in s..t, (c₀ - lam * v u)` for all `0 ≤ s ≤ t` (with ANY `lam : ℝ`), then:
 - for `lam ≠ 0`: `v t ≤ exp(-lam * t) * v 0 + (c₀ / lam) * (1 - exp(-lam * t))`,
-- in particular for `c₀ ≥ 0` and `lam > 0`: **`v t ≤ exp(-lam * t) * v 0 + c₀ / lam`**. -/
+- in particular for `c₀ ≥ 0` and `lam > 0`: **`v t ≤ exp(-lam * t) * v 0 + c₀ / lam`**.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Chapter 4 (Signed integral dissipation and exponential stability bound)"
   (relation := adapted)]
@@ -314,7 +317,8 @@ For any variational solution with `eH(t) := E[‖X_t‖_H²] ≥ 0`, `eV(t) := E
 satisfying the integrated Itô energy inequality under coercivity (H3)
 `eH(t) + θ * ∫₀ᵗ eV(s) ds ≤ eH(0) + C * ∫₀ᵗ (1 + eH(s)) ds`:
 1. **`eH(t) ≤ exp(C * t) * (eH(0) + C * t)`** for all `t ≥ 0`.
-2. **`eH(t) + θ * ∫₀ᵗ eV(s) ds ≤ exp(C * t) * (eH(0) + C * t)`** (joint `L²_H + L^α_V` bound!). -/
+2. **`eH(t) + θ * ∫₀ᵗ eV(s) ds ≤ exp(C * t) * (eH(0) + C * t)`** (joint `L²_H + L^α_V` bound!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2 (Joint L²(H) + L^α(V) Itô energy estimate for variational SPDEs)"
   (relation := adapted)]
@@ -396,7 +400,8 @@ theorem galerkin_uniform_energy_bound {eH eV : ℕ → ℝ → ℝ} {θ C E₀ :
 
 /-- **Weak-monotonicity `L²` Lipschitz stability** (positive, zero, or negative `K`!):
 If `eDiff(t) := E[‖X_t - Y_t‖_H²]` satisfies `eDiff t - eDiff s ≤ K * ∫_s^t eDiff u` for
-all `0 ≤ s ≤ t` and `K ≥ 0`, then `eDiff t ≤ exp(K * t) * eDiff 0`. -/
+all `0 ≤ s ≤ t` and `K ≥ 0`, then `eDiff t ≤ exp(K * t) * eDiff 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.2 (Lipschitz continuous dependence from weak monotonicity H2)"
   (relation := adapted)]
@@ -421,7 +426,8 @@ theorem variational_spde_uniqueness {eDiff : ℝ → ℝ} {K : ℝ} (hK : 0 ≤ 
 /-- **Da Prato–Zabczyk exponential synchronization & ergodicity:**
 Under strict dissipativity `2 ⟨A(u) - A(v), u - v⟩ + ‖B(u) - B(v)‖_{HS}² ≤ -lam ‖u - v‖_H²`
 (`lam > 0`), any two solutions driven by the same noise satisfy
-`E[‖X_t - Y_t‖_H²] ≤ exp(-lam * t) * E[‖X_0 - Y_0‖_H²]`. -/
+`E[‖X_t - Y_t‖_H²] ≤ exp(-lam * t) * E[‖X_0 - Y_0‖_H²]`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983
   "Chapter 4 (Exponential contraction under strict dissipativity)" (relation := adapted)]
 theorem variational_spde_exp_contraction {eDiff : ℝ → ℝ} {lam : ℝ} (hlam : 0 < lam)
@@ -447,7 +453,8 @@ theorem daprato_zabczyk_uniform_bound {eH : ℝ → ℝ} {lam C₀ : ℝ} (hlam 
 /-- **Nonlinear cubic reaction-diffusion SPDE strict monotonicity & coercivity:**
 For `A(u) = -lam * u - u³` and `B(u) = σ * u` with `σ² < 2 * lam`:
 1. Strict monotonicity: `2 (A u - A v) (u - v) + (B u - B v)² ≤ -(2 * lam - σ²) (u - v)²`.
-2. Strict `α = 4` coercivity: `2 u * A u + (B u)² + 2 * u⁴ ≤ -(2 * lam - σ²) * u²`. -/
+2. Strict `α = 4` coercivity: `2 u * A u + (B u)² + 2 * u⁴ ≤ -(2 * lam - σ²) * u²`.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011
   "Chapter 2 (Strict monotonicity and L⁴ coercivity of the cubic reaction operator)"
   (relation := adapted)]
@@ -476,7 +483,8 @@ theorem odd_pow_monotone (k : ℕ) (u v : ℝ) :
   · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr (hmono h)) (sub_nonpos.mpr h)
 
 /-- **Exact second moment of linear multiplicative-noise SPDE `dX = -lam X dt + σ X dW`:**
-`E[(x₀ * exp((-lam - ½ σ²) t + σ W))²] = x₀² * exp((σ² - 2 * lam) * t)` under `gaussianReal 0 t`. -/
+`E[(x₀ * exp((-lam - ½ σ²) t + σ W))²] = x₀² * exp((σ² - 2 * lam) * t)` under `gaussianReal 0 t`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Exact second moment of linear multiplicative-noise SDE/SPDE)"
   (relation := adapted)]
@@ -503,7 +511,8 @@ theorem linear_spde_exact_second_moment (x₀ lam σ : ℝ) (t : ℝ≥0) :
 for `x₀ ≠ 0`:
 1. `σ² < 2 * lam` ⇒ `E[X_t²] → 0` exponentially as `t → ∞`.
 2. `σ² = 2 * lam` ⇒ `E[X_t²] = x₀²` identically for all `t ≥ 0`.
-3. `σ² > 2 * lam` ⇒ `E[X_t²] → +∞` exponentially as `t → ∞`. -/
+3. `σ² > 2 * lam` ⇒ `E[X_t²] → +∞` exponentially as `t → ∞`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Noise-induced stability threshold σ² = 2 λ)" (relation := adapted)]
 theorem linear_spde_noise_threshold_trichotomy {x₀ lam σ : ℝ} (hx₀ : x₀ ≠ 0) :
@@ -521,5 +530,7 @@ theorem linear_spde_noise_threshold_trichotomy {x₀ lam σ : ℝ} (hx₀ : x₀
   · have htop : Tendsto (fun t : ℝ ↦ (σ ^ 2 - 2 * lam) * t) atTop atTop :=
       tendsto_id.const_mul_atTop (by linarith)
     exact (Real.tendsto_exp_atTop.comp htop).const_mul_atTop (sq_pos_of_ne_zero hx₀)
+
+attribute [nolint defsWithUnderscore] VariationalSPDEData.C_A
 
 end OptimizationDynamics.Dynamics.VariationalSPDE

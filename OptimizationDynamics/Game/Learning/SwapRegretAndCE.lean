@@ -100,7 +100,7 @@ def IsProductNE {m n : ℕ} (A B : Fin m → Fin n → ℝ) (x : Fin m → ℝ) 
   (∀ i₂ : Fin m, ∑ j : Fin n, y j * A i₂ j ≤ ∑ i₁ : Fin m, ∑ j : Fin n, x i₁ * y j * A i₁ j) ∧
   (∀ j₂ : Fin n, ∑ i : Fin m, x i * B i j₂ ≤ ∑ j₁ : Fin n, ∑ i : Fin m, x i * y j₁ * B i j₁)
 
-/-- **Every `ε`-CE implies an exact CCE** when `ε = 0`! -/
+/-- **Every `ε`-CE implies an exact CCE** when `ε = 0`! Ref: [aumann1974]. -/
 @[main_result, cite aumann1974 "Section 2 (CE implies CCE)"]
 theorem exactCE_implies_exactCCE {m n : ℕ} {A B : Fin m → Fin n → ℝ} {σ : Fin m → Fin n → ℝ}
     (hce : IsEpsCE A B σ 0) :
@@ -110,7 +110,7 @@ theorem exactCE_implies_exactCCE {m n : ℕ} {A B : Fin m → Fin n → ℝ} {σ
     fun j₂ ↦ sum_nonpos fun j₁ _ ↦ hce.2.2.2 j₁ j₂⟩
 
 /-- **Every exact product Nash equilibrium induces an exact Correlated Equilibrium**
-`σ(i, j) = x(i) * y(j)`. -/
+`σ(i, j) = x(i) * y(j)`. Ref: [aumann1974]. -/
 @[main_result, cite aumann1974 "Section 2 (Nash equilibrium embeds in CE)"]
 theorem productNE_implies_ce {m n : ℕ} {A B : Fin m → Fin n → ℝ} {x : Fin m → ℝ} {y : Fin n → ℝ}
     (hne : IsProductNE A B x y) :
@@ -193,7 +193,7 @@ theorem empJoint_isProb {m n : ℕ} (a : ℕ → Fin m) (b : ℕ → Fin n) {T :
 /-- **Foster–Vohra (1997) / Hart–Mas-Colell (2000): No pairwise swap regret implies `ε`-CE**:
 if every pairwise swap deviation `(i₁ → i₂)` of Player 1 and `(j₁ → j₂)` of Player 2 has
 average regret `≤ ε`, then the empirical joint distribution `empJoint a b T` is an **exact
-`ε`-Correlated Equilibrium**! -/
+`ε`-Correlated Equilibrium**! Ref: [hart2000]. -/
 @[main_result, cite hart2000 "Section 2 (No swap regret implies correlated equilibrium)"]
 theorem empirical_joint_is_epsCE {m n : ℕ} (A B : Fin m → Fin n → ℝ)
     (a : ℕ → Fin m) (b : ℕ → Fin n) {T : ℕ} (hT : 1 ≤ T) {ε : ℝ}
@@ -318,6 +318,7 @@ def chickenA : Fin 2 → Fin 2 → ℝ
   | 1, 0 => 7
   | 1, 1 => 0
 
+/-- Column-player payoff matrix for the Chicken game. -/
 def chickenB : Fin 2 → Fin 2 → ℝ := fun i j ↦ chickenA j i
 
 /-- **Strict `NE ⊊ CE` welfare gap in Game of Chicken**:

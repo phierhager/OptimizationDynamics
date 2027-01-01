@@ -78,7 +78,8 @@ private lemma mgf_pos' (μ : Measure ℝ) [IsProbabilityMeasure μ] (θ : ℝ)
 
 
 /-- **Convexity of the cumulant generating function `Λ`** via weighted AM–GM (Hölder):
-for all `θ₁, θ₂ ∈ ℝ` and `t ∈ [0, 1]`, `Λ(t θ₁ + (1 - t) θ₂) ≤ t Λ(θ₁) + (1 - t) Λ(θ₂)`. -/
+for all `θ₁, θ₂ ∈ ℝ` and `t ∈ [0, 1]`, `Λ(t θ₁ + (1 - t) θ₂) ≤ t Λ(θ₁) + (1 - t) Λ(θ₂)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Convexity of the cumulant generating function via Hölder)"
   (relation := adapted)]
@@ -143,7 +144,8 @@ theorem cramerRate_nonneg (μ : Measure ℝ) [IsProbabilityMeasure μ] {x : ℝ}
   calc (0 : ℝ) = 0 * x - cramerCGF μ 0 := by rw [cramerCGF_zero]; ring
     _ ≤ ⨆ θ : ℝ, (θ * x - cramerCGF μ θ) := le_ciSup hbdd 0
 
-/-- **Exact zero of the Cramér rate function at the mean `E[X]`** (via `1 + u ≤ exp u` Jensen!). -/
+/-- **Exact zero of the Cramér rate function at the mean `E[X]`** (via `1 + u ≤ exp u` Jensen!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (I(E[X]) = 0 for the Cramér rate function)" (relation := adapted)]
 theorem cramerRate_mean_eq_zero (μ : Measure ℝ) [IsProbabilityMeasure μ]
@@ -226,7 +228,8 @@ theorem cramer_chernoff_step (μ : Measure ℝ) [IsProbabilityMeasure μ]
 
 /-- **Unconditional Cramér / Chernoff i.i.d. upper bound (ALL `n ≥ 1`, `θ ≥ 0`):**
 if `S` satisfies the i.i.d. MGF factorization `E[exp(θ S)] = (E[exp(θ X)])^n`, then
-`P(S / n ≥ x) ≤ exp(-n * (θ * x - Λ(θ)))` and `(1 / n) * log P(S / n ≥ x) ≤ -(θ * x - Λ(θ))`. -/
+`P(S / n ≥ x) ≤ exp(-n * (θ * x - Λ(θ)))` and `(1 / n) * log P(S / n ≥ x) ≤ -(θ * x - Λ(θ))`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Cramér–Chernoff large deviations upper bound)" (relation := adapted)]
 theorem cramer_iid_upper_bound {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω}
@@ -272,7 +275,8 @@ def esscherTilt (μ : Measure ℝ) (η : ℝ) : Measure ℝ :=
   μ.withDensity fun y ↦ ENNReal.ofReal (Real.exp (η * y - cramerCGF μ η))
 
 /-- **The Esscher tilted measure `μ_η` is a genuine probability measure** whenever
-`exp(η * y) ∈ L¹(μ)`. -/
+`exp(η * y) ∈ L¹(μ)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Esscher exponentially tilted probability measure)" (relation := adapted)]
 theorem esscherTilt_isProbabilityMeasure (μ : Measure ℝ) [IsProbabilityMeasure μ]
@@ -294,7 +298,8 @@ theorem esscherTilt_isProbabilityMeasure (μ : Measure ℝ) [IsProbabilityMeasur
 for any `η, x : ℝ`, `δ > 0`, `n ≥ 1`, and tilted probability measure `ν_η` satisfying
 `dν / dν_η = exp(-n * (η * (S/n) - Λ(η)))` and Chebyshev variance bound
 `ν_η {|S/n - x| < δ} ≥ 1 - σ² / (n * δ²)`:
-`ν {|S/n - x| < δ} ≥ exp(-n * (η * x - Λ(η) + |η| * δ)) * (1 - σ² / (n * δ²))`! -/
+`ν {|S/n - x| < δ} ≥ exp(-n * (η * x - Λ(η) + |η| * δ)) * (1 - σ² / (n * δ²))`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Cramér large deviations lower bound via Esscher tilting and Chebyshev)"
   (relation := adapted)]
@@ -365,7 +370,8 @@ theorem cramer_lower_bound_esscher {Ω : Type*} [MeasurableSpace Ω] {ν ν_η :
 
 /-! ### 4. Exact closed-form Cramér–Legendre rate functions -/
 
-/-- **Exact Gaussian rate function:** `sup_θ (θ x - (m θ + ½ σ² θ²)) = (x - m)² / (2 σ²)`. -/
+/-- **Exact Gaussian rate function:** `sup_θ (θ x - (m θ + ½ σ² θ²)) = (x - m)² / (2 σ²)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Exact Cramér rate function of N(m, σ²))" (relation := adapted)]
 theorem gaussian_rate_eq {m σ x : ℝ} (hσ : 0 < σ) :
@@ -387,7 +393,8 @@ theorem gaussian_rate_eq {m σ x : ℝ} (hσ : 0 < σ) :
 
 /-- **Exact Bernoulli binary KL rate function:**
 `sup_θ (θ x - log(1 - p + p exp θ)) = x log(x / p) + (1 - x) log((1 - x) / (1 - p))`
-for ALL `p ∈ (0, 1)` and `x ∈ (0, 1)`! -/
+for ALL `p ∈ (0, 1)` and `x ∈ (0, 1)`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Exact Cramér binary KL rate function of Bernoulli(p))" (relation := adapted)]
 theorem bernoulli_rate_eq {p x : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hx0 : 0 < x) (hx1 : x < 1) :
@@ -449,7 +456,8 @@ theorem bernoulli_rate_eq {p x : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hx0 : 0 < x) 
   exact hopt ▸ le_ciSup hbdd θStar
 
 /-- **Exact Exponential rate function:**
-`sup_{θ < lam} (θ x + log(1 - θ / lam)) = lam * x - 1 - log(lam * x)` for ALL `lam > 0, x > 0`! -/
+`sup_{θ < lam} (θ x + log(1 - θ / lam)) = lam * x - 1 - log(lam * x)` for ALL `lam > 0, x > 0`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Exact Cramér rate function of Exponential(λ))" (relation := adapted)]
 theorem exponential_rate_eq {lam x : ℝ} (hlam : 0 < lam) (hx : 0 < x) :

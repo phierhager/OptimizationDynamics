@@ -57,7 +57,8 @@ section ScalarHyperbolicBackstepping
 /-- **Existence and uniqueness of the 1D hyperbolic backstepping kernel** via Neumann-series
 invertibility of Volterra operators (`volterra_one_sub_invertible`): for any speed `c > 0` and
 `g ∈ C([0, 1], ℝ)`, there exists a unique `k ∈ C([0, 1], ℝ)` solving
-`c k(x) - ∫₀ˣ g(x - y) k(y) dy = -g(x)` for all `x ∈ [0, 1]`. -/
+`c k(x) - ∫₀ˣ g(x - y) k(y) dy = -g(x)` for all `x ∈ [0, 1]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 2" (relation := adapted)]
 theorem existsUnique_hyperbolicKernel {c : ℝ} (hc : 0 < c)
     (g : C(Icc (0 : ℝ) 1, ℝ)) :
@@ -114,7 +115,8 @@ theorem existsUnique_hyperbolicKernel {c : ℝ} (hc : 0 < c)
 for a classical solution `u` of `u_t - c u_x = g(x) u(t, 0)` on `(0, 1)` with boundary feedback
 control `u(t, 1) = ∫₀¹ k(1 - y) u(t, y) dy` and kernel solving
 `c k(x) - ∫₀ˣ k(x - y) g(y) dy = -g(x)`, the Volterra transform
-`w(t, x) = u(t, x) - ∫₀ˣ k(x - y) u(t, y) dy` satisfies `w_t - c w_x = 0` and `w(t, 1) = 0`. -/
+`w(t, x) = u(t, x) - ∫₀ˣ k(x - y) u(t, y) dy` satisfies `w_t - c w_x = 0` and `w(t, 1) = 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 2" (relation := adapted)]
 theorem hyperbolic_backstepping_transforms {c : ℝ} {g k k' : ℝ → ℝ}
     {u ut ux : ℝ → ℝ → ℝ} {t x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1)
@@ -191,7 +193,8 @@ theorem hyperbolic_backstepping_transforms {c : ℝ} {g k k' : ℝ → ℝ}
 
 /-- **Finite-time convergence to zero of the nilpotent transport equation**
 `w_t - c w_x = 0` on `[0, ∞) × [0, 1]` with `w(t, 1) = 0`:
-for every `x ∈ [0, 1]` and every `t ≥ (1 - x) / c` (hence for all `t ≥ 1 / c`), `w(t, x) = 0`. -/
+for every `x ∈ [0, 1]` and every `t ≥ (1 - x) / c` (hence for all `t ≥ 1 / c`), `w(t, x) = 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 2" (relation := adapted)]
 theorem transport_finite_time_zero {c : ℝ} (hc : 0 < c) {w wt wx : ℝ → ℝ → ℝ}
     (_hwt_d : ∀ t ≥ 0, ∀ x ∈ Icc (0 : ℝ) 1, HasDerivAt (fun s ↦ w s x) (wt t x) t)
@@ -241,7 +244,8 @@ theorem transport_finite_time_zero {c : ℝ} (hc : 0 < c) {w wt wx : ℝ → ℝ
 
 /-- **Finite-time convergence to zero of the closed-loop hyperbolic PDE** via Volterra
 invertibility: if `w = (I - V_k) u` vanishes identically on `[0, 1]` at time `t`, then
-`u(x) = 0` for every `x ∈ [0, 1]`. -/
+`u(x) = 0` for every `x ∈ [0, 1]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 2" (relation := adapted)]
 theorem hyperbolic_backstepping_finite_time_zero (k : ℝ → ℝ → ℝ)
     (hk_cont : Continuous (fun p : ℝ × ℝ ↦ k p.1 p.2))
@@ -269,7 +273,8 @@ for `u_t + c₁ u_x = 0`, `v_t - c₂ v_x = 0` (`c₁, c₂ > 0`) on `[0, 1]` wi
 `u(t, 0) = q₀ v(t, 0)`, `v(t, 1) = q₁ u(t, 1)` satisfying `|q₀ q₁| < 1`, there exist weights
 `μ > 0` and `A > 0` such that the weighted Lyapunov functional
 `V(t) = ∫₀¹ (e^{-μ x} / c₁) u(t, x)² dx + A ∫₀¹ (e^{μ x} / c₂) v(t, x)² dx`
-decays exponentially: `V(t) ≤ exp(-μ min(c₁, c₂) t) · V(0)` for all `t ≥ 0`. -/
+decays exponentially: `V(t) ≤ exp(-μ min(c₁, c₂) t) · V(0)` for all `t ≥ 0`.
+Adapted from [pazy1983]; differs from the cited statement in formalization scope. -/
 @[main_result, cite pazy1983 "Chapter 4" (relation := adapted)]
 theorem hyperbolic2x2_exp_stable {c₁ c₂ q₀ q₁ : ℝ}
     (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hrefl : |q₀ * q₁| < 1) :

@@ -42,7 +42,8 @@ on arbitrary real Hilbert spaces `H` and metric spaces `E`:
    - `omegaLimit_invariant`: positive flow invariance `y ∈ Ω(x) → φ s y ∈ Ω(x)`.
    - `omegaLimit_V_const`: for any continuous `V` antitone along `t ↦ φ t x`, `V` is **strictly
      constant on `Ω(x)`**, hence `V (φ s y) = V y` for all `y ∈ Ω(x), s ≥ 0`!
-   - `tendsto_infDist_omegaLimit`: exact convergence **`infDist (φ t x) (Ω(x)) → 0` as `t → ∞`**!
+   - `omegaLimit_infDist_tendsto_zero`: exact convergence
+     **`infDist (φ t x) (Ω(x)) → 0` as `t → ∞`**!
 
 ## References
 * Existing keys in `docs/references.bib`: `khalil2002`, `lasalle1960`.
@@ -77,7 +78,7 @@ private lemma hasDerivAt_norm_sq {H : Type*} [NormedAddCommGroup H] [InnerProduc
 
 /-- **Exact lower Grönwall bound along a semiflow**:
 if `t ↦ φ t x` is differentiable with `‖(d/dt) φ t x‖ ≤ L * ‖φ t x‖`, then
-**`exp (-2 * L * t) * ‖x‖² ≤ ‖φ t x‖²`** for all `t ≥ 0`! -/
+**`exp (-2 * L * t) * ‖x‖² ≤ ‖φ t x‖²`** for all `t ≥ 0`! Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Lemma 4.1 (Lower Grönwall flow bound)"]
 theorem semiflow_lower_gronwall {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {φ : ℝ → H → H} {f : H → H} {L t : ℝ} (ht : 0 ≤ t) {x : H}
@@ -125,7 +126,7 @@ private lemma integral_exp_mul (c δ : ℝ) (hc : c ≠ 0) :
   simp only [mul_zero, Real.exp_zero]; ring
 
 /-- **Khalil Theorem 4.14 (Inequality 1 — Exact Quadratic Lower Bound)**:
-`((1 - exp (-2 * L * δ)) / (2 * L)) * ‖x‖² ≤ yoshizawaLyap φ δ x`. -/
+`((1 - exp (-2 * L * δ)) / (2 * L)) * ‖x‖² ≤ yoshizawaLyap φ δ x`. Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Converse Lyapunov lower bound)"]
 theorem converseLyap_lower_bound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {φ : ℝ → H → H} {f : H → H} {L δ : ℝ} (hL : 0 < L) (hδ : 0 ≤ δ) {x : H}
@@ -148,7 +149,7 @@ theorem converseLyap_lower_bound {H : Type*} [NormedAddCommGroup H] [InnerProduc
   rw [hcalc] at hmono; exact hmono
 
 /-- **Khalil Theorem 4.14 (Inequality 2 — Exact Quadratic Upper Bound)**:
-`yoshizawaLyap φ δ x ≤ (K² * (1 - exp (-2 * α * δ)) / (2 * α)) * ‖x‖²`. -/
+`yoshizawaLyap φ δ x ≤ (K² * (1 - exp (-2 * α * δ)) / (2 * α)) * ‖x‖²`. Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Converse Lyapunov upper bound)"]
 theorem converseLyap_upper_bound {H : Type*} [NormedAddCommGroup H]
     {φ : ℝ → H → H} {K α δ : ℝ} (hα : 0 < α) (hδ : 0 ≤ δ) {x : H}
@@ -177,7 +178,7 @@ theorem converseLyap_upper_bound {H : Type*} [NormedAddCommGroup H]
 /-- **Khalil Theorem 4.14 (Inequality 3 — Exact Lie Derivative & Strict Decay)**:
 along any semiflow (`φ (t + s) x = φ t (φ s x)`), the exact derivative of `s ↦ V_δ (φ s x)` at
 `s = 0` is `‖φ δ x‖² - ‖x‖²`! Moreover, whenever `K² * exp (-2 * α * δ) ≤ 1 / 2`, we obtain
-strict exponential decay **`‖φ δ x‖² - ‖x‖² ≤ -(1 / 2) * ‖x‖²`**! -/
+strict exponential decay **`‖φ δ x‖² - ‖x‖² ≤ -(1 / 2) * ‖x‖²`**! Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Converse Lyapunov strict Lie derivative)"]
 theorem converseLyap_hasDerivAt_and_decay {H : Type*} [NormedAddCommGroup H]
     {φ : ℝ → H → H} {K α δ : ℝ} (_hδ : 0 ≤ δ) {x : H}
@@ -225,7 +226,7 @@ theorem converseLyap_hasDerivAt_and_decay {H : Type*} [NormedAddCommGroup H]
 
 /-- **Khalil Theorem 4.14 (Inequality 4 — Local Lipschitz Continuity of `V_δ`)**:
 if `‖φ t x‖ ≤ K * ‖x‖`, `‖φ t y‖ ≤ K * ‖y‖`, and `‖φ t x - φ t y‖ ≤ K_lip * ‖x - y‖` on
-`[0, δ]`, then **`|V_δ x - V_δ y| ≤ δ * K * K_lip * (‖x‖ + ‖y‖) * ‖x - y‖`**! -/
+`[0, δ]`, then **`|V_δ x - V_δ y| ≤ δ * K * K_lip * (‖x‖ + ‖y‖) * ‖x - y‖`**! Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Converse Lyapunov Lipschitz bound)"]
 theorem converseLyap_lipschitz {H : Type*} [NormedAddCommGroup H]
     {φ : ℝ → H → H} {δ K K_lip : ℝ} (hδ : 0 ≤ δ) (hK : 0 ≤ K)
@@ -318,7 +319,7 @@ private lemma continuous_two_innerSL_comp {H : Type*} [NormedAddCommGroup H]
 if `x ↦ φ t x` has Fréchet derivative `Φ t x` on `Ioc 0 δ × ball x₀ r` with uniform bounds
 `‖φ t x‖ ≤ K_φ`, `‖Φ t x‖ ≤ K_Φ`, and measurable `t ↦ φ t x`, `t ↦ Φ t x₀`, then
 `HasFDerivAt (yoshizawaLyap φ δ) (∫ t in Ioc 0 δ, (2 : ℝ) • ((innerSL ℝ (φ t x₀)).comp (Φ t x₀)))
-x₀`. -/
+x₀`. Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Fréchet derivative of converse Lyapunov function)"]
 theorem converseLyap_hasFDerivAt {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {φ : ℝ → H → H} {Φ : ℝ → H → (H →L[ℝ] H)} {δ r K_φ K_Φ : ℝ}
@@ -481,7 +482,7 @@ private lemma continuousAt_yoshizawa_deriv {H : Type*} [NormedAddCommGroup H]
 (`ContDiff ℝ 1 (yoshizawaLyap φ δ)` — Khalil 2002, Theorem 4.14):
 if `φ` and its spatial Fréchet derivative `Φ` are jointly continuous on `Icc 0 δ × U` (for open
 `U ⊆ H`) and uniformly bounded on `Ioc 0 δ × ball x r` around each `x ∈ U`, then
-`yoshizawaLyap φ δ` is **`C¹` on `U`**! -/
+`yoshizawaLyap φ δ` is **`C¹` on `U`**! Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (C¹ smoothness of converse Lyapunov function)"]
 theorem converseLyap_contDiffOn_one {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {φ : ℝ → H → H} {Φ : ℝ → H → (H →L[ℝ] H)} {δ : ℝ} (hδ : 0 ≤ δ) {U : Set H} (hU : IsOpen U)
@@ -512,7 +513,7 @@ theorem converseLyap_contDiffOn_one {H : Type*} [NormedAddCommGroup H] [InnerPro
   refine hG_cont.congr fun x hx ↦ ?_
   rw [(hfd x hx).hasFDerivWithinAt.fderivWithin (hU.uniqueDiffOn x hx)]
 
-/-- **Global `C¹` Regularity of `yoshizawaLyap φ δ`** (when `U = Set.univ`). -/
+/-- **Global `C¹` Regularity of `yoshizawaLyap φ δ`** (when `U = Set.univ`). Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Global C¹ converse Lyapunov function)"]
 theorem converseLyap_contDiff_one {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {φ : ℝ → H → H} {Φ : ℝ → H → (H →L[ℝ] H)} {δ : ℝ} (hδ : 0 ≤ δ)
@@ -535,7 +536,8 @@ theorem converseLyap_contDiff_one {H : Type*} [NormedAddCommGroup H] [InnerProdu
       obtain ⟨r, K_φ, K_Φ, hr, hKφ, hKΦ, hφm, hΦm, hφbd, hΦbd, hdiff⟩ := hloc x₀
       exact ⟨r, K_φ, K_Φ, hr, hKφ, hKΦ, subset_univ _, hφm, hΦm, hφbd, hΦbd, hdiff⟩
 
-/-- **Exact Gradient Norm Bound `‖D V_δ(x)‖ ≤ 2 δ K K_Φ ‖x‖`** (Khalil Theorem 4.14, eq. 4). -/
+/-- **Exact Gradient Norm Bound `‖D V_δ(x)‖ ≤ 2 δ K K_Φ ‖x‖`** (Khalil Theorem 4.14, eq. 4).
+Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Converse Lyapunov gradient bound)"]
 theorem converseLyap_fderiv_norm_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {φ : ℝ → H → H} {Φ : ℝ → H → (H →L[ℝ] H)} {δ r K K_Φ : ℝ}
@@ -610,7 +612,7 @@ theorem converseLyap_fderiv_norm_le {H : Type*} [NormedAddCommGroup H] [InnerPro
 /-- **Complete Yoshizawa–Khalil Converse Lyapunov Theorem (Khalil 2002, Theorem 4.14)**:
 bundles **`ContDiff ℝ 1 V`**, exact quadratic sandwich `c₁ ‖x‖² ≤ V x ≤ c₂ ‖x‖²`, strict Lie
 derivative decay `fderiv ℝ V x (f x) ≤ -(1/2) ‖x‖²`, and gradient bound
-`‖fderiv ℝ V x‖ ≤ c₄ ‖x‖`! -/
+`‖fderiv ℝ V x‖ ≤ c₄ ‖x‖`! Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.14 (Full C¹ converse Lyapunov theorem)"]
 theorem converseLyap_khalil_4_14 {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {φ : ℝ → H → H} {Φ : ℝ → H → (H →L[ℝ] H)} {f : H → H} {K K_Φ α L δ : ℝ}
@@ -675,7 +677,8 @@ theorem converseLyap_khalil_4_14 {H : Type*} [NormedAddCommGroup H] [InnerProduc
 def omegaLimit {E : Type*} [TopologicalSpace E] (φ : ℝ → E → E) (x : E) : Set E :=
   {y | ∃ t : ℕ → ℝ, Tendsto t atTop atTop ∧ Tendsto (fun n ↦ φ (t n) x) atTop (𝓝 y)}
 
-/-- **LaSalle Part 1**: every forward orbit inside a compact set has a nonempty `ω`-limit set. -/
+/-- **LaSalle Part 1**: every forward orbit inside a compact set has a nonempty `ω`-limit set.
+Ref: [lasalle1960]. -/
 @[main_result, cite lasalle1960 "Theorem 1 (Nonemptiness of ω-limit set)"]
 theorem omegaLimit_nonempty_of_isCompact {E : Type*} [PseudoMetricSpace E]
     {φ : ℝ → E → E} {x : E} {S : Set E} (hS : IsCompact S)
@@ -685,7 +688,7 @@ theorem omegaLimit_nonempty_of_isCompact {E : Type*} [PseudoMetricSpace E]
   exact ⟨y, fun k ↦ (σ k : ℝ), tendsto_natCast_atTop_atTop.comp hσ_mono.tendsto_atTop, hy⟩
 
 /-- **LaSalle Part 2**: for any continuous semiflow `φ`, the `ω`-limit set is **positively
-flow-invariant** (`y ∈ Ω(x) → ∀ s ≥ 0, φ s y ∈ Ω(x)`). -/
+flow-invariant** (`y ∈ Ω(x) → ∀ s ≥ 0, φ s y ∈ Ω(x)`). Ref: [lasalle1960]. -/
 @[main_result, cite lasalle1960 "Theorem 1 (Positive invariance of ω-limit set)"]
 theorem omegaLimit_invariant {E : Type*} [TopologicalSpace E]
     {φ : ℝ → E → E} {x : E}
@@ -701,7 +704,7 @@ theorem omegaLimit_invariant {E : Type*} [TopologicalSpace E]
 if `V : E → ℝ` is continuous and antitone along `t ↦ φ t x` on `[0, ∞)` and bounded below on the
 orbit, then `V` is **strictly constant on `Ω(x)`** — hence every `y ∈ Ω(x)` satisfies
 **`V (φ s y) = V y`** for all `s ≥ 0` (i.e., `Ω(x)` lies in the largest invariant subset of
-`{V̇ = 0}`!). -/
+`{V̇ = 0}`!). Ref: [khalil2002]. -/
 @[main_result, cite khalil2002 "Theorem 4.4 (LaSalle invariance principle)"]
 theorem omegaLimit_V_const {E : Type*} [TopologicalSpace E]
     {φ : ℝ → E → E} {V : E → ℝ} {x : E} {m : ℝ}
@@ -735,11 +738,11 @@ theorem omegaLimit_V_const {E : Type*} [TopologicalSpace E]
   have hinv := omegaLimit_invariant hsemi hcont y hy s hs
   rw [hval (φ s y) hinv, hval y hy]
 
-/-- **LaSalle Part 4 (Exact Convergence to `Ω(x)`)**:
+/-- **LaSalle Part 4 (Exact Convergence to `Ω(x)`)** ([khalil2002]):
 for any forward orbit contained in a compact set `S`,
 **`Tendsto (fun t ↦ Metric.infDist (φ t x) (omegaLimit φ x)) atTop (𝓝 0)`**! -/
 @[main_result, cite khalil2002 "Theorem 4.4 (Convergence to ω-limit set)"]
-theorem tendsto_infDist_omegaLimit {E : Type*} [PseudoMetricSpace E]
+theorem omegaLimit_infDist_tendsto_zero {E : Type*} [PseudoMetricSpace E]
     {φ : ℝ → E → E} {x : E} {S : Set E} (hS : IsCompact S)
     (horbit : ∀ t : ℝ, 0 ≤ t → φ t x ∈ S) :
     Tendsto (fun t : ℝ ↦ Metric.infDist (φ t x) (omegaLimit φ x)) atTop (𝓝 0) := by

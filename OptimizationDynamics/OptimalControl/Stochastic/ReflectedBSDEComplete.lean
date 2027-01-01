@@ -69,7 +69,8 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEComplete
 /-! ### 1. Exact El Karoui Theorem 5.2 penalty cross-term & `Z_m - Z_n` Cauchy bound -/
 
 /-- Exact pointwise Skorokhod penalty sign identity:
-`(y - S) * (n * max (S - y) 0) = -n * (max (S - y) 0)² ≤ 0`. -/
+`(y - S) * (n * max (S - y) 0) = -n * (max (S - y) 0)² ≤ 0`.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "El Karoui et al. (1997) pointwise nonpositivity of penalized Skorokhod integral"
   (relation := adapted)]
@@ -88,7 +89,8 @@ theorem penalized_skorokhod_pair_nonpos (n : ℕ) (S y : ℝ) :
   exact ⟨h1, by rw [h1]; nlinarith [Nat.cast_nonneg (α := ℝ) n, sq_nonneg (max (S - y) 0)]⟩
 
 /-- **Exact El Karoui et al. (1997) eq. (6.11) penalty cross-term inequality:**
-`(y_m - y_n) * (m * (S - y_m)⁺ - n * (S - y_n)⁺) ≤ (m + n) * (S - y_m)⁺ * (S - y_n)⁺`. -/
+`(y_m - y_n) * (m * (S - y_m)⁺ - n * (S - y_n)⁺) ≤ (m + n) * (S - y_m)⁺ * (S - y_n)⁺`.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "El Karoui et al. (1997) eq. (6.11) penalty cross-term bound"
   (relation := adapted)]
@@ -159,7 +161,8 @@ theorem penalized_pointwise_drift_bound {Ly Lz : ℝ≥0} (m n : ℕ)
 2. Proves the exact `BSDE.bsde_diff_subinterval_identity` equality
    `E[(Y_m 0 - Y_n 0)²] + ∫∫ (Z_m - Z_n)² = ∫∫ 2 (Y_m - Y_n)(β_m - β_n)`.
 3. Absorbs `½ ∫∫ (Z_m - Z_n)²` into the left-hand side to obtain the El Karoui eq. (6.11)
-   `L²` Cauchy inequality! -/
+   `L²` Cauchy inequality!
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Theorem 5.2 exact L² Itô–BSDE Cauchy inequality"
   (relation := adapted)]
@@ -382,7 +385,8 @@ theorem penalized_bsde_diff_identity {T Ly Lz : ℝ≥0} (m n : ℕ)
 
 /-- **Unconditional monotone `L²` convergence** via dominated convergence:
 if `Y_0 ≤ Y_n ≤ Y` a.s. with `Y_n → Y` a.s. and `Y_0, Y ∈ L²`, then
-`∫ (Y - Y_n)² ∂μ → 0`! -/
+`∫ (Y - Y_n)² ∂μ → 0`!
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "Dominated L² convergence of monotone penalized reflected BSDE iterates"
   (relation := adapted)]
@@ -436,7 +440,8 @@ Given ONLY:
 
 constructs `(Y, Z, β, Y₀, K)` with `IsReflectedWienerBSDESolution T f ξ S Y Z β Y₀ K`,
 `IsStronglyPredictable wienerFiltration Y`, and the Snell-envelope supermartingale inequality on
-every subinterval `[s, t] ⊆ [0, T]` and every `ℱ_s`-measurable event `A`. -/
+every subinterval `[s, t] ⊆ [0, T]` and every `ℱ_s`-measurable event `A`.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Theorem 5.2 reflected Wiener BSDE existence and supermartingale"
   (relation := adapted)]
@@ -717,7 +722,8 @@ sharing `(T, f, ξ, S)`, with **NO** absolute-continuity assumption on `K₁, K�
 Lipschitz constants `(Ly, Lz)`!
 
 Proved via uniform dyadic telescoping using `wienerItoIntegralProcess_martingale`, band Itô
-isometry, `skorokhod_flat`, and `pathMod` dominated convergence. -/
+isometry, `skorokhod_flat`, and `pathMod` dominated convergence.
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Prop. 3.6 energy inequality for difference of reflected BSDE solutions"
   (relation := adapted)]
@@ -1943,7 +1949,8 @@ theorem reflected_bsde_diff_energy_le {T : ℝ≥0}
 /-- **El Karoui, Kapoudjian, Pardoux, Peng, and Quenez (1997), Theorem 5.2 / Proposition 3.6:**
 **Unconditional uniqueness of reflected Wiener BSDE solutions** `(Y, Z, β, Y₀, K)` for **ANY**
 uniformly Lipschitz driver `f(t, ω, y, z)` (arbitrary `Ly, Lz : ℝ≥0`, arbitrary continuous
-nondecreasing `K₁, K₂ ∈ L²`, **zero** absolute-continuity assumption on `K₁, K₂`!). -/
+nondecreasing `K₁, K₂ ∈ L²`, **zero** absolute-continuity assumption on `K₁, K₂`!).
+Adapted from [elkaroui1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite elkaroui1997
   "El Karoui et al. (1997) Theorem 5.2 uniqueness of reflected Wiener BSDEs (general Lipschitz f)"
   (relation := adapted)]

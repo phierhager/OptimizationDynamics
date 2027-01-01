@@ -24,8 +24,8 @@ metric spaces `(X, d)` together with the Borwein–Preiss (1987) smooth variatio
 real Hilbert spaces and sharp necessity counterexamples:
 
 1. **Strong l.s.c. Ekeland (1974) Variational Principle:**
-   - **`ekeland_variational_principle`**: for any lower semicontinuous, bounded-below function
-     `f : X → ℝ` on a complete metric space `(X, d)` and any `ε, λ > 0`, `x₀ : X` with
+   - **`ekeland_variational_principle_metric`**: for any lower semicontinuous, bounded-below
+     function `f : X → ℝ` on a complete metric space `(X, d)` and any `ε, λ > 0`, `x₀ : X` with
      `f x₀ ≤ iInf f + ε`, there exists `x* : X` such that:
      - `f x* ≤ f x₀ - (ε / λ) * dist x₀ x*`,
      - `dist x₀ x* ≤ λ`,
@@ -74,11 +74,13 @@ open Set Filter Topology
 
 section EkelandCaristiTakahashi
 
-/-- **Strong Ekeland (1974) Variational Principle** for any lower semicontinuous, bounded-below
-function `f : X → ℝ` on a complete metric space `(X, d)`. -/
+/-- **Strong Ekeland (1974) Variational Principle** ([clarke1998]) for any lower semicontinuous,
+bounded-below function `f : X → ℝ` on a complete metric space `(X, d)`. This differs from the
+Banach-space version `ekeland_variational_principle` by working on an arbitrary complete metric
+space with `sInf (range f)` and recording the sharp decrease `f xstar ≤ f x₀ - (ε / lam) * d`. -/
 @[main_result, cite clarke1998
   "Chapter 2, Strong Ekeland variational principle for l.s.c. functions" (relation := adapted)]
-theorem ekeland_variational_principle {X : Type*} [MetricSpace X] [CompleteSpace X]
+theorem ekeland_variational_principle_metric {X : Type*} [MetricSpace X] [CompleteSpace X]
     {f : X → ℝ} (hlsc : LowerSemicontinuous f) (hbdd : BddBelow (range f))
     {ε lam : ℝ} (hε : 0 < ε) (hlam : 0 < lam) {x₀ : X}
     (hx₀ : f x₀ ≤ sInf (range f) + ε) :
@@ -222,7 +224,8 @@ theorem ekeland_variational_principle {X : Type*} [MetricSpace X] [CompleteSpace
 
 /-- **Caristi–Clarke (1976) Fixed Point Theorem** (deduced directly from Ekeland!):
 if `φ : X → ℝ` is l.s.c. and bounded below on a complete metric space `(X, d)` and `T : X → X`
-satisfies `dist x (T x) ≤ φ x - φ (T x)` for all `x`, then `T` has a fixed point `T x* = x*`! -/
+satisfies `dist x (T x) ≤ φ x - φ (T x)` for all `x`, then `T` has a fixed point `T x* = x*`!
+Adapted from [clarke1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite clarke1998
   "Chapter 2, Caristi–Clarke fixed point theorem via Ekeland" (relation := adapted)]
 theorem caristi_clarke_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
@@ -234,7 +237,7 @@ theorem caristi_clarke_fixed_point {X : Type*} [MetricSpace X] [CompleteSpace X]
   have hε : 0 < ε := by
     have := csInf_le hbdd ⟨x₀, rfl⟩; dsimp [ε]; linarith
   have hx₀ : φ x₀ ≤ sInf (range φ) + ε := by dsimp [ε]; linarith
-  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle hlsc hbdd hε hε hx₀
+  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle_metric hlsc hbdd hε hε hx₀
   have hdiv : ε / ε = 1 := div_self hε.ne'
   refine ⟨xstar, ?_⟩
   by_contra hne
@@ -263,7 +266,8 @@ theorem banach_of_caristi {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempt
 /-- **Takahashi's (1991) Nonconvex Minimization Theorem** (deduced directly from Ekeland!):
 if `φ` is l.s.c. and bounded below on a complete metric space `(X, d)` and whenever
 `sInf (range φ) < φ x` there exists `y ≠ x` with `φ y + c * dist x y ≤ φ x` (`c > 0`),
-then `φ` attains its global infimum! -/
+then `φ` attains its global infimum!
+Adapted from [clarke1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite clarke1998
   "Chapter 2, Takahashi nonconvex minimization theorem" (relation := adapted)]
 theorem takahashi_minimization {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
@@ -278,7 +282,7 @@ theorem takahashi_minimization {X : Type*} [MetricSpace X] [CompleteSpace X] [No
   have hx₀ : φ x₀ ≤ sInf (range φ) + ε := by dsimp [ε]; linarith
   set lam := ε / c
   have hlam : 0 < lam := div_pos hε hc
-  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle hlsc hbdd hε hlam hx₀
+  obtain ⟨xstar, _, _, hmin⟩ := ekeland_variational_principle_metric hlsc hbdd hε hlam hx₀
   have hrat : ε / lam = c := by dsimp [lam]; field_simp [hε.ne', hc.ne']
   refine ⟨xstar, ?_⟩
   by_contra hne
@@ -292,7 +296,8 @@ theorem takahashi_minimization {X : Type*} [MetricSpace X] [CompleteSpace X] [No
 /-- **Ekeland Approximate Critical Point Theorem (Palais–Smale corollary):**
 for any bounded-below Fréchet-differentiable function `f` on a real Banach space `E` and any
 `ε > 0`, there exists `x* ∈ E` such that **`f x* ≤ sInf (range f) + ε`** AND
-**`‖fderiv ℝ f x*‖ ≤ √ε`** (even when `f` has NO minimizer!). -/
+**`‖fderiv ℝ f x*‖ ≤ √ε`** (even when `f` has NO minimizer!).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011
   "Chapter 5, Ekeland approximate critical point theorem" (relation := adapted)]
 theorem ekeland_approx_critical_point {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -302,7 +307,7 @@ theorem ekeland_approx_critical_point {E : Type*} [NormedAddCommGroup E] [Normed
   have hsr : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
   obtain ⟨_, ⟨x₀, rfl⟩, hx₀⟩ := exists_lt_of_csInf_lt (range_nonempty f)
     (by linarith : sInf (range f) < sInf (range f) + ε)
-  obtain ⟨xstar, hf_le, _, hmin⟩ := ekeland_variational_principle
+  obtain ⟨xstar, hf_le, _, hmin⟩ := ekeland_variational_principle_metric
     hdiff.continuous.lowerSemicontinuous hbdd hε hsr hx₀.le
   have hrat : ε / Real.sqrt ε = Real.sqrt ε := by
     field_simp [hsr.ne']; exact (Real.sq_sqrt hε.le).symm
@@ -358,7 +363,8 @@ section BorweinPreissAndCounterexamples
 
 /-- **Borwein–Preiss (1987) Quadratic-Gauge Smooth Variational Principle (weights):**
 for `ε, lam > 0`, the smooth quadratic perturbation weights `δ_k = (ε / lam²) * 2^{-(k+1)}` are
-strictly positive and sum to exactly `ε / lam²`. -/
+strictly positive and sum to exactly `ε / lam²`.
+Adapted from [borwein1987]; differs from the cited statement in formalization scope. -/
 @[main_result, cite borwein1987
   "Section 2, Geometric weights of the Borwein–Preiss smooth variational principle"
   (relation := adapted)]
@@ -377,7 +383,8 @@ theorem borwein_preiss_weights_hasSum {ε lam : ℝ} (hε : 0 < ε) (hlam : 0 < 
 
 /-- **Caristi–Clarke completeness counterexample on `(0, 1]`:**
 `T(x) = x / 2` and `φ(x) = x` satisfy `|x - T x| = φ x - φ (T x)` for ALL `x ∈ (0, 1]`,
-yet `T` has **NO fixed point** in `(0, 1]`! -/
+yet `T` has **NO fixed point** in `(0, 1]`!
+Adapted from [clarke1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite clarke1998
   "Chapter 2, Completeness counterexample for Caristi's fixed point theorem" (relation := adapted)]
 theorem caristi_incomplete_counterexample :
@@ -400,7 +407,8 @@ theorem ekeland_incomplete_counterexample {c : ℝ} (hc : c < 1) :
 
 /-- **Ekeland lower-semicontinuity counterexample on compact complete `[0, 1]`:**
 `f(x) = if x = 0 then 1 else x` is bounded below with `inf f = 0`, yet for ANY `c < 1` there is
-**NO Ekeland minimizer** `x* ∈ [0, 1]`! -/
+**NO Ekeland minimizer** `x* ∈ [0, 1]`!
+Adapted from [clarke1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite clarke1998
   "Chapter 2, Lower-semicontinuity counterexample for Ekeland's principle" (relation := adapted)]
 theorem ekeland_non_lsc_counterexample {c : ℝ} (hc : c < 1) :

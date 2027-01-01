@@ -66,7 +66,8 @@ theorem pressureDeriv_hasDerivAt {γ v : ℝ} (hv : 0 < v) :
   rw [show -(γ + 1) - 1 = -(γ + 2) by ring]; ring
 
 /-- **Strict positivity of the Hessian quadratic form of `mechEntropy`**:
-`D²η(v, u)[(dv, du), (dv, du)] = c(v)² * dv² + du² > 0` for all `(dv, du) ≠ (0, 0)`. -/
+`D²η(v, u)[(dv, du), (dv, du)] = c(v)² * dv² + du² > 0` for all `(dv, du) ≠ (0, 0)`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict convexity of mechanical entropy)"]
 theorem mechEntropy_hessian_pos {γ v dv du : ℝ} (hγ : 1 < γ) (hv : 0 < v)
     (hne : dv ≠ 0 ∨ du ≠ 0) :
@@ -80,7 +81,7 @@ theorem mechEntropy_hessian_pos {γ v dv du : ℝ} (hγ : 1 < γ) (hv : 0 < v)
 
 /-- **Exact Peano–Hadamard trapezoidal error identity**:
 for any `C²` function `p` with derivatives `p'`, `p''` on `[a, b]` (`a ≤ b`):
-**`½ (p a + p b) (b - a) - ∫_a^b p = ½ ∫_a^b (w - a)(b - w) p''(w) dw`**! -/
+**`½ (p a + p b) (b - a) - ∫_a^b p = ½ ∫_a^b (w - a)(b - w) p''(w) dw`**! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Peano–Hadamard trapezoidal entropy identity)"]
 theorem trapezoidal_peano_identity {p p' p'' : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hp : ∀ w ∈ Icc a b, HasDerivAt p (p' w) w)
@@ -134,7 +135,8 @@ theorem trapezoidal_peano_identity {p p' p'' : ℝ → ℝ} {a b : ℝ} (hab : a
 
 /-- **Strict Hermite–Hadamard & cubic upper bound for the polytropic pressure** `p(v) = v^{-γ}`
 (`0 < a < b, γ > 1`):
-`0 < ½ (p a + p b) (b - a) - ∫_a^b p ≤ (γ (γ + 1) a^{-(γ + 2)} / 12) * (b - a)³`! -/
+`0 < ½ (p a + p b) (b - a) - ∫_a^b p ≤ (γ (γ + 1) a^{-(γ + 2)} / 12) * (b - a)³`!
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict convexity and cubic error of pressure)"]
 theorem pressure_trapezoidal_bounds {γ a b : ℝ} (hγ : 1 < γ) (ha : 0 < a) (hab : a < b) :
     let gap := (1 / 2 : ℝ) * (pressure γ a + pressure γ b) * (b - a) -
@@ -264,7 +266,7 @@ theorem pressure_trapezoidal_bounds {γ a b : ℝ} (hγ : 1 < γ) (ha : 0 < a) (
 for ANY jump `(v_l, u_l) → (v_r, u_r)` with speed `s` satisfying `s (v_r - v_l) = -(u_r - u_l)`
 and `s (u_r - u_l) = p(v_r) - p(v_l)`:
 **`q(U_r) - q(U_l) - s (η(U_r) - η(U_l)) =
-  s * (e(v_l) - e(v_r) - ½ (p(v_l) + p(v_r)) (v_r - v_l))`**! -/
+  s * (e(v_l) - e(v_r) - ½ (p(v_l) + p(v_r)) (v_r - v_l))`**! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Hugoniot entropy dissipation identity)"]
 theorem rh_entropy_dissipation_eq {γ v_l u_l v_r u_r s : ℝ}
     (hrh1 : s * (v_r - v_l) = -(u_r - u_l))
@@ -281,7 +283,7 @@ theorem rh_entropy_dissipation_eq {γ v_l u_l v_r u_r s : ℝ}
   linarith
 
 /-- **Strict physical entropy dissipation for EVERY Lax 1-shock** (`0 < v_r < v_l, γ > 1`):
-`q(U_r) - q(U_l) - s₁ (η(U_r) - η(U_l)) < 0`! -/
+`q(U_r) - q(U_l) - s₁ (η(U_r) - η(U_l)) < 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict Lax entropy dissipation for 1-shocks)"]
 theorem lax_1_shock_entropy_dissip {γ v_l u_l v_r u_r : ℝ}
     (hγ : 1 < γ) (hvr : 0 < v_r) (hlt : v_r < v_l)
@@ -302,7 +304,7 @@ theorem lax_1_shock_entropy_dissip {γ v_l u_l v_r u_r : ℝ}
   rw [hfac]; exact mul_neg_of_neg_of_pos hs1 hpos
 
 /-- **Strict physical entropy dissipation for EVERY Lax 2-shock** (`0 < v_l < v_r, γ > 1`):
-`q(U_r) - q(U_l) - s₂ (η(U_r) - η(U_l)) < 0`! -/
+`q(U_r) - q(U_l) - s₂ (η(U_r) - η(U_l)) < 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict Lax entropy dissipation for 2-shocks)"]
 theorem lax_2_shock_entropy_dissip {γ v_l u_l v_r u_r : ℝ}
     (hγ : 1 < γ) (hvl : 0 < v_l) (hlt : v_l < v_r)
@@ -321,7 +323,7 @@ theorem lax_2_shock_entropy_dissip {γ v_l u_l v_r u_r : ℝ}
   exact mul_neg_of_pos_of_neg hs2 hneg
 
 /-- **Strict entropy violation for unphysical rarefaction 1-shocks** (`0 < v_l < v_r, s₁ < 0`):
-`q(U_r) - q(U_l) - s₁ (η(U_r) - η(U_l)) > 0`! -/
+`q(U_r) - q(U_l) - s₁ (η(U_r) - η(U_l)) > 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Rejection of non-Lax rarefaction shocks)"]
 theorem unphysical_1_shock_violates_entropy {γ v_l u_l v_r u_r : ℝ}
     (hγ : 1 < γ) (hvl : 0 < v_l) (hlt : v_l < v_r)
@@ -345,7 +347,8 @@ theorem unphysical_1_shock_violates_entropy {γ v_l u_l v_r u_r : ℝ}
       (1 / 2 : ℝ) * (pressure γ v_l + pressure γ v_r) * (v_r - v_l) < 0 := by linarith
   exact mul_pos_of_neg_of_neg hs1 hneg
 
-/-- **Lax's exact cubic `O((v_l - v_r)³)` entropy-dissipation bound for 1-shocks**. -/
+/-- **Lax's exact cubic `O((v_l - v_r)³)` entropy-dissipation bound for 1-shocks**.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Cubic entropy dissipation bound)"]
 theorem lax_1_shock_entropy_cubic_bound {γ v_l u_l v_r u_r : ℝ}
     (hγ : 1 < γ) (hvr : 0 < v_r) (hlt : v_r < v_l)
@@ -373,7 +376,7 @@ theorem lax_1_shock_entropy_cubic_bound {γ v_l u_l v_r u_r : ℝ}
 /-- Exact self-similar `1`-rarefaction specific volume `v(ξ) = (-ξ / √γ)^{-2 / (γ + 1)}`. -/
 noncomputable def raref1V (γ ξ : ℝ) : ℝ := (-ξ / Real.sqrt γ) ^ (-2 / (γ + 1))
 
-/-- Exact inversion `eig1 γ (raref1V γ ξ) = ξ` for all `γ > 1, ξ < 0`. -/
+/-- Exact inversion `eig1 γ (raref1V γ ξ) = ξ` for all `γ > 1, ξ < 0`. Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Self-similar 1-rarefaction fan)"]
 theorem eig1_raref1V {γ ξ : ℝ} (hγ : 1 < γ) (hξ : ξ < 0) :
     eig1 γ (raref1V γ ξ) = ξ := by

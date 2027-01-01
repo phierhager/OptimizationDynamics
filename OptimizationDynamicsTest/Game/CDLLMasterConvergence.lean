@@ -49,3 +49,15 @@ example {e : ℝ → ℝ} (h : ∀ t ∈ Icc (0 : ℝ) 1, e t ≤ ∫ _s in t..1
   have := cdll_nash_value_error_le_zero (N := 10) (T := 1) (C_res := 5) h 0 ⟨le_rfl, zero_le_one⟩
   norm_num at this ⊢
   exact this
+
+example (x : Fin 3 → EuclideanSpace ℝ (Fin 2)) :
+    commonNoiseLap (fun y : Fin 3 → EuclideanSpace ℝ (Fin 2) ↦ ∑ j : Fin 3, ‖y j‖ ^ 2) x =
+      12 := by
+  rw [commonNoiseLap_sum_norm_sq]
+  norm_num
+
+example (x : Fin 3 → EuclideanSpace ℝ (Fin 2)) (j : Fin 3) :
+    HasFDerivAt (fun w ↦ meanVec (empW2 3 (Function.update x j w)))
+      ((3 : ℝ)⁻¹ • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))) (x j) :=
+  hasFDerivAt_empW2_component_update (hasComponentLionsDerivativeAt_meanVec (empW2 3 x)) j
+

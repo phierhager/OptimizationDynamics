@@ -217,7 +217,8 @@ def IsKruzkovEntropySolution (f : ℝ → ℝ) (T : ℝ) (u : ℝ → ℝ → �
 
 /-- Every bounded Kružkov entropy solution satisfies the weak conservation equation against every
 nonnegative test function (and hence is weak on the cone of nonnegative test functions, and for
-test functions split into nonnegative `C¹` parts; see [evans2010]). -/
+test functions split into nonnegative `C¹` parts; see [evans2010]).
+Adapted; differs from [evans2010] in formalization scope. -/
 @[main_result, cite evans2010 "Section 11.4, Kružkov entropy implies weak solution"
   (relation := adapted)]
 theorem weak_nonneg_of_isKruzkovEntropySolution
@@ -792,7 +793,8 @@ theorem shockWave_pair_integral_eq {T _uL _uR s cL cR dL dR : ℝ}
 
 /-- Exact **Rankine–Hugoniot jump condition** for a single travelling shock:
 when `uL ≠ uR` and `s t ∈ (-R, R)` on `[0, T]`, the weak integral vanishes iff
-`s = (f uR - f uL) / (uR - uL)`. -/
+`s = (f uR - f uL) / (uR - uL)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 3.4, Rankine–Hugoniot condition" (relation := adapted)]
 theorem shockWave_isWeak_iff_rankineHugoniot (f : ℝ → ℝ) {T uL uR s : ℝ}
     (hT : 0 ≤ T) (hne : uL ≠ uR) (φ : TestFunction1D T)
@@ -825,7 +827,8 @@ theorem shockWave_isWeak_iff_rankineHugoniot (f : ℝ → ℝ) {T uL uR s : ℝ}
 
 /-- Exact algebraic equivalence between the **Kružkov jump inequality** for a Rankine–Hugoniot
 shock and the **Oleĭnik chord condition**:
-for all `k` strictly between `uL` and `uR`, `s ≤ (f k - f uL) / (k - uL)`. -/
+for all `k` strictly between `uL` and `uR`, `s ≤ (f k - f uL) / (k - uL)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 3.4, Oleĭnik entropy condition" (relation := adapted)]
 theorem kruzkovJump_nonneg_iff_oleinik (f : ℝ → ℝ) {uL uR : ℝ} (hne : uL ≠ uR) :
     let s := rankineHugoniotSpeed f uL uR
@@ -894,7 +897,8 @@ theorem kruzkovJump_nonneg_iff_oleinik (f : ℝ → ℝ) {uL uR : ℝ} (hne : uL
 
 /-- For a strictly convex `C¹` flux `f`, a Rankine–Hugoniot shock `(uL, uR)` (`uL ≠ uR`) satisfies
 the Kružkov/Oleĭnik entropy condition iff `uR < uL`, which is equivalent to the **Lax entropy
-condition** `f'(uR) < s < f'(uL)`. -/
+condition** `f'(uR) < s < f'(uL)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 3.4, Lax entropy condition" (relation := adapted)]
 theorem kruzkovJump_nonneg_iff_lax_of_strictConvex {f : ℝ → ℝ}
     (hf : StrictConvexOn ℝ univ f) (hdiff : ∀ u, HasDerivAt f (deriv f u) u)
@@ -1227,7 +1231,8 @@ section L1ContractionAndBVStability
 
 /-- Kružkov jump dissipation inequality: if `(uL, uR)` moves at Rankine–Hugoniot speed `s` and
 satisfies the Kružkov/Oleĭnik entropy condition, then for every reference state `v : ℝ`,
-`q_v(uR) - q_v(uL) - s (|uR - v| - |uL - v|) ≤ 0`. -/
+`q_v(uR) - q_v(uL) - s (|uR - v| - |uL - v|) ≤ 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 11.4, Kružkov entropy jump dissipation"
   (relation := adapted)]
 theorem kruzkov_jump_pair_nonpos (f : ℝ → ℝ) {uL uR : ℝ} (hne : uL ≠ uR) (v : ℝ)
@@ -1321,7 +1326,8 @@ theorem single_front_l1_time_lipschitz (uL uR a b R : ℝ)
 
 /-- **Kružkov `L¹`-contraction across a single entropy-admissible shock vs. a constant state** `v`:
 `∫_{-R}^R |shock(t₂, x) - v| dx ≤ ∫_{-R}^R |shock(t₁, x) - v| dx` whenever `x = s t` remains in
-`[-R, R]` and `q_v(uR) = q_v(uL)`. -/
+`[-R, R]` and `q_v(uR) = q_v(uL)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 11.4, L¹-contraction for entropy shocks"
   (relation := adapted)]
 theorem shock_l1_contraction_vs_const (f : ℝ → ℝ) {uL uR v t₁ t₂ R : ℝ}

@@ -89,7 +89,7 @@ private lemma hasDerivAt_norm_sq_of_hasDerivAt {f : ℝ → H} {f' : H} {t : ℝ
 /-! ### Part 1: Cocoercivity & minimal-section bound for `yosida γ J` -/
 
 /-- **Unconditional `γ`-cocoercivity of the Yosida approximation** `A_γ = γ⁻¹ (I - J)`
-for any monotone operator `A` with resolvent `J` (`γ > 0`). -/
+for any monotone operator `A` with resolvent `J` (`γ > 0`). Ref: [bauschke2017]. -/
 @[main_result, cite bauschke2017 "Corollary 23.11 (Cocoercivity of Yosida approximation)"]
 theorem yosida_cocoercive {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ) (x y : H) :
@@ -118,7 +118,7 @@ theorem yosida_monotone {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
   (mul_nonneg hγ.le (sq_nonneg _)).trans (yosida_cocoercive hA hJ hγ x y)
 
 /-- **Unconditional minimal-norm section bound**: for **every** `x ∈ H` and **every** `v ∈ A x`,
-**`‖yosida γ J x‖ ≤ ‖v‖`**! -/
+**`‖yosida γ J x‖ ≤ ‖v‖`**! Ref: [komura1967]. -/
 @[main_result, cite komura1967 "Proposition 2.6 (Yosida minimal-section bound)"]
 theorem yosida_norm_le_section {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ) {x v : H} (hv : v ∈ A x) :
@@ -141,7 +141,7 @@ theorem yosida_norm_le_section {A : SetValuedOperator H} {γ : ℝ} {J : H → H
 
 /-- **Unconditional nonexpansivity of the Yosida ODE semigroup**:
 for any two solutions `u, v : ℝ → H` of `u'(t) = -A_γ(u t)` (`v'(t) = -A_γ(v t)`),
-**`‖u t - v t‖ ≤ ‖u s - v s‖`** for all `s ≤ t`! -/
+**`‖u t - v t‖ ≤ ‖u s - v s‖`** for all `s ≤ t`! Ref: [komura1967]. -/
 @[main_result, cite komura1967 "Theorem 3.1 (Nonexpansive Yosida evolution)"]
 theorem yosida_ode_nonexpansive {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ)
@@ -171,7 +171,8 @@ theorem yosida_ode_nonexpansive {A : SetValuedOperator H} {γ : ℝ} {J : H → 
   exact le_of_sq_le_sq hle (norm_nonneg _)
 
 /-- **Unconditional velocity monotonicity `‖u'(t)‖ ≤ ‖u'(s)‖`** (`hvel_anti` discharged!):
-follows in 4 lines from time-shift nonexpansivity `‖u(t + h) - u(t)‖ ≤ ‖u(s + h) - u(s)‖`! -/
+follows in 4 lines from time-shift nonexpansivity `‖u(t + h) - u(t)‖ ≤ ‖u(s + h) - u(s)‖`!
+Ref: [komura1967]. -/
 @[main_result, cite komura1967 "Theorem 3.1 (Velocity monotonicity of Yosida flow)"]
 theorem yosida_ode_velocity_antitone {A : SetValuedOperator H} {γ : ℝ} {J : H → H}
     (hA : A.IsMonotone) (hJ : A.IsResolvent γ J) (hγ : 0 < γ)
@@ -206,7 +207,7 @@ theorem yosida_ode_velocity_antitone {A : SetValuedOperator H} {γ : ℝ} {J : H
 /-- **Unconditional Brezis–Kōmura Cauchy bound (`λ, μ → 0⁺`)**:
 for any two Yosida ODE solutions `u, v` (parameters `lam, mu > 0`) starting at the same `x₀`
 with uniform velocity bound `M ≥ 0`:
-**`‖u t - v t‖ ≤ √(2 * (lam + mu) * t) * M`** for **all `t ≥ 0`**! -/
+**`‖u t - v t‖ ≤ √(2 * (lam + mu) * t) * M`** for **all `t ≥ 0`**! Ref: [komura1967]. -/
 @[main_result, cite komura1967 "Theorem 3.1 (Brezis–Kōmura Cauchy estimate)"]
 theorem brezis_komura_cauchy_bound {A : SetValuedOperator H}
     {lam mu : ℝ} {Jlam Jmu : H → H}
@@ -282,7 +283,8 @@ omit [InnerProductSpace ℝ H] in
 in a complete space obeying the Brezis–Kōmura Cauchy estimate and uniform Lipschitz bound `M`,
 `(u n)` converges pointwise on `[0, T]` to an `M`-Lipschitz limit curve with `uLim 0 = x₀`.
 The unconditional existence theorem `brezis_komura_gradient_flow` below constructs `J_n`, `u_n`,
-and proves `hcauchy`, `hlip`, and `-u'(t) = A⁰(u(t)) ∈ A(u(t))` directly without assuming them. -/
+and proves `hcauchy`, `hlip`, and `-u'(t) = A⁰(u(t)) ∈ A(u(t))` directly without assuming them.
+Adapted from [komura1967]; differs from the cited statement in formalization scope. -/
 @[main_result, cite komura1967 "Theorem 3.1 (Cauchy limit extraction lemma)" (relation := adapted)]
 theorem brezis_komura_uniform_limit [CompleteSpace H] {T M : ℝ} (hT : 0 ≤ T) (hM : 0 ≤ M)
     {x₀ : H} (u : ℕ → ℝ → H)
@@ -349,7 +351,7 @@ theorem brezis_komura_uniform_limit [CompleteSpace H] {T M : ℝ} (hT : 0 ≤ T)
 /-- **Exact energy dissipation identity** (discharges `hE_anti` and `hE_d` unconditionally!):
 if `E : H → ℝ` is differentiable with gradient `A_γ = yosida γ J` along the Yosida ODE
 `u'(t) = -A_γ(u t)`, then for all `s ≤ t`:
-**`E (u t) + ∫_s^t ‖A_γ (u τ)‖² dτ = E (u s)`**! -/
+**`E (u t) + ∫_s^t ‖A_γ (u τ)‖² dτ = E (u s)`**! Ref: [brezis1973]. -/
 @[main_result, cite brezis1973 "Theorem 3.2 (Moreau-envelope energy dissipation)"]
 theorem yosida_energy_dissipation {E : H → ℝ} {γ : ℝ} {J : H → H}
     {u : ℝ → H} {s t : ℝ} (hst : s ≤ t)
@@ -426,7 +428,8 @@ private lemma tendsto_of_tendsto_toWeakSpace_of_norm_le {x : ℕ → H} {w : H}
   simpa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using hsqrt
 
 /-- Every point in the domain of a maximal monotone operator on a complete real Hilbert space
-admits a unique minimal-norm section `A⁰ x` (see [brezis1973], Proposition 2.6). -/
+admits a unique minimal-norm section `A⁰ x` (see [brezis1973], Proposition 2.6).
+Ref: [komura1967]. -/
 @[main_result, cite komura1967 "Proposition 2.6 (Existence and uniqueness of minimal section)"]
 theorem exists_unique_minimalSection [CompleteSpace H] {A : SetValuedOperator H}
     (hA : A.IsMaximallyMonotone) {x : H} (hx : (A x).Nonempty) :
@@ -654,7 +657,7 @@ given a maximal monotone operator `A` and any `v₀ ∈ A x₀`, this theorem co
   10. pointwise strong inclusion `HasDerivAt uLim d t → IsMinimalSection A (uLim t) (-d)`,
   11. **a.e. strong solution** `-uLim'(t) = A⁰(uLim t) ∈ A(uLim t)` on `(0, ∞)`.
 
-See [brezis1973], Theorem 3.1 (and [minty1962] for resolvent existence). -/
+See [brezis1973], Theorem 3.1 (and [minty1962] for resolvent existence). Ref: [komura1967]. -/
 @[main_result, cite komura1967 "Theorem 3.1 (Unconditional maximal monotone evolution)"]
 theorem brezis_komura_gradient_flow [CompleteSpace H] {A : SetValuedOperator H}
     (hA : A.IsMaximallyMonotone) {x₀ v₀ : H} (hv₀ : v₀ ∈ A x₀) :

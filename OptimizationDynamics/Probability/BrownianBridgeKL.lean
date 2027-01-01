@@ -143,7 +143,8 @@ def bridgeEig (k : ℕ) (t : ℝ) : ℝ := Real.sqrt 2 * Real.sin (((k + 1 : ℕ
 /-- Karhunen–Loève eigenvalues of the Brownian bridge: `λ_k = 1 / ((k + 1) π)²`. -/
 def bridgeEigVal (k : ℕ) : ℝ := 1 / ((((k + 1 : ℕ) : ℝ) * Real.pi) ^ 2)
 
-/-- **Exact orthonormality** of the Brownian bridge eigenfunctions on `[0, 1]`. -/
+/-- **Exact orthonormality** of the Brownian bridge eigenfunctions on `[0, 1]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Orthonormality of the Brownian bridge Karhunen–Loève basis)"
   (relation := adapted)]
@@ -179,7 +180,8 @@ theorem bridgeEig_orthonormal (j k : ℕ) :
 
 /-- **Exact Mercer eigenfunction identity for the Brownian bridge:**
 `∫₀¹ (min s t - s * t) * bridgeEig k t dt = bridgeEigVal k * bridgeEig k s`
-for all `k : ℕ` and `s ∈ [0, 1]`. -/
+for all `k : ℕ` and `s ∈ [0, 1]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Mercer eigenfunction identity for the Brownian bridge)" (relation := adapted)]
 theorem bridgeCov_eigenfunction (k : ℕ) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
@@ -225,7 +227,8 @@ theorem bridgeCov_eigenfunction (k : ℕ) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤
   field_simp [hw]; ring
 
 /-- **Exact `L²` energy trace of the Brownian bridge:**
-`∑' k, bridgeEigVal k = 1 / 6 = ∫₀¹ bridgeCov t t dt`. -/
+`∑' k, bridgeEigVal k = 1 / 6 = ∫₀¹ bridgeCov t t dt`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Exact 1/6 Karhunen–Loève trace of the Brownian bridge)" (relation := adapted)]
 theorem bridgeCov_trace_exact :
@@ -253,7 +256,8 @@ theorem bridgeCov_trace_exact :
 /-- **Exact uniform `O(1/N)` Karhunen–Loève truncation bounds for the Brownian bridge:**
 for every `N ≥ 1` and every `t ∈ [0, 1]`:
 - `L²` trace tail: `∑' k, bridgeEigVal (k + N) ≤ 1 / (π² * N)`,
-- pointwise variance tail: `∑' k, bridgeEigVal (k + N) * (bridgeEig (k + N) t)² ≤ 2 / (π² * N)`. -/
+- pointwise variance tail: `∑' k, bridgeEigVal (k + N) * (bridgeEig (k + N) t)² ≤ 2 / (π² * N)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Uniform O(1/N) Karhunen–Loève truncation of the Brownian bridge)"
   (relation := adapted)]
@@ -325,7 +329,8 @@ def bmEig (k : ℕ) (t : ℝ) : ℝ := Real.sqrt 2 * Real.sin (((k : ℝ) + 1 / 
 /-- Karhunen–Loève eigenvalues of standard Brownian motion: `μ_k = 1 / ((k + ½) π)²`. -/
 def bmEigVal (k : ℕ) : ℝ := 1 / ((((k : ℝ) + 1 / 2) * Real.pi) ^ 2)
 
-/-- **Exact orthonormality** of standard Brownian motion eigenfunctions on `[0, 1]`. -/
+/-- **Exact orthonormality** of standard Brownian motion eigenfunctions on `[0, 1]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Orthonormality of the Brownian motion Karhunen–Loève basis)"
   (relation := adapted)]
@@ -360,7 +365,8 @@ theorem bmEig_orthonormal (j k : ℕ) :
       exact Real.sin_nat_mul_pi _
 
 /-- **Exact Mercer eigenfunction identity for standard Brownian motion:**
-`∫₀¹ min(s, t) * bmEig k t dt = bmEigVal k * bmEig k s` for all `k : ℕ`, `s ∈ [0, 1]`. -/
+`∫₀¹ min(s, t) * bmEig k t dt = bmEigVal k * bmEig k s` for all `k : ℕ`, `s ∈ [0, 1]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Mercer eigenfunction identity for standard Brownian motion)"
   (relation := adapted)]
@@ -409,7 +415,8 @@ theorem bmCov_eigenfunction (k : ℕ) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) 
   field_simp [hw]; ring
 
 /-- **Exact `L²` energy trace of standard Brownian motion:**
-`∑' k, bmEigVal k = 1 / 2 = ∫₀¹ bmCov t t dt`. -/
+`∑' k, bmEigVal k = 1 / 2 = ∫₀¹ bmCov t t dt`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 5.6 (Exact 1/2 Karhunen–Loève trace of standard Brownian motion)"
   (relation := adapted)]
@@ -461,7 +468,8 @@ theorem bmCov_trace_exact :
 /-- **Karhunen–Loève / Ky Fan optimality theorem:**
 For any nonincreasing nonnegative eigenvalue sequence `lam` and any weight sequence
 `c : ℕ → [0, 1]` capturing total dimension `∑' k, c k = N`:
-`∑' k, lam k * c k ≤ ∑ k ∈ Finset.range N, lam k`. -/
+`∑' k, lam k * c k ≤ ∑ k ∈ Finset.range N, lam k`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 13 (Karhunen–Loève / Ky Fan optimality of top-N eigenmodes)" (relation := adapted)]
 theorem kl_topN_trace_optimal {lam c : ℕ → ℝ} (N : ℕ)

@@ -103,7 +103,8 @@ theorem fukushimaGap_ge_half_sq {K : Set H} {P : H → H} {F : H → H} {α : �
   linarith
 
 /-- **Exact zero-set characterization of Fukushima's regularized gap** on `K`:
-`g_α(x) = 0 ↔ IsVISolution (fun u ↦ innerSL ℝ (F u)) K x` ([facchinei2004]). -/
+`g_α(x) = 0 ↔ IsVISolution (fun u ↦ innerSL ℝ (F u)) K x` ([facchinei2004]).
+Adapted; differs from [facchinei2004] in formalization scope. -/
 @[main_result, cite facchinei2004 "Section 10.2, Fukushima regularized gap function"
   (relation := adapted)]
 theorem fukushimaGap_eq_zero_iff {K : Set H} {P : H → H} {F : H → H} {α : ℝ} {x : H}
@@ -152,7 +153,8 @@ theorem fukushimaGap_error_bound_of_stronglyMonotone
   linarith
 
 /-- **Peng / Yamashita–Taji–Fukushima two-sided D-gap sandwich bounds** holding for **every**
-`x ∈ H` (even `x ∉ K`) whenever `0 < α < β` ([facchinei2004]). -/
+`x ∈ H` (even `x ∉ K`) whenever `0 < α < β` ([facchinei2004]).
+Adapted; differs from [facchinei2004] in formalization scope. -/
 @[main_result, cite facchinei2004 "Theorem 10.3.3, two-sided D-gap bounds"
   (relation := adapted)]
 theorem dGap_bounds {K : Set H} {P : H → H} {F : H → H} {α β : ℝ} (x : H)
@@ -175,7 +177,8 @@ theorem dGap_nonneg {K : Set H} {P : H → H} {F : H → H} {α β : ℝ} (x : H
   (mul_nonneg (half_pos (sub_pos.mpr hαβ)).le (sq_nonneg _)).trans (dGap_bounds x hP hα hαβ).1
 
 /-- **Unconstrained exact zero-set equivalence for the D-gap function** on ALL of `H`:
-`dGap P F α β x = 0 ↔ IsVISolution (fun u ↦ innerSL ℝ (F u)) K x` ([facchinei2004]). -/
+`dGap P F α β x = 0 ↔ IsVISolution (fun u ↦ innerSL ℝ (F u)) K x` ([facchinei2004]).
+Adapted; differs from [facchinei2004] in formalization scope. -/
 @[main_result, cite facchinei2004 "Theorem 10.3.3, D-gap zero set"
   (relation := adapted)]
 theorem dGap_eq_zero_iff {K : Set H} {P : H → H} {F : H → H} {α β : ℝ} {x : H}
@@ -210,7 +213,8 @@ theorem dGap_eq_zero_iff {K : Set H} {P : H → H} {F : H → H} {α β : ℝ} {
     simp [dGap, h0a, h0b]
 
 /-- **Global quadratic error bound for the D-gap function** on ALL of `H` under
-`μ`-strong monotonicity and `L`-Lipschitz continuity (reusing `naturalResidual`). -/
+`μ`-strong monotonicity and `L`-Lipschitz continuity (reusing `naturalResidual`).
+Adapted from [facchinei2004]; differs from the cited statement in formalization scope. -/
 @[main_result, cite facchinei2004 "Theorem 10.3.7, global error bound for D-gap"
   (relation := adapted)]
 theorem dGap_error_bound_of_stronglyMonotone_lipschitz

@@ -68,10 +68,14 @@ namespace OptimizationDynamics.OptimalControl.Stochastic.Multidim
 
 /-! ### 1. Scalar multi-Wiener Itô integral and closed MRT subspace -/
 
+/-- Alias for `m`-dimensional Wiener path space. -/
 abbrev MWPath (m : ℕ) := MultiWienerPath m
+/-- Alias for `m`-dimensional Wiener measure. -/
 abbrev MWMeas (m : ℕ) : Measure (MWPath m) := multiWienerMeasure m
+/-- Alias for the canonical `m`-dimensional Wiener filtration. -/
 abbrev MWFilt (m : ℕ) : Filtration ℝ≥0 (inferInstance : MeasurableSpace (MWPath m)) :=
   multiWienerFiltration m
+/-- Alias for the predictable σ-algebra on `[0, T] × MWPath m`. -/
 abbrev MWPred (m : ℕ) (T : ℝ≥0) :=
   OptimizationDynamics.Probability.Multidim.PredictableL2 (MWMeas m) (MWFilt m) T
 
@@ -558,6 +562,7 @@ private lemma lpPullbackCLM_coeFn {α β : Type*} [MeasurableSpace α] [Measurab
     (lpPullbackCLM f hf z : α → ℝ) =ᵐ[μ] (z : β → ℝ) ∘ f :=
   Lp.coeFn_compMeasurePreserving z hf
 
+@[nolint unusedArguments]
 private lemma trimMeasureT_mp {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {μ : Measure α} {ν : Measure β} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {ℱ : Filtration ℝ≥0 ‹MeasurableSpace α›} {𝒢 : Filtration ℝ≥0 ‹MeasurableSpace β›}
@@ -1111,7 +1116,8 @@ On the canonical `m`-fold product Wiener space
 `(MultiWienerPath m, multiWienerFiltration m, multiWienerMeasure m)`, every
 `multiWienerFiltration m T`-strongly measurable square-integrable random vector
 `ξ : MultiWienerPath m → MultiState d` admits a predictable `L²` representation
-`ξ =ᵐ Y₀ + multiItoIntegralAt hW T Z T` with constant `Y₀`. -/
+`ξ =ᵐ Y₀ + multiItoIntegralAt hW T Z T` with constant `Y₀`.
+Adapted; differs from [karatzasshreve1991] in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Theorem 3.4.15, Martingale representation theorem"
   (relation := adapted)]
 theorem hasMultiMRT_multiWiener (m d : ℕ) (T : ℝ≥0) :
@@ -1132,7 +1138,8 @@ theorem hasMultiMRT_multiWiener (m d : ℕ) (T : ℝ≥0) :
   exact hω a
 
 /-- **Unconditional multidimensional Pardoux–Peng BSDE existence and uniqueness
-([pardouxpeng1990], Theorem 3.1)** on canonical `m`-dimensional Wiener space. -/
+([pardouxpeng1990], Theorem 3.1)** on canonical `m`-dimensional Wiener space.
+Adapted; differs from [pardouxpeng1990] in formalization scope. -/
 @[main_result, cite pardouxpeng1990 "Theorem 3.1, Existence and uniqueness of Lipschitz BSDEs"
   (relation := adapted)]
 theorem existsUnique_multi_bsde_multiWiener (m d : ℕ) {T : ℝ≥0} {Ly Lz : ℝ≥0}
@@ -1158,7 +1165,8 @@ theorem existsUnique_multi_bsde_multiWiener (m d : ℕ) {T : ℝ≥0} {Ly Lz : �
     (hasMultiMRT_multiWiener m d T) hf_sm hf_lip hf0 hξ_sm hξ_mem
 
 /-- **Unconditional Peng–Wu monotone coupled FBSDE existence and uniqueness
-([pengwu1999], Theorem 2.6)** on canonical `m`-dimensional Wiener space. -/
+([pengwu1999], Theorem 2.6)** on canonical `m`-dimensional Wiener space.
+Adapted; differs from [pengwu1999] in formalization scope. -/
 @[main_result, cite pengwu1999
   "Theorem 2.6 (Global existence and uniqueness via method of continuation)"
   (relation := adapted)]
@@ -1183,7 +1191,8 @@ theorem existsUnique_multi_coupled_fbsde_monotone_multiWiener (m d : ℕ) {T : �
     (hasMultiMRT_multiWiener m d T) D hM hx₀_sm hx₀_mem
 
 /-- **Unconditional multidimensional first-order stochastic adjoint BSDE existence and uniqueness
-([peng1990], Section 2)** on canonical `m`-dimensional Wiener space. -/
+([peng1990], Section 2)** on canonical `m`-dimensional Wiener space.
+Adapted; differs from [peng1990] in formalization scope. -/
 @[main_result, cite peng1990 "Section 2, First-order and second-order adjoint BSDEs"
   (relation := adapted)]
 theorem existsUnique_multi_stochastic_adjoint_multiWiener (m d : ℕ) {T : ℝ≥0}

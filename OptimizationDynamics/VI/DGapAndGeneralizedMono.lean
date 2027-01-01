@@ -110,7 +110,8 @@ lemma natRes_eq_zero_iff_isSol {F : H → H} {P : H → H} {K : Set H}
     have hnorm0 : ‖x - yα‖ = 0 := by nlinarith [norm_nonneg (x - yα)]
     exact norm_eq_zero.mp hnorm0
 
-/-- **Global maximization of `regGapIntegrand` at `y_α = P(x - α⁻¹ • F x)`** (exact supremum!). -/
+/-- **Global maximization of `regGapIntegrand` at `y_α = P(x - α⁻¹ • F x)`** (exact supremum!).
+Adapted from [facchinei2004]; differs from the cited statement in formalization scope. -/
 @[main_result, cite facchinei2004 "Section 10.2, Fukushima regularized gap"
   (relation := adapted)]
 theorem regGap_attained_at_proj {F : H → H} {P : H → H} {K : Set H}
@@ -212,7 +213,8 @@ theorem fukushima_descent_direction {F : H → H} {P : H → H} {K : Set H}
   linarith
 
 /-- **Peng (1997) unconstrained `D`-gap sandwich bounds** (`0 < α < β`, ALL `x ∈ H`):
-**`((β - α) / 2) * ‖r_β(x)‖² ≤ g_{αβ}(x) ≤ ((β - α) / 2) * ‖r_α(x)‖²`**! -/
+**`((β - α) / 2) * ‖r_β(x)‖² ≤ g_{αβ}(x) ≤ ((β - α) / 2) * ‖r_α(x)‖²`**!
+Adapted from [facchinei2004]; differs from the cited statement in formalization scope. -/
 @[main_result, cite facchinei2004 "Theorem 10.3.3, Peng D-gap bounds" (relation := adapted)]
 theorem dGap_sandwich_bounds {F : H → H} {P : H → H} {K : Set H}
     (hP : IsMetricProj P K) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (x : H) :

@@ -89,7 +89,8 @@ noncomputable def mfcCtrl (a b q r γ m₀ : ℝ) : ℝ :=
   -(q * b * (1 - γ) ^ 2 * (a * m₀)) / (r + q * b ^ 2 * (1 - γ) ^ 2)
 
 /-- **Exact quadratic optimality of the individual LQ best response**:
-for `q > 0, r > 0`, `agentCost(u) - agentCost(u_BR) = (r + q b²) * (u - u_BR)²`! -/
+for `q > 0, r > 0`, `agentCost(u) - agentCost(u_BR) = (r + q b²) * (u - u_BR)²`!
+Ref: [huang2006]. -/
 @[main_result, cite huang2006 "Section 2 (LQ-MFG best response)"]
 theorem lq_best_response_unique_min {a b q r γ x₀ m : ℝ} (hq : 0 < q) (hr : 0 < r) :
     let uBR := lqBestResp a b q r γ x₀ m
@@ -117,7 +118,8 @@ theorem lq_consistency_lipschitz {a b q r γ m₀ m₁ m₂ : ℝ} (hq : 0 < q) 
     abs_of_pos hq, abs_of_nonneg (sq_nonneg b)]
 
 /-- **Exact unique LQ-MFG equilibrium** for every `γ` away from the critical threshold
-`r + q b² (1 - γ) ≠ 0`: `m = Φ(m) ↔ m = mfgMean`, and `lqBestResp m₀ mfgMean = mfgCtrl`! -/
+`r + q b² (1 - γ) ≠ 0`: `m = Φ(m) ↔ m = mfgMean`, and `lqBestResp m₀ mfgMean = mfgCtrl`!
+Ref: [huang2006]. -/
 @[main_result, cite huang2006 "Theorem 3.1 (Unique LQ-MFG equilibrium)"]
 theorem lq_mfg_unique_fixed_point {a b q r γ m₀ : ℝ} (hq : 0 < q) (hr : 0 < r)
     (hcrit : r + q * b ^ 2 * (1 - γ) ≠ 0) :
@@ -141,7 +143,8 @@ theorem lq_mfg_unique_fixed_point {a b q r γ m₀ : ℝ} (hq : 0 < q) (hr : 0 <
 def socialCost (a b q r γ m₀ u : ℝ) : ℝ :=
   q * (1 - γ) ^ 2 * (a * m₀ + b * u) ^ 2 + r * u ^ 2
 
-/-- **Exact quadratic optimality of the LQ-MFC social optimum `u_MFC`**. -/
+/-- **Exact quadratic optimality of the LQ-MFC social optimum `u_MFC`**.
+Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018 "Chapter 6 (LQ-MFC social optimum)"]
 theorem lq_mfc_unique_min {a b q r γ m₀ : ℝ} (hq : 0 < q) (hr : 0 < r) :
     let uMFC := mfcCtrl a b q r γ m₀
@@ -160,7 +163,7 @@ theorem lq_mfc_unique_min {a b q r γ m₀ : ℝ} (hq : 0 < q) (hr : 0 < r) :
 for `q > 0, r > 0, r + q b² (1 - γ) ≠ 0`, `γ ≠ 1`, and `a * m₀ ≠ 0`:
 **`J_MFG / J_MFC = 1 + (r * q * b² * γ²) / (r + q * b² * (1 - γ))²`**,
 proving `1 ≤ PoA(γ)` unconditionally, `PoA(0) = 1`, and strict inefficiency `1 < PoA(γ)`
-whenever `b ≠ 0` and `γ ≠ 0`! -/
+whenever `b ≠ 0` and `γ ≠ 0`! Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018 "Chapter 6 (Price of anarchy between MFG and MFC)"]
 theorem lq_poa_exact {a b q r γ m₀ : ℝ} (hq : 0 < q) (hr : 0 < r)
     (hγ1 : γ ≠ 1) (ham₀ : a * m₀ ≠ 0) (hcrit : r + q * b ^ 2 * (1 - γ) ≠ 0) :
@@ -217,7 +220,7 @@ theorem lq_poa_exact {a b q r γ m₀ : ℝ} (hq : 0 < q) (hr : 0 < r)
 
 /-- **Arbitrarily large Price of Anarchy near the critical threshold**:
 for `b ≠ 0, q > 0, r > 0`, as `γ → γ_c = 1 + r / (q b²)`, the Price of Anarchy diverges:
-for every `M : ℝ`, there exists `γ < γ_c` with `PoA(γ) > M`! -/
+for every `M : ℝ`, there exists `γ < γ_c` with `PoA(γ) > M`! Ref: [carmonadelarue2018]. -/
 @[main_result, cite carmonadelarue2018 "Chapter 6 (Unbounded Price of Anarchy)"]
 theorem lq_poa_unbounded {b q r : ℝ} (hb : b ≠ 0) (hq : 0 < q) (hr : 0 < r) (M : ℝ) :
     ∃ γ : ℝ, γ ≠ 1 ∧ r + q * b ^ 2 * (1 - γ) ≠ 0 ∧
@@ -279,7 +282,7 @@ theorem n_player_self_impact {N : ℕ} (hN : 1 ≤ N) (a b _x₀ m₀ uStar u₁
 /-- **Exact `N`-player `ε_N`-Nash coupling bound (`O(1 / N)`)**:
 if `|J(u, m_N(u)) - J(u, m)| ≤ L * |m_N(u) - m|` (Lipschitz sensitivity in the empirical mean),
 `u*` minimizes `J(·, m)`, and `|m_N(u*) - m| ≤ δ_N`, `|m_N(u₁) - m_N(u*)| ≤ (|b| / N) * R`, then
-**`J(u*, m_N(u*)) - J(u₁, m_N(u₁)) ≤ L * (2 * δ_N + (|b| / N) * R)`**! -/
+**`J(u*, m_N(u*)) - J(u₁, m_N(u₁)) ≤ L * (2 * δ_N + (|b| / N) * R)`**! Ref: [huang2006]. -/
 @[main_result, cite huang2006 "Theorem 3.2 (ε_N-Nash property of LQ-MFG)"]
 theorem n_player_eps_nash_bound {N : ℕ} {L b R δN J_uStar_mN J_u1_mN J_uStar_m J_u1_m : ℝ}
     (_hL : 0 ≤ L) (_hN : 1 ≤ N)

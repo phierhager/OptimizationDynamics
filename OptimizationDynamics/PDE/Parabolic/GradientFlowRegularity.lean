@@ -67,7 +67,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- **Exact exponential contraction for `α`-strongly monotone evolutions** (includes `α = 0`
 nonexpansiveness): if `u' = -a`, `v' = -b`, and `α ‖u(t) - v(t)‖² ≤ ⟪a(t) - b(t), u(t) - v(t)⟫`,
-then `‖u(T) - v(T)‖ ≤ exp(-α T) ‖u(0) - v(0)‖`. -/
+then `‖u(T) - v(T)‖ ≤ exp(-α T) ‖u(0) - v(0)‖`.
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III" (relation := adapted)]
 theorem monotone_evolution_exp_contraction {α T : ℝ} (hT : 0 ≤ T)
     {u v a b : ℝ → H}
@@ -116,7 +117,8 @@ theorem monotone_evolution_exp_contraction {α T : ℝ} (hT : 0 ≤ T)
             mul_le_mul_of_nonneg_left hle (Real.exp_pos _).le
   exact (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp hsq
 
-/-- **Nonexpansiveness of monotone evolutions** (`α = 0` specialization). -/
+/-- **Nonexpansiveness of monotone evolutions** (`α = 0` specialization).
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III" (relation := adapted)]
 theorem monotone_evolution_nonexpansive {T : ℝ} (hT : 0 ≤ T)
     {u v a b : ℝ → H}
@@ -130,7 +132,8 @@ theorem monotone_evolution_nonexpansive {T : ℝ} (hT : 0 ≤ T)
 
 /-- **Exact `L¹`-forcing stability for monotone evolutions**:
 if `u' + a = f` and `v' + b = g` with `⟪a - b, u - v⟫ ≥ 0`, then
-`‖u(T) - v(T)‖ ≤ ‖u(0) - v(0)‖ + ∫₀ᵀ ‖f(s) - g(s)‖ ds`. -/
+`‖u(T) - v(T)‖ ≤ ‖u(0) - v(0)‖ + ∫₀ᵀ ‖f(s) - g(s)‖ ds`.
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III" (relation := adapted)]
 theorem monotone_evolution_L1_stability {T : ℝ} (hT : 0 ≤ T)
     {u v a b f g : ℝ → H}
@@ -225,7 +228,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 /-- **Brezis (1973) Theorem 3.2(a) — exact `O(1 / t)` energy smoothing** for subdifferential
 gradient flows `-u'(s) ∈ ∂φ(u(s))`:
-`φ(u(t)) - φ(u*) ≤ ‖u(0) - u*‖² / (2 t)` for ALL `t > 0`. -/
+`φ(u(t)) - φ(u*) ≤ ‖u(0) - u*‖² / (2 t)` for ALL `t > 0`.
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III, Theorem 3.2" (relation := adapted)]
 theorem brezis_energy_smoothing {φ : H → ℝ} {u u' : ℝ → H} {uStar : H} {t : ℝ} (ht : 0 < t)
     (hu : ∀ s ∈ Icc 0 t, HasDerivAt u (u' s) s)
@@ -292,7 +296,8 @@ theorem brezis_energy_smoothing {φ : H → ℝ} {u u' : ℝ → H} {uStar : H} 
 omit [InnerProductSpace ℝ H] in
 /-- **Brezis (1973) Theorem 3.2(b) — exact `O(1 / t)` velocity smoothing** for gradient flows:
 using the magic identity `∫₀ᵗ s ‖u'(s)‖² ds = ∫₀ᵗ (φ(u(s)) - φ(u*)) ds - t (φ(u(t)) - φ(u*))`,
-proves `‖u'(t)‖ ≤ ‖u(0) - u*‖ / t` for ALL `t > 0`. -/
+proves `‖u'(t)‖ ≤ ‖u(0) - u*‖ / t` for ALL `t > 0`.
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III, Theorem 3.2" (relation := adapted)]
 theorem brezis_velocity_smoothing {φ : H → ℝ} {u u' : ℝ → H} {uStar : H} {t : ℝ} (ht : 0 < t)
     (hmin : ∀ x : H, φ uStar ≤ φ x)
@@ -342,7 +347,8 @@ theorem brezis_velocity_smoothing {φ : H → ℝ} {u u' : ℝ → H} {uStar : H
 
 /-- **Linear energy convergence under the `α`-Polyak–Łojasiewicz inequality**:
 if `d/ds (φ(u(s)) - φ(u*)) = -‖u'(s)‖²` and `2 α (φ(u(s)) - φ(u*)) ≤ ‖u'(s)‖²`, then
-`φ(u(T)) - φ(u*) ≤ exp(-2 α T) (φ(u(0)) - φ(u*))`. -/
+`φ(u(T)) - φ(u*) ≤ exp(-2 α T) (φ(u(0)) - φ(u*))`.
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III" (relation := adapted)]
 theorem brezis_strongly_convex_linear_decay {α T : ℝ} (hT : 0 ≤ T)
     {E velSq : ℝ → ℝ}
@@ -375,7 +381,8 @@ theorem brezis_strongly_convex_linear_decay {α T : ℝ} (hT : 0 ≤ T)
 
 /-- **Discrete JKO / implicit-Euler `O(1 / (N τ))` energy smoothing** for any step size `τ > 0`
 and sequence satisfying `-((x (k+1) - x k) / τ) ∈ ∂φ(x (k+1))`:
-`φ(x N) - φ(u*) ≤ ‖x 0 - u*‖² / (2 N τ)`. -/
+`φ(x N) - φ(u*) ≤ ‖x 0 - u*‖² / (2 N τ)`.
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III" (relation := adapted)]
 theorem jko_discrete_energy_smoothing {φ : H → ℝ} {x : ℕ → H} {uStar : H}
     {τ : ℝ} (hτ : 0 < τ) {N : ℕ} (hN : 0 < N)
@@ -442,7 +449,8 @@ end BrezisSmoothing
 section ExamplesAndCounterexample
 
 /-- **1D Dirichlet heat-mode `O(1 / t)` smoothing**: for every mode `λ ≥ 0` and every `t > 0`,
-`|u'(t)| = λ exp(-λ t) |u₀| ≤ |u₀| / t` uniformly in `λ` (even for rough `L² \\ H²` data). -/
+`|u'(t)| = λ exp(-λ t) |u₀| ≤ |u₀| / t` uniformly in `λ` (even for rough `L² \\ H²` data).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem heat1D_mode_smoothing {lam t : ℝ} (hlam : 0 ≤ lam) (ht : 0 < t) (u₀ : ℝ) :
     |(-lam * Real.exp (-lam * t) * u₀)| ≤ |u₀| / t := by
@@ -461,7 +469,8 @@ theorem heat1D_mode_smoothing {lam t : ℝ} (hlam : 0 ≤ lam) (ht : 0 < t) (u�
 
 /-- **Finite-time extinction of the 1D total-variation / sign subdifferential flow**
 `u' + sgn(u) ∋ 0` (`φ(u) = |u|`): `u(t) = sgn(u₀) max(|u₀| - t, 0)` vanishes identically for
-ALL `t ≥ |u₀|` (strictly faster than any exponential decay!). -/
+ALL `t ≥ |u₀|` (strictly faster than any exponential decay!).
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 5" (relation := adapted)]
 theorem tv1D_finite_time_extinction (u₀ : ℝ) :
     let u : ℝ → ℝ := fun t ↦ (if 0 ≤ u₀ then (1 : ℝ) else -1) * max (|u₀| - t) 0
@@ -485,7 +494,8 @@ def skewRotation : ℝ × ℝ → ℝ × ℝ := fun z ↦ (-z.2, z.1)
 2. Maximality: `I + A` is surjective on `ℝ × ℝ`;
 3. Exact unit-speed rotation solution `u(t)` with `u'(t) = -A(u(t))` and `‖u'(t)‖² = ‖u(0)‖²`
    for ALL `t ∈ ℝ`;
-4. For every `u₀ ≠ (0, 0)`, NO constant `C` satisfies `∀ t > 0, ‖u'(t)‖ ≤ C / t`! -/
+4. For every `u₀ ≠ (0, 0)`, NO constant `C` satisfies `∀ t > 0, ‖u'(t)‖ ≤ C / t`!
+Adapted from [brezis1973]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis1973 "Chapter III" (relation := adapted)]
 theorem skewRotation_maximal_monotone_no_smoothing (z₀ : ℝ × ℝ) (hz₀ : z₀ ≠ (0, 0)) :
     (∀ z₁ z₂ : ℝ × ℝ,

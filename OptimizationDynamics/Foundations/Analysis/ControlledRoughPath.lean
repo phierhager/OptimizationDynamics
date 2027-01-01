@@ -222,7 +222,8 @@ section GubinelliCalculus
 
 /-- **Gubinelli Leibniz Product Rule:**
 if `(Y, Y'), (Z, Z') ∈ 𝒟_X^{2α}` with uniform bounds `|Y|, |Z|, |Y'|, |Z'|` and `α`-Hölder bounds
-`L_Y, L_Z`, then **`(Y Z, Y' Z + Y Z') ∈ 𝒟_X^{2α}`** with explicit remainder constant! -/
+`L_Y, L_Z`, then **`(Y Z, Y' Z + Y Z') ∈ 𝒟_X^{2α}`** with explicit remainder constant!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Leibniz product rule for controlled paths"
   (relation := adapted)]
 theorem isControlledRP_mul {d : ℕ} {a b α : ℝ} {RP : RoughPathN d a b α}
@@ -315,7 +316,8 @@ theorem isControlledRP_mul {d : ℕ} {a b α : ℝ} {RP : RoughPathN d a b α}
 for any `f : ℝ → ℝ` with derivative `f'` satisfying `|f'| ≤ M₁` and `M₂`-Lipschitz `f'` (giving
 exact Taylor bound `|f(v) - f(u) - f'(u)(v - u)| ≤ M₂ (v - u)²`), if `(Y, Y') ∈ 𝒟_X^{2α}`, then
 **`(f ∘ Y, fun t i ↦ f'(Y t) * Y' t i) ∈ 𝒟_X^{2α}`** with explicit remainder constant
-`M₁ * C_R + M₂ * L_Y²`! -/
+`M₁ * C_R + M₂ * L_Y²`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Chain rule for controlled rough paths"
   (relation := adapted)]
 theorem isControlledRP_comp {d : ℕ} {a b α : ℝ} {RP : RoughPathN d a b α}
@@ -420,7 +422,8 @@ def crpGerm {d : ℕ} (X : ℝ → Fin d → ℝ) (𝕏 : ℝ → ℝ → Fin d 
   Y s * (X t k - X s k) + ∑ i : Fin d, Y' s i * 𝕏 s t i k
 
 /-- **Exact Chen defect identity** for the Gubinelli germ:
-`δΞ(s, u, t) = - R_{su}^Y * (X_t k - X_u k) - ∑ i, (Y'_u i - Y'_s i) * 𝕏_{ut}^{ik}`! -/
+`δΞ(s, u, t) = - R_{su}^Y * (X_t k - X_u k) - ∑ i, (Y'_u i - Y'_s i) * 𝕏_{ut}^{ik}`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Exact Chen defect of Gubinelli rough germ"
   (relation := adapted)]
 theorem seamDefect_crpGerm {d : ℕ} {a b α : ℝ} (RP : RoughPathN d a b α)
@@ -510,7 +513,8 @@ noncomputable def roughIntegral {d : ℕ} {a b α : ℝ} (RP : RoughPathN d a b 
 
 /-- **Gubinelli Rough Integration Theorem (Friz–Hairer Thm. 4.10):**
 existence, uniqueness, Chasles additivity, and sharp `3α` remainder estimate directly from
-`SewingLemma.sewing_lemma`! -/
+`SewingLemma.sewing_lemma`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Gubinelli rough integral via sewing lemma"
   (relation := adapted)]
 theorem roughIntegral_exists_unique {d : ℕ} {a b α C_Y' C_R : ℝ} {RP : RoughPathN d a b α}
@@ -543,7 +547,8 @@ theorem roughIntegral_sub_germ_le {d : ℕ} {a b α C_Y' C_R : ℝ} {RP : RoughP
 
 /-- **Exact self-integration:** the rough integral of `(X · j, e_j)` against `𝐗^k` equals
 `X_s^j (X_t^k - X_s^k) + 𝕏_{st}^{jk}` identically on `[a, b]` (in particular `𝕏_{st}^{jk}` when
-`X_s^j = 0`). -/
+`X_s^j = 0`).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Exact self-integration of rough path"
   (relation := adapted)]
 theorem roughIntegral_self {d : ℕ} {a b α : ℝ} (RP : RoughPathN d a b α) (j k : Fin d)
@@ -561,7 +566,8 @@ theorem roughIntegral_self {d : ℕ} {a b α : ℝ} (RP : RoughPathN d a b α) (
   simp [Finset.sum_ite_eq']
 
 /-- **Picard invariance:** the indefinite rough integral `t ↦ ∫_a^t Y_r d𝐗_r^k` is itself a
-controlled rough path in `𝒟_X^{2α}([a, b], ℝ)` with Gubinelli derivative `t i ↦ δ_{ik} Y_t`! -/
+controlled rough path in `𝒟_X^{2α}([a, b], ℝ)` with Gubinelli derivative `t i ↦ δ_{ik} Y_t`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Controlled invariance of rough integration"
   (relation := adapted)]
 theorem roughIntegral_isControlledRP {d : ℕ} {a b α C_Y' C_R M_Y' L_Y : ℝ}
@@ -694,7 +700,8 @@ def pureAreaRP (c : ℝ) : RoughPathN 2 0 1 (1 / 2) where
 /-- **Sharp Counterexample — Pure Lévy-Area Sensitivity:**
 for the constant-derivative controlled path `Y ≡ 0, Y' ≡ e_0`,
 **`∫_0^1 Y d(pureAreaRP c)^1 = c`**, even though **`(pureAreaRP c).X = (pureAreaRP 0).X ≡ 0`**!
-Thus the level-2 Lévy area is strictly indispensable for rough integration at `α ≤ 1/2`. -/
+Thus the level-2 Lévy area is strictly indispensable for rough integration at `α ≤ 1/2`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 3, Pure Levy-area sensitivity of rough integrals"
   (relation := adapted)]
 theorem pureArea_integral_eq (c : ℝ) :
@@ -719,5 +726,7 @@ theorem pureArea_integral_sensitivity {c : ℝ} (hc : c ≠ 0) :
   exact hc
 
 end PureLevyAreaCounterexample
+
+attribute [nolint defsWithUnderscore] RoughPathN.M_X RoughPathN.M_𝕏
 
 end OptimizationDynamics.Foundations.Analysis

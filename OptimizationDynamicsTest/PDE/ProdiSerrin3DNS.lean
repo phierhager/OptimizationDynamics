@@ -102,4 +102,211 @@ theorem torus_sobolev_const_one :
         funext p; simp [partial3]
       rw [this]; exact continuousOn_const)
 
+open MeasureTheory Set
+
+/-- Concrete test of `integral_gronwall_l1` on a **discontinuous step coefficient**
+`G(s) = if s < 1 then 1 else 2` over `[0, 2]`: from `E t ≤ 1 + ∫₀ᵗ G s * E s ds` with `E ≡ 1`,
+proves `1 ≤ exp (∫₀ᵗ G s ds)`. -/
+theorem integral_gronwall_l1_step :
+    let G : ℝ → ℝ := fun s ↦ if s < 1 then 1 else 2
+    ∀ t ∈ Icc (0 : ℝ) 2, (1 : ℝ) ≤ 1 * Real.exp (∫ s in Ioc 0 t, G s) := by
+  intro G
+  have hG_m : Measurable G :=
+    Measurable.ite (measurableSet_lt measurable_id measurable_const)
+      measurable_const measurable_const
+  have hG_nn : ∀ s ∈ Ioc (0 : ℝ) 2, 0 ≤ G s := fun s _ ↦ by
+    dsimp [G]; split_ifs <;> norm_num
+  have hG_int : IntegrableOn G (Ioc 0 2) volume :=
+    (integrableOn_const (C := (2 : ℝ))
+      (by rw [Real.volume_Ioc]; exact ENNReal.ofReal_ne_top)).mono'
+      hG_m.aestronglyMeasurable (by
+        filter_upwards [ae_restrict_mem measurableSet_Ioc] with s _
+        dsimp [G]; split_ifs <;> norm_num)
+  exact integral_gronwall_l1 (E := fun _ ↦ (1 : ℝ)) (G := G) (A := 1) (M := 1) (T := 2)
+    (by norm_num) (by norm_num) (by norm_num) le_rfl hG_nn hG_int
+    aestronglyMeasurable_const (fun _ _ ↦ by norm_num) (fun _ _ ↦ le_rfl)
+    (fun t ht ↦ by
+      have hnn : 0 ≤ ∫ s in Ioc 0 t, G s * 1 :=
+        integral_nonneg_of_ae (by
+          filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
+          simpa using hG_nn s ⟨hs.1, hs.2.trans ht.2⟩)
+      linarith)
+
+/-- Concrete test of `torusLinfNorm` on the 3D Beltrami ABC flow:
+`‖abcFlow_0‖_{L^∞([0, 2π]³)} ≤ 2`. -/
+theorem abcFlow_linf_norm_le_two :
+    torusLinfNorm (2 * Real.pi) (fun x ↦ abcFlow x 0) ≤ 2 := by
+  have hm : AEStronglyMeasurable (fun p : Tri3 ↦ abcFlow (toVec3 p) 0)
+      (torusMeas (2 * Real.pi)) :=
+    ((Real.continuous_sin.comp ((continuous_apply 2).comp continuous_toVec3)).add
+      (Real.continuous_cos.comp ((continuous_apply 1).comp continuous_toVec3))).aestronglyMeasurable
+  refine torusLinfNorm_le_of_ae_bound (by norm_num) hm (Filter.Eventually.of_forall fun p ↦ ?_)
+  dsimp [abcFlow]
+  calc |Real.sin (toVec3 p 2) + Real.cos (toVec3 p 1)|
+      ≤ |Real.sin (toVec3 p 2)| + |Real.cos (toVec3 p 1)| := abs_add_le _ _
+    _ ≤ 1 + 1 := add_le_add (Real.abs_sin_le_one _) (Real.abs_cos_le_one _)
+    _ = 2 := by norm_num
+
+/-- Concrete verification of weak Sobolev `torus_sobolev_l6_w12_scalar` on the zero function
+over `[0, 1]³` (no `C¹` hypothesis required), plus explicit `L⁶` norm bound check. -/
+theorem torus_sobolev_w12_zero :
+    MemLp (fun _ : Tri3 ↦ (0 : ℝ)) 6 (torusMeas 1) ∧
+    torusLpNorm 1 6 (fun _ ↦ (0 : ℝ)) ≤
+      (1 : ℝ)⁻¹ * torusLpNorm 1 2 (fun _ ↦ (0 : ℝ)) +
+      4 * Real.sqrt (torusIntegral3 1 (fun _ ↦ (0 : ℝ) ^ 2 + 0 ^ 2 + 0 ^ 2)) := by
+  have hw : MemPeriodicW12 1 (fun _ ↦ (0 : ℝ)) (fun _ _ ↦ 0) :=
+    ⟨fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, memLp_const (0 : ℝ), fun _ ↦ memLp_const (0 : ℝ),
+      fun _ _ _ _ ↦ by simp⟩
+  exact torus_sobolev_l6_w12_scalar one_pos hw measurable_const (fun _ ↦ measurable_const)
+
+/-- Concrete test of `prodi_serrin_trilinear_bound_w12_linf` (endpoint `q = ∞, p = 2`)
+on `w = 0, v = abcFlow`. -/
+theorem abcFlow_prodi_serrin_trilinear_zero :
+    |trilinearConvect3 (2 * Real.pi) (fun _ ↦ 0) (fun _ _ _ ↦ 0) abcFlow| ≤
+      ((1 : ℝ) / 2) * torusIntegral3 (2 * Real.pi)
+        (fun _ ↦ ∑ _k : Fin 3, ∑ _i : Fin 3, (0 : ℝ) ^ 2) +
+      (torusLinfNorm (2 * Real.pi) (fun x ↦ Real.sqrt (normSq3 (abcFlow x))) ^ 2 / 1) *
+        ((1 / 2 : ℝ) * torusIntegral3 (2 * Real.pi) (fun _ ↦ normSq3 0)) := by
+  have hw : MemPeriodicW12Vec (2 * Real.pi) (fun _ ↦ 0) (fun _ _ _ ↦ 0) :=
+    fun _ ↦ ⟨fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, memLp_const 0, fun _ ↦ memLp_const 0,
+      fun _ _ _ _ ↦ by simp⟩
+  have hv_m : ∀ k : Fin 3, Measurable (fun x : Vec3 ↦ abcFlow x k) := fun k ↦ by
+    fin_cases k <;> dsimp [abcFlow] <;>
+      exact (Real.continuous_sin.comp (continuous_apply _)).measurable.add
+        (Real.continuous_cos.comp (continuous_apply _)).measurable
+  have hv_top : MemLp (fun p : Tri3 ↦ Real.sqrt (normSq3 (abcFlow (toVec3 p))))
+      ⊤ (torusMeas (2 * Real.pi)) := by
+    refine MemLp.of_bound
+      (Real.continuous_sqrt.comp (by
+        unfold normSq3 dot3 abcFlow
+        have hc : ∀ i : Fin 3, Continuous (fun p : Tri3 ↦ toVec3 p i) :=
+          fun i ↦ (continuous_apply i).comp continuous_toVec3
+        exact (((Real.continuous_sin.comp (hc 2)).add (Real.continuous_cos.comp (hc 1))).mul
+            ((Real.continuous_sin.comp (hc 2)).add (Real.continuous_cos.comp (hc 1)))).add
+          (((Real.continuous_sin.comp (hc 0)).add (Real.continuous_cos.comp (hc 2))).mul
+            ((Real.continuous_sin.comp (hc 0)).add (Real.continuous_cos.comp (hc 2)))) |>.add
+          (((Real.continuous_sin.comp (hc 1)).add (Real.continuous_cos.comp (hc 0))).mul
+            ((Real.continuous_sin.comp (hc 1)).add
+              (Real.continuous_cos.comp (hc 0)))))).aestronglyMeasurable
+      4 (Filter.Eventually.of_forall fun p ↦ ?_)
+    rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
+    dsimp [normSq3, dot3, abcFlow]
+    have hs : ∀ t : ℝ, |Real.sin t| ≤ 1 := Real.abs_sin_le_one
+    have hc : ∀ t : ℝ, |Real.cos t| ≤ 1 := Real.abs_cos_le_one
+    have hb : ∀ a b : ℝ, |a| ≤ 1 → |b| ≤ 1 → (a + b) * (a + b) ≤ 4 := fun a b ha hb ↦ by
+      have := abs_le.mp ha; have := abs_le.mp hb; nlinarith
+    have h0 := hb _ _ (hs (toVec3 p 2)) (hc (toVec3 p 1))
+    have h1 := hb _ _ (hs (toVec3 p 0)) (hc (toVec3 p 2))
+    have h2 := hb _ _ (hs (toVec3 p 1)) (hc (toVec3 p 0))
+    nlinarith
+  exact (prodi_serrin_trilinear_bound_w12_linf (ν := 1) one_pos hw
+    (fun _ ↦ measurable_const) (fun _ _ ↦ measurable_const) hv_m hv_top).2
+
+/-- Concrete verification of `prodi_serrin_weak_strong_uniqueness_linf` (endpoint `q = ∞, p = 2`)
+on `w = 0, v = abcFlow`. -/
+theorem abcFlow_weak_strong_uniqueness_zero :
+    (∀ t ∈ Icc (0 : ℝ) 1, torusIntegral3 (2 * Real.pi) (fun _ ↦ normSq3 0) = 0) ∧
+    (∀ t ∈ Ioc (0 : ℝ) 1, (fun _ : Tri3 ↦ (0 : Vec3)) =ᵐ[torusMeas (2 * Real.pi)] 0) ∧
+    ∫ _s in Ioc (0 : ℝ) 1,
+      torusIntegral3 (2 * Real.pi) (fun _ ↦ ∑ _k : Fin 3, ∑ _i : Fin 3, (0 : ℝ) ^ 2) = 0 := by
+  have hw : MemPeriodicW12Vec (2 * Real.pi) (fun _ ↦ 0) (fun _ _ _ ↦ 0) :=
+    fun _ ↦ ⟨fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, memLp_const 0, fun _ ↦ memLp_const 0,
+      fun _ _ _ _ ↦ by simp⟩
+  have hv_m : ∀ k : Fin 3, Measurable (fun x : Vec3 ↦ abcFlow x k) := fun k ↦ by
+    fin_cases k <;> dsimp [abcFlow] <;>
+      exact (Real.continuous_sin.comp (continuous_apply _)).measurable.add
+        (Real.continuous_cos.comp (continuous_apply _)).measurable
+  have hv_top : MemLp (fun p : Tri3 ↦ Real.sqrt (normSq3 (abcFlow (toVec3 p))))
+      ⊤ (torusMeas (2 * Real.pi)) := by
+    refine MemLp.of_bound
+      (Real.continuous_sqrt.comp (by
+        unfold normSq3 dot3 abcFlow
+        have hc : ∀ i : Fin 3, Continuous (fun p : Tri3 ↦ toVec3 p i) :=
+          fun i ↦ (continuous_apply i).comp continuous_toVec3
+        exact (((Real.continuous_sin.comp (hc 2)).add (Real.continuous_cos.comp (hc 1))).mul
+            ((Real.continuous_sin.comp (hc 2)).add (Real.continuous_cos.comp (hc 1)))).add
+          (((Real.continuous_sin.comp (hc 0)).add (Real.continuous_cos.comp (hc 2))).mul
+            ((Real.continuous_sin.comp (hc 0)).add (Real.continuous_cos.comp (hc 2)))) |>.add
+          (((Real.continuous_sin.comp (hc 1)).add (Real.continuous_cos.comp (hc 0))).mul
+            ((Real.continuous_sin.comp (hc 1)).add
+              (Real.continuous_cos.comp (hc 0)))))).aestronglyMeasurable
+      4 (Filter.Eventually.of_forall fun p ↦ ?_)
+    rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
+    dsimp [normSq3, dot3, abcFlow]
+    have hb : ∀ a b : ℝ, |a| ≤ 1 → |b| ≤ 1 → (a + b) * (a + b) ≤ 4 := fun a b ha hb ↦ by
+      have := abs_le.mp ha; have := abs_le.mp hb; nlinarith
+    have h0 := hb _ _ (Real.abs_sin_le_one (toVec3 p 2)) (Real.abs_cos_le_one (toVec3 p 1))
+    have h1 := hb _ _ (Real.abs_sin_le_one (toVec3 p 0)) (Real.abs_cos_le_one (toVec3 p 2))
+    have h2 := hb _ _ (Real.abs_sin_le_one (toVec3 p 1)) (Real.abs_cos_le_one (toVec3 p 0))
+    nlinarith
+  exact prodi_serrin_weak_strong_uniqueness_linf (L := 2 * Real.pi) (ν := 1) (T := 1) (M := 0)
+    (w := fun _ _ ↦ 0) (v := fun _ ↦ abcFlow) (dw := fun _ _ _ _ ↦ 0)
+    one_pos zero_le_one le_rfl (fun _ _ ↦ hw) (fun _ _ _ ↦ measurable_const)
+    (fun _ _ _ _ ↦ measurable_const) (fun _ _ ↦ hv_m) (fun _ _ ↦ hv_top)
+    (integrableOn_const (by rw [Real.volume_Ioc]; exact ENNReal.ofReal_ne_top))
+    aestronglyMeasurable_const (fun _ _ ↦ by simp [normSq3, dot3, torusIntegral3])
+    (by simp [normSq3, dot3, torusIntegral3])
+    (fun _ _ ↦ by simp [normSq3, dot3, torusIntegral3, trilinearConvect3])
+    (fun _ _ ↦ by simp [trilinearConvect3, torusIntegral3])
+    (fun _ _ ↦ by simp [torusIntegral3])
+
+/-- Non-zero concrete verification of `prodi_serrin_weak_strong_stability_linf` (endpoint
+`q = ∞, p = 2`) on the **non-zero** constant vector field `w ≡ (1, 1, 1)` (`dw = 0`,
+`normSq3 w = 3 > 0`, `E = 3 * (2π)³ > 0`) and `v = abcFlow`. -/
+theorem abcFlow_prodi_serrin_stability_const :
+    let L := 2 * Real.pi
+    let U := torusLinfNorm L (fun x ↦ Real.sqrt (normSq3 (abcFlow x)))
+    ∀ t ∈ Icc (0 : ℝ) 1,
+      torusIntegral3 L (fun _ ↦ normSq3 (fun _ : Fin 3 ↦ (1 : ℝ))) +
+      1 * ∫ _s in Ioc (0 : ℝ) t,
+        torusIntegral3 L (fun _ ↦ ∑ _k : Fin 3, ∑ _i : Fin 3, (0 : ℝ) ^ 2) ≤
+      torusIntegral3 L (fun _ ↦ normSq3 (fun _ : Fin 3 ↦ (1 : ℝ))) *
+        Real.exp (∫ _s in Ioc (0 : ℝ) t, U ^ 2 / 1) := by
+  intro L U
+  have hL : 0 < L := by positivity
+  have hw : MemPeriodicW12Vec L (fun _ _ ↦ (1 : ℝ)) (fun _ _ _ ↦ 0) :=
+    fun _ ↦ ⟨fun _ _ ↦ rfl, fun _ _ _ ↦ rfl, memLp_const 1, fun _ ↦ memLp_const 0,
+      fun i ↦ hasPeriodicWeakPartial3_const L 1 i⟩
+  have hv_m : ∀ k : Fin 3, Measurable (fun x : Vec3 ↦ abcFlow x k) := fun k ↦ by
+    fin_cases k <;> dsimp [abcFlow] <;>
+      exact (Real.continuous_sin.comp (continuous_apply _)).measurable.add
+        (Real.continuous_cos.comp (continuous_apply _)).measurable
+  have hv_top : MemLp (fun p : Tri3 ↦ Real.sqrt (normSq3 (abcFlow (toVec3 p))))
+      ⊤ (torusMeas L) := by
+    refine MemLp.of_bound
+      (Real.continuous_sqrt.comp (by
+        unfold normSq3 dot3 abcFlow
+        have hc : ∀ i : Fin 3, Continuous (fun p : Tri3 ↦ toVec3 p i) :=
+          fun i ↦ (continuous_apply i).comp continuous_toVec3
+        exact (((Real.continuous_sin.comp (hc 2)).add (Real.continuous_cos.comp (hc 1))).mul
+            ((Real.continuous_sin.comp (hc 2)).add (Real.continuous_cos.comp (hc 1)))).add
+          (((Real.continuous_sin.comp (hc 0)).add (Real.continuous_cos.comp (hc 2))).mul
+            ((Real.continuous_sin.comp (hc 0)).add (Real.continuous_cos.comp (hc 2)))) |>.add
+          (((Real.continuous_sin.comp (hc 1)).add (Real.continuous_cos.comp (hc 0))).mul
+            ((Real.continuous_sin.comp (hc 1)).add
+              (Real.continuous_cos.comp (hc 0)))))).aestronglyMeasurable
+      4 (Filter.Eventually.of_forall fun p ↦ ?_)
+    rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
+    dsimp [normSq3, dot3, abcFlow]
+    have hb : ∀ a b : ℝ, |a| ≤ 1 → |b| ≤ 1 → (a + b) * (a + b) ≤ 4 := fun a b ha hb ↦ by
+      have := abs_le.mp ha; have := abs_le.mp hb; nlinarith
+    have h0 := hb _ _ (Real.abs_sin_le_one (toVec3 p 2)) (Real.abs_cos_le_one (toVec3 p 1))
+    have h1 := hb _ _ (Real.abs_sin_le_one (toVec3 p 0)) (Real.abs_cos_le_one (toVec3 p 2))
+    have h2 := hb _ _ (Real.abs_sin_le_one (toVec3 p 1)) (Real.abs_cos_le_one (toVec3 p 0))
+    nlinarith
+  set M := torusIntegral3 L (fun _ ↦ normSq3 (fun _ : Fin 3 ↦ (1 : ℝ)))
+  have hM : 0 ≤ M := torusIntegral3_nonneg fun _ _ ↦ normSq3_nonneg _
+  exact prodi_serrin_weak_strong_stability_linf (L := L) (ν := 1) (T := 1) (M := M)
+    (w := fun _ _ _ ↦ (1 : ℝ)) (v := fun _ ↦ abcFlow) (dw := fun _ _ _ _ ↦ 0)
+    one_pos zero_le_one hM (fun _ _ ↦ hw) (fun _ _ _ ↦ measurable_const)
+    (fun _ _ _ _ ↦ measurable_const) (fun _ _ ↦ hv_m) (fun _ _ ↦ hv_top)
+    (integrableOn_const (by rw [Real.volume_Ioc]; exact ENNReal.ofReal_ne_top))
+    aestronglyMeasurable_const (fun _ _ ↦ le_rfl) le_rfl
+    (fun _ _ ↦ by simp [trilinearConvect3, torusIntegral3])
+    (fun _ _ ↦ by simp [trilinearConvect3, torusIntegral3])
+    (fun _ _ ↦ by simp [torusIntegral3])
+
 end OptimizationDynamics.Test.PDE.Parabolic.ProdiSerrin3DNS

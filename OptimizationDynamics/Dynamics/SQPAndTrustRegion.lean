@@ -59,7 +59,8 @@ def trModel (f : ℝ) (g : E) (B : E →L[ℝ] E) (s : E) : ℝ :=
 /-- **Cauchy-point decrease lemma** (Nocedal–Wright 2006, Lemma 4.3):
 for `Δ > 0` and `g ≠ 0`, the scaled steepest-descent step
 `s_C = -(min (Δ / ‖g‖) (1 / (1 + ‖B‖))) • g` satisfies `‖s_C‖ ≤ Δ` and
-`m(0) - m(s_C) ≥ (1 / 2) * ‖g‖ * min Δ (‖g‖ / (1 + ‖B‖))`. -/
+`m(0) - m(s_C) ≥ (1 / 2) * ‖g‖ * min Δ (‖g‖ / (1 + ‖B‖))`.
+Adapted from [nocedal2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nocedal2006 "Lemma 4.3, Cauchy-point decrease"
   (relation := adapted)]
 theorem cauchy_point_decrease (f : ℝ) {g : E} (B : E →L[ℝ] E) {Δ : ℝ}
@@ -116,7 +117,8 @@ if the objective sequence `f : ℕ → ℝ` is nonincreasing and bounded below b
   OR
 - is rejected with `Δ k ≥ c_Δ * ‖g k‖` and `f (k + 1) ≤ f k`,
 and the trust-region radius satisfies `Δ k ≥ min Δ_min (c_Δ * ‖g k‖)` for all `k` with
-`0 < Δ_min`, then **`∀ ε > 0, ∀ k₀ : ℕ, ∃ k ≥ k₀, ‖g k‖ < ε`** (i.e., `liminf ‖g k‖ = 0`)! -/
+`0 < Δ_min`, then **`∀ ε > 0, ∀ k₀ : ℕ, ∃ k ≥ k₀, ‖g k‖ < ε`** (i.e., `liminf ‖g k‖ = 0`)!
+Adapted from [nocedal2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nocedal2006 "Theorem 4.5, Global trust-region convergence"
   (relation := adapted)]
 theorem trust_region_liminf_grad_zero
@@ -176,7 +178,8 @@ if `G z* = 0`, `G` has Fréchet derivative `DG` along the segment `[z*, z]` with
 derivative `‖DG (z* + t (z - z*)) - DG z‖ ≤ L * ‖(1 - t) • (z - z*)‖`, and `z_next` solves
 the linearized KKT–SQP step `DG z (z_next - z) = -G z` with
 `‖z_next - z*‖ ≤ M * ‖DG z (z_next - z*)‖`,
-then **`‖z_next - z*‖ ≤ (M * L / 2) * ‖z - z*‖ ^ 2`**! -/
+then **`‖z_next - z*‖ ≤ (M * L / 2) * ‖z - z*‖ ^ 2`**!
+Adapted from [nocedal2006]; differs from the cited statement in formalization scope. -/
 @[main_result, cite nocedal2006 "Theorem 18.4, Local quadratic convergence of SQP"
   (relation := adapted)]
 theorem newton_sqp_step_quadratic_le

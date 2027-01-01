@@ -68,7 +68,7 @@ def IsHVISolution (K : Set H) (A : H →L[ℝ] H) (j : H → ℝ) (f u : H) : Pr
     ∀ v ∈ K, (0 : EReal) ≤ ((inner ℝ (A u - f) (v - u) : ℝ) : EReal) + clarkeDirDeriv j u (v - u)
 
 /-- **Exact unconstrained equivalence**: `u` solves `HVI(univ, A, j, f)` **if and only if**
-`f - A u ∈ ∂_C j(u)` (via `innerSL ℝ`). -/
+`f - A u ∈ ∂_C j(u)` (via `innerSL ℝ`). Ref: [clarke1990]. -/
 @[main_result, cite clarke1990 "Chapter 2 (Equivalence of unconstrained HVI and Clarke inclusion)"]
 theorem hvi_iff_clarke_inclusion (A : H →L[ℝ] H) (j : H → ℝ) (f u : H) :
     IsHVISolution Set.univ A j f u ↔ innerSL ℝ (f - A u) ∈ clarkeSubdiff j u := by
@@ -109,7 +109,8 @@ theorem hvi_iff_clarke_inclusion (A : H →L[ℝ] H) (j : H → ℝ) (f u : H) :
       exact EReal.coe_le_coe_iff.mpr (by linarith)
 
 /-- **Stampacchia mixed VI ⇒ HVI**: for ANY selection `ξ ∈ ∂_C j(u)`, any solution of the
-mixed VI `∀ v ∈ K, 0 ≤ ⟪A u - f, v - u⟫ + ξ (v - u)` automatically solves `HVI(K, A, j, f)`. -/
+mixed VI `∀ v ∈ K, 0 ≤ ⟪A u - f, v - u⟫ + ξ (v - u)` automatically solves `HVI(K, A, j, f)`.
+Ref: [clarke1998]. -/
 @[main_result, cite clarke1998 "Chapter 3 (Mixed VI implies HVI)"]
 theorem hvi_of_clarke_subdiff_vi {K : Set H} {A : H →L[ℝ] H} {j : H → ℝ} {f u : H}
     {ξ : H →L[ℝ] ℝ} (hu : u ∈ K) (hξ : ξ ∈ clarkeSubdiff j u)
@@ -129,7 +130,7 @@ theorem hvi_of_clarke_subdiff_vi {K : Set H} {A : H →L[ℝ] H} {j : H → ℝ}
 /-- **Unconditional `(α - m_j)⁻¹`-Lipschitz continuous dependence & uniqueness** for
 relaxed-monotone Clarke-inclusion / HVI solutions on any convex set `K ⊆ H`:
 if `α ‖v‖² ≤ ⟪A v, v⟫`, `ξ_i ∈ H`, `-m_j ‖u₁ - u₂‖² ≤ ⟪ξ₁ - ξ₂, u₁ - u₂⟫`, and **`m_j < α`**,
-then **`‖u₁ - u₂‖ ≤ (α - m_j)⁻¹ * ‖f₁ - f₂‖`**! -/
+then **`‖u₁ - u₂‖ ≤ (α - m_j)⁻¹ * ‖f₁ - f₂‖`**! Ref: [clarke1998]. -/
 @[main_result, cite clarke1998 "Chapter 3 (Relaxed-monotonicity stability of HVIs)"]
 theorem hvi_lipschitz_dependence {K : Set H} {A : H →L[ℝ] H} {α m_j : ℝ}
     (hgap : m_j < α)
@@ -163,7 +164,7 @@ theorem hvi_lipschitz_dependence {K : Set H} {A : H →L[ℝ] H} {α m_j : ℝ}
   have hmul := mul_le_mul_of_nonneg_left hlin (inv_nonneg.mpr hpos.le)
   rwa [← mul_assoc, inv_mul_cancel₀ hpos.ne', one_mul] at hmul
 
-/-- **Unconditional uniqueness of HVI solutions** when `m_j < α`. -/
+/-- **Unconditional uniqueness of HVI solutions** when `m_j < α`. Ref: [clarke1998]. -/
 @[main_result, cite clarke1998 "Chapter 3 (Uniqueness of HVIs under relaxed monotonicity)"]
 theorem hvi_unique {K : Set H} {A : H →L[ℝ] H} {α m_j : ℝ}
     (hgap : m_j < α)
@@ -184,7 +185,7 @@ theorem hvi_unique {K : Set H} {A : H →L[ℝ] H} {α m_j : ℝ}
 closed convex subset `K` of a complete real Hilbert space `H`:
 for any coercive `A : H →L[ℝ] H` (`α ‖v‖² ≤ ⟪A v, v⟫`) and any `L_g`-Lipschitz (possibly
 nonmonotone!) operator `g : H → H` with **`L_g < α`**, there exists a **unique** `u ∈ K` such
-that **`∀ v ∈ K, 0 ≤ ⟪A u + g u - f, v - u⟫`**! -/
+that **`∀ v ∈ K, 0 ≤ ⟪A u + g u - f, v - u⟫`**! Ref: [clarke1998]. -/
 @[main_result, cite clarke1998 "Chapter 3 (Existence for nonmonotone-perturbed VIs)"]
 theorem hvi_lipschitz_pert_existsUnique [CompleteSpace H]
     {K : Set H} (hK_ne : K.Nonempty) (hK_conv : Convex ℝ K) (hK_closed : IsClosed K)
@@ -306,7 +307,7 @@ theorem hvi_lipschitz_pert_existsUnique [CompleteSpace H]
 /-- **Genuine nonconvex HVI non-uniqueness witness** for `A = id`, `f = 0`, and the genuinely
 nonconvex, non-differentiable superpotential `j(x) = -|x|`:
 proves **unconditionally** that **`u = -1`, `u = 0`, AND `u = 1`** are three distinct solutions of
-the exact unconstrained HVI `IsHVISolution Set.univ (id) (fun x ↦ -|x|) 0 u`! -/
+the exact unconstrained HVI `IsHVISolution Set.univ (id) (fun x ↦ -|x|) 0 u`! Ref: [clarke1990]. -/
 @[main_result, cite clarke1990 "Chapter 2 (Non-uniqueness for nonconvex HVI with j(x) = -|x|)"]
 theorem nonconvex_neg_abs_three_solutions :
     let j : ℝ → ℝ := fun x ↦ -|x|

@@ -171,7 +171,8 @@ lemma stdPhi_neg (w : ℝ) : stdPhi (-w) = stdPhiBar w := by
   rw [h1, integral_Ici_eq_integral_Ioi]
   exact setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ stdPdf_even t
 
-/-- **Exact Mills-ratio upper inequality:** `w * Φ̄(w) < φ(w)` for ALL `w ∈ ℝ`! -/
+/-- **Exact Mills-ratio upper inequality:** `w * Φ̄(w) < φ(w)` for ALL `w ∈ ℝ`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Strict Mills-ratio upper bound w Φ̄(w) < φ(w) for all real w" (relation := adapted)]
 theorem mul_stdPhiBar_lt_stdPdf (w : ℝ) : w * stdPhiBar w < stdPdf w := by
@@ -442,7 +443,8 @@ theorem std_abs_diff_tail_left (w : ℝ) :
 
 /-- **Unconditional Chen–Goldstein–Shao Lemma 2.4 uniform bound `|f_h(w)| ≤ 1`**
 for **EVERY** `1`-Lipschitz function `h : ℝ → ℝ` (including non-smooth `|x|` and `max 0 x`!):
-`|∫_{-∞}^w (h(t) - E[h(Z)]) φ(t) dt| ≤ φ(w)`. -/
+`|∫_{-∞}^w (h(t) - E[h(Z)]) φ(t) dt| ≤ φ(w)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chen–Goldstein–Shao Lemma 2.4: uniform bound |f_h(w)| ≤ 1 for all 1-Lipschitz h"
   (relation := adapted)]
@@ -549,7 +551,8 @@ theorem stein_sol_integral_abs_le_stdPdf {h : ℝ → ℝ}
 
 /-- **Sharp universal bound on the Stein derivative factor:**
 for EVERY `w ∈ ℝ`,
-`2 * (φ(w) - w Φ̄(w)) * (φ(w) + w Φ(w)) / φ(w) ≤ 4`! -/
+`2 * (φ(w) - w Φ̄(w)) * (φ(w) + w Φ(w)) / φ(w) ≤ 4`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Uniform Chen–Goldstein–Shao bound on the Stein derivative kernel for all w ∈ ℝ"
   (relation := adapted)]

@@ -529,7 +529,8 @@ structure HasUpperIsaacsDPP (f : H → U → W → H) (L : H → U → W → ℝ
     ∀ᶠ h in 𝓝[>] (0 : ℝ), h * (L x u w - ε) ≤ V t x - V (t - h) (x - h • f x u w)
 
 /-- **Elliott–Kalton lower value solves `∂ₜV⁻ + H⁻(x, DV⁻) = 0` in the multidimensional
-viscosity sense** (`Multidim.IsLocalSolutionOn`) on `[0, T] × H`. -/
+viscosity sense** (`Multidim.IsLocalSolutionOn`) on `[0, T] × H`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2, lower value HJI viscosity solution"
   (relation := adapted)]
 theorem lowerValue_isLocalSolutionOn
@@ -598,7 +599,8 @@ theorem lowerValue_isLocalSolutionOn
     linarith
 
 /-- **Elliott–Kalton upper value solves `∂ₜV⁺ + H⁺(x, DV⁺) = 0` in the multidimensional
-viscosity sense** (`Multidim.IsLocalSolutionOn`) on `[0, T] × H`. -/
+viscosity sense** (`Multidim.IsLocalSolutionOn`) on `[0, T] × H`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.2, upper value HJI viscosity solution"
   (relation := adapted)]
 theorem upperValue_isLocalSolutionOn
@@ -672,7 +674,8 @@ variable [FiniteDimensional ℝ H]
 
 /-- **Whole-space ordering `V⁻ ≤ V⁺` for unbounded linear-growth differential game values**
 (without assuming the Isaacs condition), deduced directly from weak minimax duality
-`H⁺ ≤ H⁻` and `Multidim.comparison_cauchy_linear_growth`. -/
+`H⁺ ≤ H⁻` and `Multidim.comparison_cauchy_linear_growth`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.5, Isaacs value ordering"
   (relation := adapted)]
 theorem isaacs_value_le_of_cauchy_comparison
@@ -743,7 +746,8 @@ theorem isaacs_value_le_of_cauchy_comparison
     V_low V_up hVl_cont hVu_cont hVl_growth hVu_growth hVl_sol.1 hVu_sup_low hinit
 
 /-- **Isaacs condition implies existence of the differential game value (`V⁻ = V⁺`)** and
-uniqueness among all continuous linear-growth viscosity solutions on `[0, T] × H`. -/
+uniqueness among all continuous linear-growth viscosity solutions on `[0, T] × H`.
+Adapted from [bardi1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite bardi1997 "Chapter VIII, Theorem 3.5, Isaacs condition implies value exists"
   (relation := adapted)]
 theorem isaacs_value_eq_of_cauchy_comparison

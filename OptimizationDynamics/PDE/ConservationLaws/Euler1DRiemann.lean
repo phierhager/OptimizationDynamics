@@ -75,7 +75,8 @@ theorem eulerSoundSpeed_sq {γ ρ p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ) (hp : 0
   Real.sq_sqrt (div_nonneg (mul_nonneg (by linarith) hp.le) hρ.le)
 
 /-- **Strict hyperbolicity & exact `3 × 3` primitive eigenpairs** of
-`A(ρ, u, p) = [[u, ρ, 0], [0, u, 1/ρ], [0, γ p, u]]` for ALL `γ > 1, ρ > 0, p > 0`. -/
+`A(ρ, u, p) = [[u, ρ, 0], [0, u, 1/ρ], [0, γ p, u]]` for ALL `γ > 1, ρ > 0, p > 0`.
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Strict hyperbolicity of 1D Euler equations)"]
 theorem euler_strictly_hyperbolic {γ ρ u p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ) (hp : 0 < p) :
     let c := eulerSoundSpeed γ ρ p
@@ -101,7 +102,7 @@ theorem euler_strictly_hyperbolic {γ ρ u p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ
 /-- **Exact Lax field classification of the 1D Euler equations**:
 * 2-contact field is **linearly degenerate**: `∇λ₂ · r₂ = 0` identically;
 * 1- and 3-acoustic fields are **genuinely nonlinear**:
-  `∇λ₁ · r₁ = -((γ + 1) / 2) c < 0` and `∇λ₃ · r₃ = +((γ + 1) / 2) c > 0`! -/
+  `∇λ₁ · r₁ = -((γ + 1) / 2) c < 0` and `∇λ₃ · r₃ = +((γ + 1) / 2) c > 0`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Genuine nonlinearity & contact degeneracy of Euler)"]
 theorem euler_field_classification {γ ρ u p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ) (hp : 0 < p) :
     let c := eulerSoundSpeed γ ρ p
@@ -128,7 +129,7 @@ noncomputable def eulerEnergy (γ ρ u p : ℝ) : ℝ := ρ * u ^ 2 / 2 + p / (�
 
 /-- **Exact conservative Rankine–Hugoniot contact discontinuity**:
 `(ρ_L, u, p) → (ρ_R, u, p)` with speed `s = u` satisfies ALL 3 conservative Euler jump
-equations (mass, momentum, total energy) for arbitrary `ρ_L, ρ_R`! -/
+equations (mass, momentum, total energy) for arbitrary `ρ_L, ρ_R`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Euler contact discontinuity)"]
 theorem euler_contact_rh (γ ρ_L ρ_R u p : ℝ) :
     let E_L := eulerEnergy γ ρ_L u p
@@ -244,7 +245,7 @@ theorem eulerShock_hasDerivAt {γ ρ_k p_k p : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ
   linarith
 
 /-- **Exact `C¹` matching at `p = p_k`**: both rarefaction and shock branches have the exact
-same derivative `1 / (ρ_k * c_k)` at `p = p_k`! -/
+same derivative `1 / (ρ_k * c_k)` at `p = p_k`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (C¹ matching of Euler wave curves)"]
 theorem eulerWave_deriv_match {γ ρ_k p_k : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ_k) (hpk : 0 < p_k) :
     deriv (eulerRaref γ ρ_k p_k) p_k = 1 / (ρ_k * eulerSoundSpeed γ ρ_k p_k) ∧
@@ -394,7 +395,7 @@ theorem eulerWave_tendsto_atTop {γ ρ_k p_k : ℝ} (hγ : 1 < γ) (hρ : 0 < ρ
 for **ALL** `γ > 1`, `ρ_L, ρ_R, p_L, p_R > 0`, and **ALL** non-vacuum data
 `u_R - u_L < 2 c_L / (γ - 1) + 2 c_R / (γ - 1)`, there exists a **UNIQUE** star state `(p*, u*)`
 with `p* > 0` solving `f_L(p*) + f_R(p*) + (u_R - u_L) = 0` and
-`u* = ½ (u_L + u_R + f_R(p*) - f_L(p*))`! -/
+`u* = ½ (u_L + u_R + f_R(p*) - f_L(p*))`! Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Complete 1D Euler Riemann solver)"]
 theorem euler_riemann_existsUnique {γ ρ_L u_L p_L ρ_R u_R p_R : ℝ}
     (hγ : 1 < γ) (hρL : 0 < ρ_L) (hpL : 0 < p_L) (hρR : 0 < ρ_R) (hpR : 0 < p_R)
@@ -442,7 +443,8 @@ theorem euler_riemann_existsUnique {γ ρ_L u_L p_L ρ_R u_R p_R : ℝ}
   subst hp_eq; exact Prod.ext rfl (by dsimp [us]; exact h2)
 
 /-- **Classic shock-tube bracketing** (`u_L = u_R = 0, 0 < p_R < p_L`):
-proves **`p_R < p* < p_L`** and **`0 < u*`** (left rarefaction + contact + right shock)! -/
+proves **`p_R < p* < p_L`** and **`0 < u*`** (left rarefaction + contact + right shock)!
+Ref: [evans2010]. -/
 @[main_result, cite evans2010 "Chapter 11 (Shock-tube wave structure)"]
 theorem euler_shock_tube_bracket {γ ρ_L p_L ρ_R p_R : ℝ}
     (hγ : 1 < γ) (hρL : 0 < ρ_L) (hpL : 0 < p_L) (hρR : 0 < ρ_R) (hpR : 0 < p_R)

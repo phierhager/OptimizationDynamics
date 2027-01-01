@@ -74,7 +74,8 @@ lemma viscousForm_norm_le {ν : ℝ} (hν : 0 ≤ ν) :
 
 /-- **Stationary Stokes saddle-point well-posedness**: for viscosity `ν > 0` and an inf-sup-stable
 divergence form `b : V →L[ℝ] Q →L[ℝ] ℝ` with constant `β > 0`, the weak Stokes system admits a
-unique solution `(u, p) ∈ V × Q` satisfying explicit velocity and pressure stability bounds. -/
+unique solution `(u, p) ∈ V × Q` satisfying explicit velocity and pressure stability bounds.
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Theorem 1.1, Stokes saddle-point well-posedness"
   (relation := adapted)]
 theorem stokes_saddle_point_wellposed {ν β : ℝ} (hν : 0 < ν)
@@ -92,7 +93,8 @@ theorem stokes_saddle_point_wellposed {ν β : ℝ} (hν : 0 < ν)
 
 omit [CompleteSpace V] [CompleteSpace Q] in
 /-- **Mixed FEM quasi-optimality for the stationary Stokes problem**:
-wraps `brezzi_galerkin_error_le` for any discrete inf-sup-stable pair `(Vh, Qh)`. -/
+wraps `brezzi_galerkin_error_le` for any discrete inf-sup-stable pair `(Vh, Qh)`.
+Adapted from [boffi2013]; differs from the cited statement in formalization scope. -/
 @[main_result, cite boffi2013 "Theorem 5.2.1, Stokes mixed FEM quasi-optimality"
   (relation := adapted)]
 theorem stokes_galerkin_error_le {ν βh : ℝ} (hν : 0 < ν)

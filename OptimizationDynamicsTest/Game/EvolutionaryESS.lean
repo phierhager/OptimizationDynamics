@@ -129,7 +129,7 @@ theorem coord_fisher_ascent {x : ℝ → Fin 2 → ℝ} (hx : IsReplicatorOrbit 
     ∃ d : ℝ, HasDerivAt (fun s ↦ symmetricExpectedPayoff coordMatrix (x s) (x s)) d t ∧ 0 ≤ d := by
   have hsym : coordMatrixᵀ = coordMatrix := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [coordMatrix]
-  have hf := fisher_fundamental_theorem hsym hx hx0_mem t
+  have hf := fisher_natural_selection hsym hx hx0_mem t
     (fun i ↦ (replicator_pos_invariant hx (hx0_pos i) t).le)
   exact ⟨_, hf.1, hf.2⟩
 

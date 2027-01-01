@@ -53,7 +53,8 @@ namespace OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityBox
 section PointwiseIdentities
 
 /-- **Exact pointwise `L²` mass-flux identity** for `p_t = -Δq`, `q_t = Δp` (all `d : ℕ`):
-`p p_t + q q_t = ∑_i (q_i p_i + q p_{ii} - p_i q_i - p q_{ii}) = ∑_i ∂_i(q p_i - p q_i)`. -/
+`p p_t + q q_t = ∑_i (q_i p_i + q p_{ii} - p_i q_i - p q_{ii}) = ∑_i ∂_i(q p_i - p q_i)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem schrodinger_mass_density_id {d : ℕ} (p q pt qt : ℝ)
     (dp dq d2p d2q : Fin d → ℝ)
@@ -70,7 +71,8 @@ theorem schrodinger_mass_density_id {d : ℕ} (p q pt qt : ℝ)
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
 /-- **Exact pointwise `H¹` energy-flux identity** for `p_t = -Δq`, `q_t = Δp` (all `d : ℕ`):
-`∑_i (p_i p_{ti} + q_i q_{ti}) = ∑_i ∂_i(p_t p_i + q_t q_i)`. -/
+`∑_i (p_i p_{ti} + q_i q_{ti}) = ∑_i ∂_i(p_t p_i + q_t q_i)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem schrodinger_energy_density_id {d : ℕ} (pt qt : ℝ)
     (dp dq dtp dtq d2p d2q : Fin d → ℝ)
@@ -93,7 +95,8 @@ $$\partial_t\bigl(q M p - p M q\bigr) - \sum_i \partial_i F_i
   = -2\bigl(\|\nabla p\|^2 + \|\nabla q\|^2\bigr),$$
 where
 $F_i = m_i(q p_t - p q_t - \|\nabla p\|^2 - \|\nabla q\|^2)
-  + 2(p_i M p + q_i M q) + d(p p_i + q q_i)$. -/
+  + 2(p_i M p + q_i M q) + d(p p_i + q q_i)$.
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem schrodinger_morawetz_pointwise_id {d : ℕ} (p q pt qt : ℝ)
     (m dp dq dtp dtq : Fin d → ℝ) (d2p d2q : Fin d → Fin d → ℝ)
@@ -220,7 +223,8 @@ section Observability
 
 /-- **Exact Lions–Machtyngier cross-term bound** (all `d = n + 1 ≥ 1`):
 `|∫_Q (q M p - p M q)| ≤ 2 R √(M E)` where `M = ½ ∫_Q (p² + q²)`, `E = ½ ∫_Q (‖∇p‖² + ‖∇q‖²)`,
-and `∑_i (x_i - x₀_i)² ≤ R²` on `Q`! -/
+and `∑_i (x_i - x₀_i)² ≤ R²` on `Q`!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem schrodinger_cross_term_bound_box {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ} {R : ℝ} (hR : 0 < R)
     (hRad : ∀ x ∈ pwBox a b, ∑ i : Fin (n + 1), (x i - x₀ i) ^ 2 ≤ R ^ 2)
@@ -376,7 +380,8 @@ theorem schrodinger_cross_term_bound_box {n : ℕ} {a b x₀ : Fin (n + 1) → �
 /-- **Unconditional `d`-D Machtyngier (1994) Schrödinger boundary observability inequality**:
 for ALL `d ≥ 1`, ALL `T ≥ 0`, and ALL `R > 0` with `b_i - x₀_i ≤ R` and `x₀_i - a_i ≤ R`:
 `4 T E₀ ≤ R * ∑_i ∫₀ᵀ ∫_{Q_i} [1_{b_i > x₀_i} |∂_i u(b_i)|² + 1_{x₀_i > a_i} |∂_i u(a_i)|²] +
-  4 R √(M₀ E₀)`! -/
+  4 R √(M₀ E₀)`!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem schrodinger_observability_box {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ} {T R M₀ E₀ : ℝ}
     (hT : 0 ≤ T) (hRad_hi : ∀ i, b i - x₀ i ≤ R) (hRad_lo : ∀ i, x₀ i - a i ≤ R)
@@ -431,7 +436,8 @@ theorem schrodinger_observability_box {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ}
 /-- **Arbitrary-time / high-frequency Schrödinger observability corollary**:
 whenever `M₀ ≤ μ * E₀` (e.g., `μ = λ₁(Q)⁻¹` from Poincaré–Friedrichs, or `μ = λ_N⁻¹` for
 high-frequency packets — yielding arbitrarily small observability time `T > R / √λ_N → 0`!):
-`4 (T - R √μ) E₀ ≤ R * boundary_flux`! -/
+`4 (T - R √μ) E₀ ≤ R * boundary_flux`!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem schrodinger_observability_small_time {T R M₀ E₀ μ B : ℝ}
     (hR : 0 ≤ R) (hE₀ : 0 ≤ E₀) (hμ : 0 ≤ μ) (hM_le : M₀ ≤ μ * E₀)

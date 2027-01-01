@@ -82,7 +82,8 @@ lemma tendsto_log_const_div {C : ℝ} (_hC : 0 < C) :
   (tendsto_const_nhds (x := Real.log C)).div_atTop tendsto_natCast_atTop_atTop
 
 /-- **Exact `(1 / n) log` Sanov upper bound:**
-for any `ε > 0`, eventually `(1 / n) * log (∑_{k ∈ F_n} P_q(k)) ≤ -c + ε`. -/
+for any `ε > 0`, eventually `(1 / n) * log (∑_{k ∈ F_n} P_q(k)) ≤ -c + ε`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Asymptotic (1/n) log Sanov upper bound)" (relation := adapted)]
 theorem sanov_upper_eventually_le {m : ℕ} {q : Fin m → ℝ} (hq : ∀ i, 0 < q i)
@@ -114,7 +115,8 @@ theorem sanov_upper_eventually_le {m : ℕ} {q : Fin m → ℝ} (hq : ∀ i, 0 <
 
 /-- **Unconditional `EReal` `limsup` Sanov upper bound** (handles empty/zero-probability sets
 uniformly via `normElog`):
-`limsup_{n → ∞} (1 / n) log P_q(L_n ∈ F) ≤ -c`. -/
+`limsup_{n → ∞} (1 / n) log P_q(L_n ∈ F) ≤ -c`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Extended-real limsup Sanov upper bound)" (relation := adapted)]
 theorem sanov_upper_limsup_ereal {m : ℕ} {q : Fin m → ℝ} (hq : ∀ i, 0 < q i)
@@ -156,7 +158,8 @@ theorem sanov_upper_limsup_ereal {m : ℕ} {q : Fin m → ℝ} (hq : ∀ i, 0 < 
       (EReal.coe_le_coe_iff.mpr (by linarith))
 
 /-- **Exact `(1 / n) log` Sanov lower bound** along any sequence of empirical types `k n`:
-for any `ε > 0`, eventually `-klFin (empDist n (k n)) q - ε ≤ (1 / n) * log (multProb q (k n))`. -/
+for any `ε > 0`, eventually `-klFin (empDist n (k n)) q - ε ≤ (1 / n) * log (multProb q (k n))`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Asymptotic (1/n) log Sanov lower bound)" (relation := adapted)]
 theorem sanov_lower_eventually_ge {m : ℕ} {q : Fin m → ℝ} (hq : ∀ i, 0 < q i)
@@ -182,7 +185,8 @@ theorem sanov_lower_eventually_ge {m : ℕ} {q : Fin m → ℝ} (hq : ∀ i, 0 <
   linarith
 
 /-- **Unconditional `EReal` `liminf` Sanov lower bound** along any sequence of empirical types
-whose KL divergences converge to `c`. -/
+whose KL divergences converge to `c`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Extended-real liminf Sanov lower bound)" (relation := adapted)]
 theorem sanov_lower_liminf_ereal {m : ℕ} {q : Fin m → ℝ} (hq : ∀ i, 0 < q i)
@@ -266,7 +270,8 @@ theorem halfspace_chernoff_bound_clm {Ω E : Type*} [MeasurableSpace Ω] {ν : M
 over ANY real topological vector space `E` with continuous linear functionals `lam : E →L[ℝ] ℝ`
 (covering `Fin d → ℝ`, Hilbert spaces, Banach spaces, and locally convex spaces!),
 if every `y ∈ K` is separated by some `lam : E →L[ℝ] ℝ` with `a < lam y` and `Λ lam ≤ a - α`,
-then for every `δ > 0`, `∃ M : ℕ, ∀ᶠ n, ν n {ω | Z n ω ∈ K} ≤ M * exp(-n * (α - δ))`. -/
+then for every `δ > 0`, `∃ M : ℕ, ∀ᶠ n, ν n {ω | Z n ω ∈ K} ≤ M * exp(-n * (α - δ))`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Topological Gärtner–Ellis compact-set upper bound)" (relation := adapted)]
 theorem gartner_ellis_compact_upper_clm {Ω E : Type*} [MeasurableSpace Ω] {ν : ℕ → Measure Ω}
@@ -357,7 +362,8 @@ theorem halfspace_chernoff_bound {Ω : Type*} [MeasurableSpace Ω] {ν : Measure
   simpa only [hL] using halfspace_chernoff_bound_clm hn hZm L a (by simpa only [hL] using hi)
 
 /-- **Unconditional `d`-D Gärtner–Ellis compact-set upper bound** on `Fin d → ℝ`
-(via finite subcovering). -/
+(via finite subcovering).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Gärtner–Ellis compact-set upper bound via finite subcover)"
   (relation := adapted)]
@@ -405,7 +411,8 @@ theorem gartner_ellis_compact_upper {Ω : Type*} [MeasurableSpace Ω] {ν : ℕ 
 
 /-- **Varadhan's integral lemma — lower bound** on an arbitrary space `E`:
 if `φ z ≥ φ x - ε / 2` on `U` and `∀ᶠ n, P(Z_n ∈ U) ≥ exp(-n * (I_x + ε / 2))`, then
-`∀ᶠ n, φ x - I_x - ε ≤ (1 / n) log E[exp(n φ(Z_n))]`. -/
+`∀ᶠ n, φ x - I_x - ε ≤ (1 / n) log E[exp(n φ(Z_n))]`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Varadhan's integral lemma lower bound)" (relation := adapted)]
 theorem varadhan_lower_eventually {Ω E : Type*} [MeasurableSpace Ω] {ν : ℕ → Measure Ω}
@@ -454,7 +461,8 @@ theorem varadhan_lower_eventually {Ω E : Type*} [MeasurableSpace Ω] {ν : ℕ 
 /-- **Varadhan's integral lemma — upper bound** via finite closed level-slice partition:
 on any topological space `E`, for any continuous bounded `φ : E → ℝ` (`m₀ ≤ φ z ≤ M₀`),
 rate function `I : E → ℝ` with `φ z - I z ≤ S`, and closed-set LDP upper bound,
-`∀ ε > 0, ∀ᶠ n, (1 / n) * log E[exp(n φ(Z_n))] ≤ S + ε`. -/
+`∀ ε > 0, ∀ᶠ n, (1 / n) * log E[exp(n φ(Z_n))] ≤ S + ε`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Varadhan's integral lemma upper bound via level-slice partition)"
   (relation := adapted)]
@@ -583,7 +591,8 @@ theorem varadhan_upper_eventually {Ω E : Type*} [MeasurableSpace Ω] [Topologic
 /-- **Full Varadhan Integral Lemma (Laplace Principle):**
 on any topological space `E`, for any bounded continuous `φ : E → ℝ` and rate function
 `I : E → ℝ` satisfying both the closed-set LDP upper bound and open-set LDP lower bound,
-`(1 / n) * log E[exp(n φ(Z_n))] → S` where `S = sup_{z ∈ E} (φ z - I z)`. -/
+`(1 / n) * log E[exp(n φ(Z_n))] → S` where `S = sup_{z ∈ E} (φ z - I z)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Varadhan's integral lemma / Laplace principle)" (relation := adapted)]
 theorem varadhan_integral_lemma_tendsto {Ω E : Type*} [MeasurableSpace Ω] [TopologicalSpace E]
@@ -641,7 +650,8 @@ def klFintype {ι : Type*} [Fintype ι] (p q : ι → ℝ) : ℝ :=
 /-- **Exact Donsker–Varadhan Gibbs variational formula on any nonempty `Fintype ι`:**
 for any strictly positive `q : ι → ℝ` and potential `w : ι → ℝ`,
 `sup_{p ∈ Δ_ι} (⟨w, p⟩ - KL(p ‖ q)) = log (∑_i q_i * exp(w_i))`, attained uniquely by
-the Gibbs measure `pStar i = q i * exp(w i) / Z`. -/
+the Gibbs measure `pStar i = q i * exp(w i) / Z`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Donsker–Varadhan Gibbs variational formula on finite spaces)"
   (relation := adapted)]
@@ -715,7 +725,8 @@ theorem donsker_varadhan_gibbs_fintype {ι : Type*} [Fintype ι] [Nonempty ι]
     linarith
 
 /-- **Exact Donsker–Varadhan Gibbs variational formula on `Fin m`**
-(corollary of `donsker_varadhan_gibbs_fintype`). -/
+(corollary of `donsker_varadhan_gibbs_fintype`).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Donsker–Varadhan Gibbs variational formula)" (relation := adapted)]
 theorem donsker_varadhan_gibbs_eq {m : ℕ} (hm : 0 < m) {q : Fin m → ℝ}

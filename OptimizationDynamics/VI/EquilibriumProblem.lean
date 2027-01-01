@@ -257,7 +257,7 @@ private lemma isClosed_sublevel_of_lscOn {K : Set E} {g : E → ℝ} {c : ℝ}
   exact hK.inter hGc
 
 /-- **Blum–Oettli existence on compact convex sets** (strict-lower-section convexity form,
-via Ky Fan's inequality [fan1972]). -/
+via Ky Fan's inequality [fan1972]). Adapted; differs from [fan1972] in formalization scope. -/
 @[main_result, cite fan1972 "pp. 103–113, Blum–Oettli equilibrium existence" (relation := adapted)]
 theorem exists_isEquilibriumSolution_of_convex_lt {K : Set E}
     (hne : K.Nonempty) (hc : IsCompact K) (hv : Convex ℝ K) {f : E → E → ℝ}
@@ -278,7 +278,7 @@ theorem exists_isEquilibriumSolution_of_convex_lt {K : Set E}
   exact ⟨x, hx, fun y hy ↦ by linarith [hle y hy]⟩
 
 /-- **Blum–Oettli existence theorem on compact convex sets** (convex-in-second-argument form,
-via Ky Fan's inequality [fan1972]). -/
+via Ky Fan's inequality [fan1972]). Adapted; differs from [fan1972] in formalization scope. -/
 @[main_result, cite fan1972 "pp. 103–113, Equilibrium existence for convex bifunctions"
   (relation := adapted)]
 theorem exists_isEquilibriumSolution_compact {K : Set E}

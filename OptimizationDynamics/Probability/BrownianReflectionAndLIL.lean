@@ -87,7 +87,8 @@ def hitPdf (a t : ℝ) : ℝ :=
   (a / (Real.sqrt (2 * Real.pi) * t * Real.sqrt t)) * Real.exp (-a ^ 2 / (2 * t))
 
 /-- **Exact marginalization of the reflection-principle joint density:**
-`∫ w in Iic m, reflJointPdf t m w = maxPdf t m` for ALL `t > 0, m : ℝ`! -/
+`∫ w in Iic m, reflJointPdf t m w = maxPdf t m` for ALL `t > 0, m : ℝ`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 2.8.1 (Marginalization of the Brownian reflection joint density)"
   (relation := adapted)]
@@ -149,7 +150,8 @@ theorem reflJointPdf_marginal {t : ℝ} (ht : 0 < t) {m : ℝ} (hm : 0 ≤ m) :
   rw [show 2 * m - m = m by ring, div_pow, Real.sq_sqrt ht.le]
   field_simp [hsp.ne', hst.ne', ht.ne']
 
-/-- **Exact normalization of the running-maximum density:** `∫ m in Ioi 0, maxPdf t m = 1`. -/
+/-- **Exact normalization of the running-maximum density:** `∫ m in Ioi 0, maxPdf t m = 1`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Proposition 2.8.1 (Normalization of the Brownian running-maximum density)"
   (relation := adapted)]
@@ -178,7 +180,8 @@ theorem maxPdf_integral_eq_one {t : ℝ} (ht : 0 < t) :
   rw [stdPhiBar_zero']; norm_num
 
 /-- **Exact derivative of the reflection survival probability `2 Φ̄(a / √t)` is `hitPdf a t`:**
-`HasDerivAt (fun t ↦ 2 * stdPhiBar (a / √t)) (hitPdf a t) t` for all `a ∈ ℝ, t > 0`! -/
+`HasDerivAt (fun t ↦ 2 * stdPhiBar (a / √t)) (hitPdf a t) t` for all `a ∈ ℝ, t > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 2.8 (Exact Inverse-Gaussian hitting-time density from reflection survival)"
   (relation := adapted)]
@@ -223,7 +226,8 @@ theorem reflSurvival_hasDerivAt_hitPdf (a : ℝ) {t : ℝ} (ht : 0 < t) :
   field_simp [ht.ne', hst.ne', hsp.ne']
 
 /-- **Exact normalization of the Brownian hitting-time density (`P(T_a < ∞) = 1`):**
-`∫ t in Ioi 0, hitPdf a t = 1` for ALL `a > 0`! -/
+`∫ t in Ioi 0, hitPdf a t = 1` for ALL `a > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.8.2 (Almost-sure finiteness of Brownian hitting time: ∫₀^∞ hitPdf = 1)"
   (relation := adapted)]
@@ -351,7 +355,8 @@ def arcsinePdf (u : ℝ) : ℝ :=
   (Real.pi * Real.sqrt (u * (1 - u)))⁻¹
 
 /-- Exact antiderivative of `arcsinePdf` on `(0, 1)`:
-`HasDerivAt (fun u ↦ (2 / π) * arcsin(√u)) (arcsinePdf u) u`. -/
+`HasDerivAt (fun u ↦ (2 / π) * arcsin(√u)) (arcsinePdf u) u`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 2.9 (Exact antiderivative of Lévy's arcsine density)" (relation := adapted)]
 theorem arcsinePdf_hasDerivAt {u : ℝ} (hu0 : 0 < u) (hu1 : u < 1) :
@@ -370,7 +375,8 @@ theorem arcsinePdf_hasDerivAt {u : ℝ} (hu0 : 0 < u) (hu1 : u < 1) :
   field_simp [Real.pi_pos.ne', hsu.ne', h1u.ne']
 
 /-- **Exact Lévy arcsine CDF** on `[0, 1]`:
-`∫ u in 0..x, arcsinePdf u = (2 / π) * arcsin(√x)` for ALL `x ∈ [0, 1]`. -/
+`∫ u in 0..x, arcsinePdf u = (2 / π) * arcsin(√x)` for ALL `x ∈ [0, 1]`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.9.2 (Lévy's arcsine law CDF)" (relation := adapted)]
 theorem arcsinePdf_cdf {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
@@ -516,7 +522,8 @@ def lilThreshold (q ε : ℝ) (n : ℕ) : ℝ :=
   (1 + ε) * Real.sqrt (2 * q ^ n * Real.log (Real.log (q ^ n)))
 
 /-- Exact Gaussian-exponential tail exponent along the geometric grid `T_n = q^n`:
-`exp(-a_n² / (2 * q^n)) = (n * log q)^(-(1 + ε)²)`. -/
+`exp(-a_n² / (2 * q^n)) = (n * log q)^(-(1 + ε)²)`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.9.23 (Exact geometric-grid exponential tail for Khintchine's LIL)"
   (relation := adapted)]
@@ -535,7 +542,8 @@ theorem lil_exp_tail_eq {q ε : ℝ} (hq : 1 < q) {n : ℕ}
   rw [Real.rpow_def_of_pos (by linarith : 0 < (n : ℝ) * Real.log q), mul_comm]
 
 /-- **Exact `p`-series summability for Khintchine's LIL upper bound:**
-for ALL `q > 1` and ALL `ε > 0`, `∑' n, exp(-a_n² / (2 q^n)) < ∞`! -/
+for ALL `q > 1` and ALL `ε > 0`, `∑' n, exp(-a_n² / (2 q^n)) < ∞`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.9.23 (Summability of geometric-grid LIL tail probabilities)"
   (relation := adapted)]
@@ -563,7 +571,8 @@ theorem lil_exp_tail_summable {q ε : ℝ} (hq : 1 < q) (hε : 0 < ε) :
 /-- **Unconditional Khintchine LIL Upper Bound via First Borel–Cantelli:**
 for any sequence of events `A_n = {M_n ≥ lilThreshold q ε n}` satisfying the
 exponential-martingale maximal inequality `μ(A_n) ≤ exp(-a_n² / (2 q^n))`,
-`∀ᵐ ω ∂μ, ∀ᶠ n in atTop, M_n ω < lilThreshold q ε n`! -/
+`∀ᵐ ω ∂μ, ∀ᶠ n in atTop, M_n ω < lilThreshold q ε n`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.9.23 (Khintchine Law of the Iterated Logarithm upper bound via Borel–Cantelli)"
   (relation := adapted)]

@@ -410,7 +410,8 @@ lemma summable_neumann [CompleteSpace E] {T : E →L[ℝ] E} {lam : ℝ}
 
 /-- For `lam > opSpecRadius T`, `lam • 1 - T` is a unit with inverse given by the Neumann series
 `∑' n, (lam ^ (n + 1))⁻¹ • T ^ n`. Note: adapts the standard Banach-algebra Neumann series in
-[brezis2011] to the real operator spectral radius `opSpecRadius T`. -/
+[brezis2011] to the real operator spectral radius `opSpecRadius T`.
+Adapted from [deimling1985]; differs from the cited statement in formalization scope. -/
 @[main_result, cite deimling1985 "Ch. 6 (Resolvent and Neumann series)" (relation := adapted)]
 theorem hasSum_neumann_resolvent {T : E →L[ℝ] E} {lam : ℝ} (hlam : opSpecRadius T < lam) :
     IsUnit (lam • (1 : E →L[ℝ] E) - T) ∧
@@ -484,7 +485,8 @@ lemma pow_mem_cone {K : ProperCone ℝ E} {T : E →L[ℝ] E}
 
 /-- **Resolvent positivity**: for a positive operator `T` (`T(K) ⊆ K`) and any
 `lam > opSpecRadius T`, the resolvent `(lam • 1 - T)⁻¹` maps `K` into `K`. Adapts the Neumann
-series positivity principle ([brezis2011], Ch. 6) to proper cones in Banach spaces. -/
+series positivity principle ([brezis2011], Ch. 6) to proper cones in Banach spaces.
+Adapted from [deimling1985]; differs from the cited statement in formalization scope. -/
 @[main_result, cite deimling1985 "Ch. 6 (Positive resolvent)" (relation := adapted)]
 theorem resolvent_mem_cone {K : ProperCone ℝ E} {T : E →L[ℝ] E}
     (hpos : ∀ x ∈ K, T x ∈ K) {lam : ℝ} (hlam : opSpecRadius T < lam)
@@ -1824,7 +1826,8 @@ operator `T` on a real Banach space `E` preserving a salient **total** proper co
 `interior K = ∅`) and `0 < opSpecRadius T`, `opSpecRadius T` is an eigenvalue admitting both a
 nonzero primal eigenvector `v ∈ K` and a nonzero dual eigenvector `φ ∈ dualCone K` of `clmDual T`,
 with no normality or solidness assumption on `K`. Adapts the compact-operator spectral framework
-of [brezis2011] and [evans2010] to proper cones (primary source: Krein–Rutman 1948). -/
+of [brezis2011] and [evans2010] to proper cones (primary source: Krein–Rutman 1948).
+Adapted from [kreinrutman1948]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kreinrutman1948 "Ch. 6 (Compact positive operators)" (relation := adapted)]
 theorem krein_rutman_weak {K : ProperCone ℝ E}
     (hsal : (K : ConvexCone ℝ E).Salient)
@@ -2326,7 +2329,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 omit [CompleteSpace E] in
 /-- **Positive spectral radius** for a strongly positive operator on a nontrivial salient proper
 cone: `0 < opSpecRadius T`. Adapts the cone-order growth argument for strongly positive operators
-([brezis2011], Ch. 6). -/
+([brezis2011], Ch. 6).
+Adapted from [kreinrutman1948]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kreinrutman1948 "Ch. 6 (Strongly positive operators)" (relation := adapted)]
 theorem krein_rutman_pos_radius {K : ProperCone ℝ E}
     (hsal : (K : ConvexCone ℝ E).Salient)
@@ -2403,7 +2407,8 @@ real Banach space `E` with a salient proper cone `K` containing a nonzero elemen
    we have `μ = r` and `∃ c : ℝ, 0 < c ∧ w = c • v`.
 
 Adapts the compact-operator spectral theory of [brezis2011] and [evans2010] to strongly positive
-operators on proper cones (primary source: Krein–Rutman 1948). -/
+operators on proper cones (primary source: Krein–Rutman 1948).
+Adapted from [kreinrutman1948]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kreinrutman1948
   "Theorem 6.3 (Strongly positive compact operators)" (relation := adapted)]
 theorem krein_rutman_strong {K : ProperCone ℝ E}

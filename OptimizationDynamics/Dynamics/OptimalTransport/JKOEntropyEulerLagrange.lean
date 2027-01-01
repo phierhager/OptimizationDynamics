@@ -70,7 +70,8 @@ open OptimizationDynamics.JKOFokkerPlanckLimit
 
 /-- **Global bijectivity of `T_ε(y) = y + ε • ζ(y)`** on any Banach space `E`:
 if `ζ : E → E` is `L`-Lipschitz and `|ε| * L < 1`, then `T_ε` is globally **bijective**
-(Banach fixed-point theorem on `x ↦ y - ε • ζ(x)`!). -/
+(Banach fixed-point theorem on `x ↦ y - ε • ζ(x)`!).
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Section 5 (Internal-variation diffeomorphisms)"
   (relation := adapted)]
 theorem perturbMap_bijective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -116,7 +117,8 @@ theorem perturbMap_bijective {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 /-! ### Part 2: Exact first variations of transport, potential, and entropy terms -/
 
 /-- **Exact first variation of the quadratic transport cost** along `T_ε(y) = y + ε • ζ(y)`
-(purely algebraic quadratic expansion in `ε` — zero DCT required!). -/
+(purely algebraic quadratic expansion in `ε` — zero DCT required!).
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (First variation of W₂²)" (relation := adapted)]
 theorem hasDerivAt_jko_transport {d : ℕ} {τ : ℝ}
     {π : Measure (EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d))}
@@ -168,7 +170,8 @@ theorem hasDerivAt_jko_transport {d : ℕ} {τ : ℝ}
 $$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0}
   \int \rho(y)\,\big(\log \rho(y) - \log\det(I + \varepsilon D\zeta(y))\big)\,dy
   = -\int \rho(y)\,\mathrm{tr}(D\zeta(y))\,dy$$
-Directly reuses **`hasDerivAt_log_det_one_add_smul`** from `JKOFokkerPlanckContinuum.lean`! -/
+Directly reuses **`hasDerivAt_log_det_one_add_smul`** from `JKOFokkerPlanckContinuum.lean`!
+Adapted; differs from [jordan1998] in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (First variation of Boltzmann entropy)"
   (relation := adapted)]
 theorem hasDerivAt_jko_entropy {d : ℕ}
@@ -258,7 +261,8 @@ theorem hasDerivAt_jko_entropy {d : ℕ}
 directly from local minimality `IsLocalMin J 0` of the internal-variation objective `ε ↦ J(ε)` and
 its exact `HasDerivAt` formulas for transport, potential, and entropy (at `ε = 0`), Fermat's
 theorem `IsLocalMin.hasDerivAt_eq_zero` proves unconditionally:
-**`∫ ⟪y - x, ζ y⟫ dπ + τ * ∫ ⟪∇V y, ζ y⟫ dμ' - τ * β * ∫ divζ y dμ' = 0`**! -/
+**`∫ ⟪y - x, ζ y⟫ dπ + τ * ∫ ⟪∇V y, ζ y⟫ dμ' - τ * β * ∫ divζ y dμ' = 0`**!
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Entropic JKO Euler–Lagrange helper)"
   (relation := adapted)]
 theorem jko_entropy_euler_lagrange_uncond {d : ℕ} {τ β : ℝ} (hτ : 0 < τ)
@@ -294,7 +298,8 @@ theorem jko_entropy_euler_lagrange_uncond {d : ℕ} {τ β : ℝ} (hτ : 0 < τ)
 
 /-- **Unconditional discrete weak Fokker–Planck estimate (ZERO `hel`!)**:
 directly connects `jko_entropy_euler_lagrange_uncond` to
-`JKOFokkerPlanckContinuum.jko_entropy_discrete_fokker_planck`! -/
+`JKOFokkerPlanckContinuum.jko_entropy_discrete_fokker_planck`!
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Discrete weak Fokker–Planck helper)"
   (relation := adapted)]
 theorem jko_entropy_discrete_fp_uncond {d : ℕ} {τ β : ℝ} (hτ : 0 < τ)
@@ -334,7 +339,8 @@ theorem jko_entropy_discrete_fp_uncond {d : ℕ} {τ β : ℝ} (hτ : 0 < τ)
 telescoping `N` discrete weak Fokker–Planck inequalities and applying the free-energy action bound
 `∑_{k < N} W₂²(μ_k, μ_{k+1}) ≤ 2 τ (F₀ - F_min)` proves unconditionally:
 **`|(∫ φ dμ_N - ∫ φ dμ_0) + τ * ∑_{k < N} (∫ ⟪∇φ, ∇V⟫ dμ_{k+1} - β * ∫ Δφ dμ_{k+1})|`
-`≤ φ.bound₂ * τ * (F₀ - F_min)`**! -/
+`≤ φ.bound₂ * τ * (F₀ - F_min)`**!
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Global O(τ) telescoping helper)"
   (relation := adapted)]
 theorem jko_fokker_planck_global_rate {d N : ℕ} {τ β F₀ Fmin : ℝ}
@@ -377,7 +383,8 @@ theorem jko_fokker_planck_global_rate {d N : ℕ} {τ β F₀ Fmin : ℝ}
 /-- **Exact Gaussian stationary-state cancellation** for the Fokker–Planck operator
 (`ρ*(x) = exp (-x² / (2 β))`, `V(x) = x² / 2`, `β > 0`):
 for any `C²` test function `φ` with `φ'(-R) = φ'(R) = 0`,
-**`∫ x in -R..R, (deriv φ x * x - β * deriv (deriv φ) x) * exp (-x² / (2 β)) = 0`**! -/
+**`∫ x in -R..R, (deriv φ x * x - β * deriv (deriv φ) x) * exp (-x² / (2 β)) = 0`**!
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Section 2 (Gibbs stationary state of Fokker–Planck)"
   (relation := adapted)]
 theorem gaussian_stationary_fp_zero {β R : ℝ} (hβ : 0 < β) {φ : ℝ → ℝ}
@@ -416,7 +423,8 @@ theorem gaussian_stationary_fp_zero {β R : ℝ} (hβ : 0 < β) {φ : ℝ → �
 (`[jordan1998]`, direct method: Prokhorov tightness + weak compactness + weak l.s.c. + strict
 convexity of KL divergence!):
 directly combines `FreeEnergyJKO.free_energy_jko_step_exists` and
-`FreeEnergyJKO.free_energy_jko_unique_of_kl`. -/
+`FreeEnergyJKO.free_energy_jko_unique_of_kl`.
+Adapted; differs from [jordan1998] in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Entropic JKO minimizer existence/uniqueness)"
   (relation := adapted)]
 theorem jko_entropy_minimizer_existsUnique {d : ℕ}
@@ -452,7 +460,8 @@ theorem jko_entropy_minimizer_existsUnique {d : ℕ}
   exact free_energy_jko_unique_of_kl (0 : E) V (ref : Measure E) hβ0 hβtop hfeas hν'.1 hstep
 
 /-- **Unconditional existence & uniqueness for Euclidean Gibbs JKO steps** (relative to
-`stdGaussian`, NO external competitor `σ` needed when `∫⁻ V d(stdGaussian) < ⊤`!). -/
+`stdGaussian`, NO external competitor `σ` needed when `∫⁻ V d(stdGaussian) < ⊤`!).
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Gibbs JKO minimizer existence/uniqueness)"
   (relation := adapted)]
 theorem jko_gibbs_minimizer_existsUnique {d : ℕ}
@@ -510,7 +519,8 @@ theorem jko_gibbs_minimizer_existsUnique {d : ℕ}
 constructed Euler–Lagrange -/
 
 /-- **Exact first variation of the potential energy functional** along `T_ε(y) = y + ε • ζ(y)`
-(eliminates assumed `hd_pot` via dominated convergence!). -/
+(eliminates assumed `hd_pot` via dominated convergence!).
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (First variation of potential energy)"
   (relation := adapted)]
 theorem hasDerivAt_jko_potential {d : ℕ}
@@ -693,7 +703,8 @@ theorem isLocalMin_of_isExtendedJKOStep {d : ℕ}
 minimizer** (ZERO assumed `hd_pot`, ZERO assumed `hd_ent`, ZERO assumed `hmin`, ZERO assumed
 `hvar_pos`, ZERO assumed `hvar_neg`!): derives `hd_pot` via `hasDerivAt_jko_potential`, `hd_ent`
 via `hasDerivAt_jko_entropy` (from Lebesgue density `ρ` of `ν` and Jacobian `Dζ`), and `hmin`
-via `isLocalMin_of_isExtendedJKOStep`. -/
+via `isLocalMin_of_isExtendedJKOStep`.
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Entropic JKO Euler-Lagrange from minimizer)"
   (relation := adapted)]
 theorem jko_entropy_euler_lagrange_constructed {d : ℕ} {τ β c₀ : ℝ} (hτ : 0 < τ)
@@ -760,7 +771,8 @@ theorem jko_entropy_euler_lagrange_constructed {d : ℕ} {τ β c₀ : ℝ} (hτ
 eliminates assumed `hstep`, `haction`, `hd_pot`, `hd_ent`, and `hmin` by combining
 `free_energy_jko_dissipation_sum`, `jko_entropy_euler_lagrange_constructed`,
 `jko_entropy_discrete_fokker_planck`, `jko_fokker_planck_global_rate`, and
-`free_energy_jko_action_bound`! -/
+`free_energy_jko_action_bound`!
+Adapted from [jordan1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite jordan1998 "Theorem 5.1 (Constructed JKO global O(tau) FP rate)"
   (relation := adapted)]
 theorem jko_fokker_planck_global_rate_constructed {d : ℕ}

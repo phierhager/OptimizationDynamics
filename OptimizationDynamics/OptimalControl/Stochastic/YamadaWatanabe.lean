@@ -175,7 +175,8 @@ structure YWMollifier (ρ : ℝ → ℝ) (n : ℕ) (a_prev a_curr : ℝ) where
 /-- **Existence of the Yamada–Watanabe `C²(ℝ)` smoothing sequence** (Karatzas–Shreve 1991,
 Lemma 5.2.13): for any `IsYamadaWatanabeModulus ρ`, produces a strictly decreasing sequence
 `1 = a 0 > a 1 > ... > 0` with `a k ≤ (1 / 2)^k → 0` and a `YWMollifier ρ k (a k) (a (k + 1))`
-for every `k : ℕ`. -/
+for every `k : ℕ`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Proposition 2.13" (relation := adapted)]
 theorem yamada_watanabe_exists_seq {ρ : ℝ → ℝ} (hρ : IsYamadaWatanabeModulus ρ) :
     ∃ (a : ℕ → ℝ),
@@ -529,7 +530,8 @@ theorem cir_sqrt_holder (x y : ℝ) : abs (Real.sqrt |x| - Real.sqrt |y|) ≤ Re
   exact (Real.le_sqrt (abs_nonneg _) (abs_nonneg _)).mpr (h1.trans h2)
 
 /-- Every `α`-Hölder modulus `ρ(u) = C * u^α` with `C > 0` and `α ∈ [1/2, 1]` satisfies
-`IsYamadaWatanabeModulus` (including the sharp `α = 1/2` CIR/Feller case `C * √u`!). -/
+`IsYamadaWatanabeModulus` (including the sharp `α = 1/2` CIR/Feller case `C * √u`!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Proposition 2.13" (relation := adapted)]
 theorem isYamadaWatanabeModulus_rpow {C α : ℝ} (hC : 0 < C) (hα_lo : 1 / 2 ≤ α) (hα_hi : α ≤ 1) :
     IsYamadaWatanabeModulus (fun u ↦ C * u ^ α) := by
@@ -622,7 +624,8 @@ theorem isYamadaWatanabeModulus_rpow {C α : ℝ} (hC : 0 < C) (hα_lo : 1 / 2 �
         linarith
       exact (le_max_left M 0).trans hge_M
 
-/-- Classic `1/2`-Hölder CIR/Feller/squared-Bessel modulus `ρ(u) = C * √u`. -/
+/-- Classic `1/2`-Hölder CIR/Feller/squared-Bessel modulus `ρ(u) = C * √u`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Proposition 2.13" (relation := adapted)]
 theorem isYamadaWatanabeModulus_sqrt {C : ℝ} (hC : 0 < C) :
     IsYamadaWatanabeModulus (fun u ↦ C * Real.sqrt u) := by
@@ -681,7 +684,8 @@ private lemma gronwall_zero_on_Icc {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
 under Lipschitz drift `b` and Yamada–Watanabe diffusion modulus `ρ`
 (`|σ(t, x) - σ(t, y)| ≤ ρ(|x - y|)` with `∫₀^ε ρ⁻² = +∞`), any two strong Itô solutions
 `X₁, X₂` driven by the same Brownian motion with the same initial condition `x₀` are
-pathwise indistinguishable on `[0, T]`: `∀ᵐ ω, ∀ t ≤ T, X₁ t ω = X₂ t ω`! -/
+pathwise indistinguishable on `[0, T]`: `∀ᵐ ω, ∀ t ≤ T, X₁ t ω = X₂ t ω`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Proposition 2.13" (relation := adapted)]
 theorem yamada_watanabe_pathwise_unique {T : ℝ≥0} {x₀ L_b : ℝ}
     {b σ : ℝ≥0 → ℝ → ℝ} {ρ : ℝ → ℝ}
@@ -1027,7 +1031,8 @@ theorem yamada_watanabe_pathwise_unique {T : ℝ≥0} {x₀ L_b : ℝ}
 
 /-- **Hölder Pathwise Uniqueness Corollary** (`α ∈ [1/2, 1]`):
 if `b` is `L_b`-Lipschitz and `|σ(s, x) - σ(s, y)| ≤ C |x - y|^α` (`α ∈ [1/2, 1]`),
-then any two strong Itô solutions with the same initial condition are indistinguishable. -/
+then any two strong Itô solutions with the same initial condition are indistinguishable.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Proposition 2.13" (relation := adapted)]
 theorem yamada_watanabe_pathwise_unique_holder {T : ℝ≥0} {x₀ L_b C α : ℝ}
     {b σ : ℝ≥0 → ℝ → ℝ}
@@ -1050,7 +1055,8 @@ theorem yamada_watanabe_pathwise_unique_holder {T : ℝ≥0} {x₀ L_b C α : �
 
 /-- **CIR / Feller / Squared-Bessel Pathwise Uniqueness**:
 for any `κ, θ, ξ : ℝ`, the Cox–Ingersoll–Ross SDE
-`dX_t = κ (θ - X_t) dt + ξ √|X_t| dW_t` enjoys unconditional pathwise uniqueness on `[0, T]`! -/
+`dX_t = κ (θ - X_t) dt + ξ √|X_t| dW_t` enjoys unconditional pathwise uniqueness on `[0, T]`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Proposition 2.13" (relation := adapted)]
 theorem cir_pathwise_unique {T : ℝ≥0} (x₀ κ θ ξ : ℝ)
     (β₁ γ₁ β₂ γ₂ : PredictableL2 wienerMeasure wienerFiltration T)
@@ -1088,7 +1094,8 @@ section YamadaWatanabeImplication
 /-- **Yamada–Watanabe Joint Coupling** on the canonical Polish product path space
 `X × W × Z`: glues two weak-solution joint laws `π₁ : Measure (X × W)` and `π₂ : Measure (W × Z)`
 sharing the same driving Brownian marginal `π₁.snd = π₂.fst` into a single triple probability
-measure `Q = couplingGlue π₁ π₂` preserving both pair marginals exactly! -/
+measure `Q = couplingGlue π₁ π₂` preserving both pair marginals exactly!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021 "Theorem 21.14" (relation := adapted)]
 theorem yamada_watanabe_joint_coupling
     {X W Z : Type*} [MeasurableSpace X] [MeasurableSpace W] [MeasurableSpace Z]
@@ -1108,7 +1115,8 @@ theorem yamada_watanabe_joint_coupling
 /-- **Yamada–Watanabe Uniqueness in Law**:
 if pathwise uniqueness holds on the glued coupling `couplingGlue π₁ π₂`
 (`∀ᵐ p, p.1 = p.2.2`), then the two weak solutions have identical joint laws
-`π₁ = π₂.map Prod.swap` and identical state marginals `π₁.fst = π₂.snd`! -/
+`π₁ = π₂.map Prod.swap` and identical state marginals `π₁.fst = π₂.snd`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Proposition 3.20" (relation := adapted)]
 theorem yamada_watanabe_uniqueness_in_law
     {X W : Type*} [MeasurableSpace X] [MeasurableSpace W]
@@ -1142,7 +1150,8 @@ Diagonal concentration gives `(K w).prod (K w) {(x, z) | x ≠ z} = 0` for `ν`-
 Embed `X` measurably into `ℝ` via `e := embeddingReal X`, let `g := Real.arctan ∘ e`
 (bounded, injective, measurable), and define `m(w) := ∫ x, g x ∂(K w)` (measurable!).
 By Fubini, `∫ (g x - m w)² ∂(K w) = ½ ∫∫ (g x - g z)² ∂(K w) ∂(K w) = 0`, so `K w`-a.e. `x`
-satisfies `g x = m w`, hence `x = F w` where `F(w) = e⁻¹ (tan (m w))` is Borel measurable! -/
+satisfies `g x = m w`, hence `x = F w` where `F(w) = e⁻¹ (tan (m w))` is Borel measurable!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021 "Theorem 21.14" (relation := adapted)]
 theorem yamada_watanabe_dirac_of_diag
     {X W : Type*} [MeasurableSpace X] [MeasurableSpace W]
@@ -1356,7 +1365,8 @@ given a weak solution `π : Measure (X × W)` with driving law `ν = π.snd`:
    `∀ᵐ p ∂π, p.1 = F p.2` and `π.fst = ν.map F`.
 2. For ANY second weak solution `π₂ : Measure (W × X)` with the same driving law `π₂.fst = ν`,
    if pathwise uniqueness holds on `couplingGlue π π₂`, then `π = π₂.map Prod.swap` and
-   `π.fst = π₂.snd` (uniqueness in law!). -/
+   `π.fst = π₂.snd` (uniqueness in law!).
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991 "Chapter 5, Corollary 3.23" (relation := adapted)]
 theorem yamada_watanabe_strong_of_weak
     {X W : Type*} [MeasurableSpace X] [MeasurableSpace W]

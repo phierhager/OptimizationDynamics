@@ -175,7 +175,8 @@ theorem sup_sq_le_two_l2_deriv_1d {a b : ℝ} (hab : a ≤ b)
 
 /-- **Unconditional 1D Agmon inequality for Sobolev `W^{1,2}(a, b)` functions with `f(a) = 0`**:
 for any `g ∈ L²(a, b)` and `f(x) = ∫_a^x g(s) ds`,
-`(f x)² ≤ 2 √((∫_a^b f²) (∫_a^b g²))` for every `x ∈ [a, b]`. -/
+`(f x)² ≤ 2 √((∫_a^b f²) (∫_a^b g²))` for every `x ∈ [a, b]`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Lemma 3.3" (relation := adapted)]
 theorem sup_sq_le_two_l2_deriv_1d_w12 {a b : ℝ} (hab : a ≤ b)
     {g : ℝ → ℝ} (hg : MemLp g 2 (volume.restrict (Icc a b))) :
@@ -667,7 +668,8 @@ theorem ladyzhenskaya_2d_c1c_box {a b : Fin 2 → ℝ} (hab : ∀ j, a j ≤ b j
 /-- **2D Ladyzhenskaya inequality for ALL `u ∈ H₀¹(Ω)` (`BoxH1Zero a b`) on any 2D open box `Ω`**
 (exact textbook constant `2`, proved via density of `C_c¹(Ω)` and Fatou's lemma):
 1. `u ∈ L⁴(Ω)` (`MemLp (h1ZeroVal a b u) 4 (boxMeasure a b)`);
-2. `∫_Ω u⁴ ≤ 2 ‖u‖_{L²(Ω)}² (‖∂₀ u‖_{L²(Ω)}² + ‖∂₁ u‖_{L²(Ω)}²)`. -/
+2. `∫_Ω u⁴ ≤ 2 ‖u‖_{L²(Ω)}² (‖∂₀ u‖_{L²(Ω)}² + ‖∂₁ u‖_{L²(Ω)}²)`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Lemma 3.3" (relation := adapted)]
 theorem ladyzhenskaya_2d_boxH1Zero {a b : Fin 2 → ℝ} (hab : ∀ j, a j ≤ b j)
     (u : BoxH1Zero a b) :
@@ -937,7 +939,8 @@ def openH1ZeroGrad (Ω : Set (BoxSpace 1)) (i : Fin 2) :
 /-- **Universal 2D Ladyzhenskaya inequality on ANY open set `Ω ⊆ ℝ²` (bounded or unbounded!)**
 for all `u ∈ H₀¹(Ω)` with the exact textbook constant `2` (independent of `Ω`!):
 1. `u ∈ L⁴(Ω)` (`MemLp (openH1ZeroVal Ω u) 4 (openMeasure2D Ω)`);
-2. `∫_Ω u⁴ ≤ 2 ‖u‖_{L²(Ω)}² (‖∂₀ u‖_{L²(Ω)}² + ‖∂₁ u‖_{L²(Ω)}²)`. -/
+2. `∫_Ω u⁴ ≤ 2 ‖u‖_{L²(Ω)}² (‖∂₀ u‖_{L²(Ω)}² + ‖∂₁ u‖_{L²(Ω)}²)`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Lemma 3.3" (relation := adapted)]
 theorem ladyzhenskaya_2d_H1Zero_open (Ω : Set (BoxSpace 1)) (u : OpenH1Zero2D Ω) :
     MemLp (openH1ZeroVal Ω u) 4 (openMeasure2D Ω) ∧
@@ -1112,7 +1115,8 @@ set_option maxHeartbeats 400000 in
 -- Two iterated Hölder steps + 2D Ladyzhenskaya + ENNReal rpow algebra
 /-- **Trilinear 2D Navier–Stokes convection estimate on `H₀¹(Ω)` (Temam Ch. III, Lemma 3.3)**:
 for any open `Ω ⊆ ℝ²`, `u, w ∈ H₀¹(Ω)`, and `gv ∈ L²(Ω)`:
-`∫_Ω |u x * gv x * w x| ≤ √2 * √(‖u‖₂ * ‖∇u‖₂) * ‖gv‖₂ * √(‖w‖₂ * ‖∇w‖₂)`. -/
+`∫_Ω |u x * gv x * w x| ≤ √2 * √(‖u‖₂ * ‖∇u‖₂) * ‖gv‖₂ * √(‖w‖₂ * ‖∇w‖₂)`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Lemma 3.3" (relation := adapted)]
 theorem ladyzhenskaya_2d_convection_bound_open (Ω : Set (BoxSpace 1))
     (u w : OpenH1Zero2D Ω) (gv : Lp ℝ 2 (openMeasure2D Ω)) :
@@ -1460,7 +1464,8 @@ strongly in `L²(0, T; H)` to a genuine **weak 2D Navier–Stokes solution** `(u
 - `‖E.ι (uLim s)‖ ≤ √E` a.e. (`uLim ∈ L^∞(0, T; H)`),
 - exact weak 2D Navier–Stokes equation for ALL `v ∈ V` and `φ ∈ C¹([0, T])` with `φ T = 0`,
 - `L²(0, T; V*)` weak time derivative `g = f - ν A uLim - B(uLim, uLim)` a.e.,
-- Leray–Hopf energy bound `ν ∫₀ᵀ ‖uLim s‖² ≤ R₀² + ν⁻¹ ∫₀ᵀ ‖f s‖²`! -/
+- Leray–Hopf energy bound `ν ∫₀ᵀ ‖uLim s‖² ≤ R₀² + ν⁻¹ ∫₀ᵀ ‖f s‖²`!
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Theorem 3.1" (relation := adapted)]
 theorem ns_2d_leray_hopf_weak_sol_of_galerkin (E : EvolutionTriple V H)
     (B : NavierStokesConvection V) (hi : IsCompactOperator E.ι)

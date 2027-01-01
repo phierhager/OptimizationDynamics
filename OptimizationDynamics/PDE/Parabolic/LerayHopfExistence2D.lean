@@ -917,7 +917,8 @@ omit [CompleteSpace V] [CompleteSpace H] in
 (Temam Ch. III, Lemma 3.2):**
 NO `ContinuousOn` and NO pointwise-in-time test bound! From uniform `L²(0, T; V)` bounds,
 the 2D Ladyzhenskaya inequality, and strong `L²(0, T; H)` convergence `∫₀ᵀ ‖ι (u_n - u)‖² → 0`,
-proves `∫₀ᵀ b(u_n s, u_n s, v) φ s ds → ∫₀ᵀ b(u s, u s, v) φ s ds`. -/
+proves `∫₀ᵀ b(u_n s, u_n s, v) φ s ds → ∫₀ᵀ b(u s, u s, v) φ s ds`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Lemma 3.2" (relation := adapted)]
 theorem ns_convection_limit_L2 (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {T M C_L : ℝ} (hT : 0 ≤ T) (hM : 0 ≤ M) (hCL : 0 ≤ C_L)
@@ -1946,7 +1947,8 @@ by `f : Lp V 2 (volume.restrict (Icc 0 T))` via Riesz `toDual ℝ V`), there exi
   `u_tilde =ᵐ E.ι ∘ u`, and `‖u_tilde t‖² ≤ ‖u₀‖² + ν⁻¹ ∫₀ᵀ ‖f‖²` for all `t ∈ [0, T]`,
 - weak time derivative `g ∈ L²(0, T; V*)` satisfying `g = f - ν A u - B(u, u)` a.e.,
 solving the exact weak 2D Navier–Stokes equation for all `v ∈ V` and `φ ∈ C¹([0, T])` with
-`φ T = 0`, together with the sharp Leray–Hopf energy inequality on `[0, t]` for all `t ∈ [0, T]`. -/
+`φ T = 0`, together with the sharp Leray–Hopf energy inequality on `[0, t]` for all `t ∈ [0, T]`.
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Theorem 3.1" (relation := adapted)]
 theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.SeparableSpace V]
     (B : NavierStokesConvection V) (hi : IsCompactOperator E.ι)
@@ -3108,7 +3110,8 @@ theorem leray_hopf_2d_exists (E : EvolutionTriple V H) [TopologicalSpace.Separab
     ⟨hu_tilde_cont, hu_tilde_0, hu_tilde_ae, hu_tilde_norm, hweak_pass, hg, henergy_ineq⟩⟩
 
 /-- **Corollary with dual-valued forcing `f : L²(0, T; V*)` directly** (via the Riesz linear
-isometry `(InnerProductSpace.toDual ℝ V).symm`). -/
+isometry `(InnerProductSpace.toDual ℝ V).symm`).
+Adapted from [temam1997]; differs from the cited statement in formalization scope. -/
 @[main_result, cite temam1997 "Chapter III, Theorem 3.1" (relation := adapted)]
 theorem leray_hopf_2d_exists_strongDual (E : EvolutionTriple V H)
     [TopologicalSpace.SeparableSpace V]

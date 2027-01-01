@@ -63,7 +63,8 @@ namespace OptimizationDynamics.Game.MeanField.MasterFBSDEUnconditional
 On the canonical `m`-fold product Wiener space `(MWPath m, MWFilt m, MWMeas m)`, every Peng–Wu
 monotone coupled multidimensional FBSDE `D` admits a globally unique strong predictable `L²`
 solution on any finite horizon `T : ℝ≥0`, with **zero `HasMultiMRT` hypothesis**, and any two
-solutions agree globally via `consistent_master_fbsde_uniqueness`. -/
+solutions agree globally via `consistent_master_fbsde_uniqueness`.
+Adapted; differs from [pengwu1999] in formalization scope. -/
 @[main_result, cite pengwu1999
   "Theorem 2.6 (Unconditional characteristic FBSDE well-posedness for master equations)"
   (relation := adapted)]
@@ -94,7 +95,7 @@ theorem consistent_master_fbsde_existsUnique_multiWiener (m d : ℕ) {T : ℝ≥
 
 /-- **Unconditional multidimensional decoupled FBSDE well-posedness ([pardouxpeng1990]).**
 Discharges `HasMultiMRT` from `existsUnique_multi_decoupled_fbsde` on canonical `m`-D Wiener
-space. -/
+space. Adapted; differs from [pardouxpeng1990] in formalization scope. -/
 @[main_result, cite pardouxpeng1990 "Theorem 3.1 (Decoupled FBSDE specialization)"
   (relation := adapted)]
 theorem existsUnique_multi_decoupled_fbsde_multiWiener (m d : ℕ) {T Lx Ly Lz : ℝ≥0}
@@ -134,7 +135,7 @@ theorem existsUnique_multi_decoupled_fbsde_multiWiener (m d : ℕ) {T Lx Ly Lz :
 
 /-- **Unconditional multidimensional second-order Peng adjoint BSDE existence and uniqueness
 ([peng1990], Theorem 2).** Discharges `HasMultiMRT (d := d * d)` on canonical `m`-D Wiener
-space. -/
+space. Adapted; differs from [peng1990] in formalization scope. -/
 @[main_result, cite peng1990 "Theorem 2, Second-order adjoint BSDE (general SMP)"
   (relation := adapted)]
 theorem existsUnique_multi_second_order_adjoint_multiWiener (m d : ℕ) {T : ℝ≥0}
@@ -172,7 +173,8 @@ theorem existsUnique_multi_second_order_adjoint_multiWiener (m d : ℕ) {T : ℝ
     hbx_sm hσx_sm hHxx_sm hbx_bd hσx_bd hHxx_mem hgxx_sm hgxx_mem
 
 /-- **Unconditional symmetry of the second-order Peng adjoint BSDE ([peng1990], Theorem 2).**
-Discharges `HasMultiMRT (d := d * d)` on canonical `m`-D Wiener space. -/
+Discharges `HasMultiMRT (d := d * d)` on canonical `m`-D Wiener space.
+Adapted; differs from [peng1990] in formalization scope. -/
 @[main_result, cite peng1990 "Theorem 2, Second-order adjoint BSDE (general SMP)"
   (relation := adapted)]
 theorem multi_second_order_adjoint_symmetric_multiWiener (m d : ℕ) {T : ℝ≥0}
@@ -209,7 +211,8 @@ theorem multi_second_order_adjoint_symmetric_multiWiener (m d : ℕ) {T : ℝ≥
 
 /-! ### 3. Unconditional 1D Wiener FBSDEs and Stochastic Maximum Principle Adjoint -/
 
-/-- **Unconditional 1D decoupled Wiener FBSDE well-posedness ([yongzhou1999]).** -/
+/-- **Unconditional 1D decoupled Wiener FBSDE well-posedness ([yongzhou1999]).**
+Adapted; differs from [yongzhou1999] in formalization scope. -/
 @[main_result, cite yongzhou1999 "Chapter 7, Section 3, Decoupled FBSDE well-posedness"
   (relation := adapted)]
 theorem existsUnique_decoupled_wiener_fbsde_uncond {T Lb Lσ Lfx Lfy Lfz Lg : ℝ≥0}
@@ -247,7 +250,8 @@ theorem existsUnique_decoupled_wiener_fbsde_uncond {T Lb Lσ Lfx Lfy Lfz Lg : �
   existsUnique_decoupled_wiener_fbsde (hasMartingaleRepresentation_wiener T)
     b σ hb_meas hσ_meas hb_lip hσ_lip hb0 hσ0 f hf_meas hf_lip hf0 g hg_meas hg_lip hg0 x₀
 
-/-- **Unconditional 1D coupled Wiener FBSDE small-horizon well-posedness ([yongzhou1999]).** -/
+/-- **Unconditional 1D coupled Wiener FBSDE small-horizon well-posedness ([yongzhou1999]).**
+Adapted; differs from [yongzhou1999] in formalization scope. -/
 @[main_result, cite yongzhou1999
   "Chapter 8, Theorem 2.1, Small-horizon existence and uniqueness of coupled FBSDEs"
   (relation := adapted)]
@@ -324,7 +328,8 @@ theorem existsUnique_coupled_wiener_fbsde_small_horizon_drift_uncond
     Lbx Lby Lbz Lσx Lfx Lfy Lfz Lg
   exact ⟨T₀, hT₀, fun T hT ↦ hmain T hT (hasMartingaleRepresentation_wiener T)⟩
 
-/-- **Unconditional 1D Bismut–Peng stochastic adjoint BSDE well-posedness ([bismut1978]).** -/
+/-- **Unconditional 1D Bismut–Peng stochastic adjoint BSDE well-posedness ([bismut1978]).**
+Adapted; differs from [bismut1978] in formalization scope. -/
 @[main_result, cite bismut1978 "Section 4, Linear adjoint BSDE well-posedness"
   (relation := adapted)]
 theorem existsUnique_stochastic_adjoint_uncond {T Cb_x Cσ_x : ℝ≥0} {Cℓ_x Cg_x Cb : ℝ}

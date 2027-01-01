@@ -137,7 +137,8 @@ private lemma inner_selfAdjoint_add_sq {E : Type*} [NormedAddCommGroup E] [Inner
     inner_selfAdjoint_symm hT x y]
   ring
 
-/-- **Exact Hilbert-space completing-the-square identity for the `H∞` stage game.** -/
+/-- **Exact Hilbert-space completing-the-square identity for the `H∞` stage game.**
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 21, Discrete-time H∞ game completing-the-square"
   (relation := adapted)]
 theorem hinf_one_step_saddle_identity (G : DiscreteHInfGame H U W)
@@ -190,7 +191,8 @@ theorem hinf_one_step_saddle_identity (G : DiscreteHInfGame H U W)
 /-- **Unique Nash saddle-point property of the one-step `H∞` game Riccati step.**
 For every state `x`, `(K x, L x)` is the unique Nash saddle point of `hinfStageValue G P x`:
 - `hinfStageValue G P x (K x) w ≤ ⟪x, P_next x⟫ ≤ hinfStageValue G P x u (L x)` for all `(u, w)`,
-- strict inequality holds whenever `w ≠ L x` (resp. `u ≠ K x`). -/
+- strict inequality holds whenever `w ≠ L x` (resp. `u ≠ K x`).
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Chapter 21, One-step H∞ Nash saddle point" (relation := adapted)]
 theorem hinf_one_step_nash_saddle_point (G : DiscreteHInfGame H U W)
     {P P_next : H →L[ℝ] H} {K : H →L[ℝ] U} {L : H →L[ℝ] W}
@@ -223,7 +225,8 @@ theorem hinf_one_step_nash_saddle_point (G : DiscreteHInfGame H U W)
 
 /-- **Monotonicity of the discrete-time `H∞` game Riccati operator.**
 If `P₁ ≤ P₂` in the Loewner order (`∀ z, ⟪z, P₁ z⟫ ≤ ⟪z, P₂ z⟫`), then `P₁_next ≤ P₂_next`
-(proved in four lines from the Nash saddle-point sandwich inequality). -/
+(proved in four lines from the Nash saddle-point sandwich inequality).
+Adapted from [rantzer1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite rantzer1996 "Monotonicity of the H∞ game Riccati operator"
   (relation := adapted)]
 theorem hinf_riccati_monotone (G : DiscreteHInfGame H U W)
@@ -290,7 +293,8 @@ private theorem exists_selfAdjoint_inv_of_coercive {E : Type*}
 For any self-adjoint PSD operator `P : H →L[ℝ] H` satisfying the disturbance admissibility
 condition `D† P D + εw I ≤ γ² I` (`εw > 0`), constructs `(P_next, K, L)` satisfying
 `IsHInfRiccatiStep G P P_next K L` via Lax–Milgram on the Schur-complemented operators
-`S_w = γ² I - D† P D` and `M_u = R + B† (P + P D S_w⁻¹ D† P) B`. -/
+`S_w = γ² I - D† P D` and `M_u = R + B† (P + P D S_w⁻¹ D† P) B`.
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Theorem 21.3, Existence of discrete-time H∞ game Riccati step"
   (relation := adapted)]
 theorem hinf_riccati_exists_step_of_admissible (G : DiscreteHInfGame H U W)
@@ -455,7 +459,8 @@ theorem hinf_riccati_exists_step_of_admissible (G : DiscreteHInfGame H U W)
 Along any backward Riccati recursion `IsHInfRiccatiStep G (P k) (P (k + 1)) (K k) (L k)`:
 - Playing `u_k = K_{N-1-k} x_k` guarantees `gameCost ≤ ⟪x₀, P N x₀⟫` for every disturbance `w`;
 - Playing `w_k = L_{N-1-k} x_k` guarantees `⟪x₀, P N x₀⟫ ≤ gameCost` for every control `u`;
-- Together, `(u*, w*)` achieves the exact game value `⟪x₀, P N x₀⟫`. -/
+- Together, `(u*, w*)` achieves the exact game value `⟪x₀, P N x₀⟫`.
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Theorem 21.1, Finite-horizon H∞ dynamic-game saddle point"
   (relation := adapted)]
 theorem hinf_finite_horizon_saddle_point (G : DiscreteHInfGame H U W)
@@ -534,7 +539,8 @@ theorem hinf_finite_horizon_saddle_point (G : DiscreteHInfGame H U W)
       rw [hw0]
       linarith [htail, hstep, congrArg (fun z ↦ ⟪z, P N z⟫_ℝ) hx1]
 
-/-- **Finite-horizon closed-loop `ℓ²`-gain `≤ γ` disturbance attenuation.** -/
+/-- **Finite-horizon closed-loop `ℓ²`-gain `≤ γ` disturbance attenuation.**
+Adapted from [zhou1996]; differs from the cited statement in formalization scope. -/
 @[main_result, cite zhou1996 "Corollary 21.1, Finite-horizon disturbance attenuation ≤ γ"
   (relation := adapted)]
 theorem hinf_finite_horizon_disturbance_attenuation (G : DiscreteHInfGame H U W)
@@ -559,7 +565,8 @@ Riccati equation (GARE):
    and bounded by `⟪x₀, P x₀⟫ + γ² ∑' k, ‖w k‖²`.
 3. Under zero disturbance (`w ≡ 0`), if `αQ ‖x‖² ≤ ⟪x, Q x⟫` (`αQ > 0`) and `⟪x, P x⟫ ≤ MP ‖x‖²`
    (`0 < MP`, `αQ ≤ MP`), the closed-loop trajectory is exponentially stable:
-   `αQ * ‖x_k‖² ≤ (1 - αQ / MP) ^ k * ⟪x₀, P x₀⟫`. -/
+   `αQ * ‖x_k‖² ≤ (1 - αQ / MP) ^ k * ⟪x₀, P x₀⟫`.
+Adapted from [sontag1998]; differs from the cited statement in formalization scope. -/
 @[main_result, cite sontag1998 "Discrete-time H∞ GARE stability and L2-gain attenuation"
   (relation := adapted)]
 theorem hinf_steady_state_dissipativity_and_l2_gain (G : DiscreteHInfGame H U W)

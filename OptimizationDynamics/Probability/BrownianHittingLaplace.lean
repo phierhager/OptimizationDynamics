@@ -120,7 +120,8 @@ private lemma tendsto_stdPhiBar_atBot' : Tendsto stdPhiBar atBot (𝓝 1) := by
     (tendsto_stdPhiBar_atTop'.comp tendsto_neg_atBot_atTop)
 
 /-- **Exact derivative of `igLaplaceCDF a lam`:**
-`HasDerivAt (igLaplaceCDF a lam) (exp(-lam * t) * hitPdf a t) t` for all `lam ≥ 0, t > 0`. -/
+`HasDerivAt (igLaplaceCDF a lam) (exp(-lam * t) * hitPdf a t) t` for all `lam ≥ 0, t > 0`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 2.8 (Exact derivative of the Inverse-Gaussian Laplace antiderivative)"
   (relation := adapted)]
@@ -176,7 +177,8 @@ theorem igLaplaceCDF_hasDerivAt (a : ℝ) {lam t : ℝ} (hlam : 0 ≤ lam) (ht :
         unfold hitPdf; rw [← hcomb]; field_simp [ht.ne', hst.ne', hsp.ne']
 
 /-- **Exact Inverse-Gaussian hitting-time Laplace transform:**
-`∫ t in Ioi 0, exp(-lam * t) * hitPdf a t = exp(-a * √(2 * lam))` for ALL `a > 0, lam > 0`! -/
+`∫ t in Ioi 0, exp(-lam * t) * hitPdf a t = exp(-a * √(2 * lam))` for ALL `a > 0, lam > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 2.8 (Exact Laplace transform E[e^{-λ T_a}] = e^{-a √(2λ)})"
   (relation := adapted)]
@@ -302,7 +304,8 @@ theorem hitPdf_laplace_eq {a lam : ℝ} (ha : 0 < a) (hlam : 0 < lam) :
 /-! ### 2. Exact infinite mean hitting time (`E[T_a] = +∞`) -/
 
 /-- **Infinite mean Brownian hitting time:**
-`∫⁻ t in Ioi 0, ENNReal.ofReal (t * hitPdf a t) = ⊤` for ALL `a > 0`! -/
+`∫⁻ t in Ioi 0, ENNReal.ofReal (t * hitPdf a t) = ⊤` for ALL `a > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 2.8 (Infinite expectation E[T_a] = +∞ of Brownian hitting time)"
   (relation := adapted)]
@@ -378,7 +381,8 @@ theorem hitPdf_mean_eq_top {a : ℝ} (ha : 0 < a) :
 /-! ### 3. Exact last-zero arcsine convolution -/
 
 /-- **Exact last-zero arcsine convolution identity:**
-`∫ s in Ioo 0 t, (π * √(s * (t - s)))⁻¹ = 1` for ALL `t > 0`! -/
+`∫ s in Ioo 0 t, (π * √(s * (t - s)))⁻¹ = 1` for ALL `t > 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.9.2 (Exact last-zero arcsine convolution identity)" (relation := adapted)]
 theorem arcsine_last_zero_conv {t : ℝ} (ht : 0 < t) :
@@ -411,7 +415,8 @@ theorem arcsine_last_zero_conv {t : ℝ} (ht : 0 < t) :
 /-- **Full continuous-time Khintchine LIL upper bound (a.s. over all `ε > 0` simultaneously):**
 if `t ↦ M t ω` is monotone nondecreasing and satisfies the geometric-grid exponential-martingale
 bound along `q_k = 1 + 1 / (k + 1)`, then
-`∀ᵐ ω ∂μ, ∀ ε > 0, ∀ᶠ t in atTop, M t ω < (1 + ε) * √(2 * t * log (log t))`! -/
+`∀ᵐ ω ∂μ, ∀ ε > 0, ∀ᶠ t in atTop, M t ω < (1 + ε) * √(2 * t * log (log t))`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Theorem 2.9.23 (Continuous-time Khintchine LIL upper bound)" (relation := adapted)]
 theorem khintchine_lil_continuous_ae {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}

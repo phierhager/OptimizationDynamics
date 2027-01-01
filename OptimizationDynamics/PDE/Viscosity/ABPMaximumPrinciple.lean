@@ -165,7 +165,8 @@ private theorem symmSqrt_mul_self {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.PosSe
 /-- **Exact Matrix AM–GM Inequality:** for any `n ≥ 1`, any symmetric positive-definite matrix
 `A : Matrix (Fin n) (Fin n) ℝ`, and any symmetric positive-semidefinite matrix
 `B : Matrix (Fin n) (Fin n) ℝ`,
-`det B ≤ (trace (A * B) / n) ^ n / det A`. -/
+`det B ≤ (trace (A * B) / n) ^ n / det A`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 6, Matrix AM–GM determinant inequality" (relation := adapted)]
 theorem matrix_am_gm_det_le (hn : 0 < n) {A B : Matrix (Fin n) (Fin n) ℝ}
@@ -463,7 +464,8 @@ theorem neg_hessian_psd_on_upperContactSet {Ω : Set (Fin n → ℝ)} {u : (Fin 
 /-- **Geometric cone inclusion for ABP:**
 if `u` is continuous on compact `closure Ω`, `u ≤ s` on `frontier Ω`, `x₀ ∈ Ω`, `M := u x₀ - s > 0`,
 and `euclNorm (x - y) ≤ D` on `closure Ω` (`D > 0`), then every slope `p` with
-`euclNorm p < M / D` lies in `(fun x ↦ g x) '' upperContactSet Ω u`! -/
+`euclNorm p < M / D` lies in `(fun x ↦ g x) '' upperContactSet Ω u`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 6, Geometric cone inclusion for the ABP estimate"
   (relation := adapted)]
 theorem abp_cone_subset_grad_image {Ω : Set (Fin n → ℝ)} {u : (Fin n → ℝ) → ℝ}
@@ -501,7 +503,8 @@ theorem abp_cone_subset_grad_image {Ω : Set (Fin n → ℝ)} {u : (Fin n → �
   exact ⟨xp, ⟨hxp_Ω, p, hsup⟩, hpg.symm⟩
 
 /-- **Unconditional `ENNReal` Alexandrov–Bakelman–Pucci (ABP) Volume Estimate:**
-zero integrability, zero measurability on `A`, `f`, or `H`, and zero `hhess`. -/
+zero integrability, zero measurability on `A`, `f`, or `H`, and zero `hhess`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 6, Unconditional ENNReal Alexandrov–Bakelman–Pucci volume estimate"
   (relation := adapted)]
@@ -575,7 +578,8 @@ for ANY `n ≥ 1`, ANY bounded open domain `Ω ⊂ Fin n → ℝ` (no convexity 
 `diam(Ω̄) ≤ D`, ANY `u ∈ C²(Ω) ∩ C⁰(Ω̄)` with `u ≤ s` on `∂Ω`, ANY field of symmetric
 positive-definite coefficient matrices `A(x)` and forcing `f(x)` with
 `trace (A x * H x) ≥ f x` on `Ω` and finite `L^n` integral on `Γ⁺(u)`:
-`u x₀ ≤ s + (D / (n * ω_n^(1/n))) * (∫⁻ x in Γ⁺, ofReal ((f⁻ x)^n / det (A x))).toReal^(1/n)`. -/
+`u x₀ ≤ s + (D / (n * ω_n^(1/n))) * (∫⁻ x in Γ⁺, ofReal ((f⁻ x)^n / det (A x))).toReal^(1/n)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 6, Alexandrov–Bakelman–Pucci (ABP) maximum principle on R^n"
   (relation := adapted)]
@@ -625,7 +629,8 @@ theorem abp_maximum_principle (hn : 0 < n)
     field_simp [hD.ne', hn_pos.ne', (Real.rpow_pos_of_pos hω_pos _).ne']
   linarith [le_max_left (u x₀ - s) 0]
 
-/-- **Weak Maximum Principle Corollary** directly from `abp_maximum_principle` (`f ≥ 0`). -/
+/-- **Weak Maximum Principle Corollary** directly from `abp_maximum_principle` (`f ≥ 0`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 6, Weak maximum principle as a corollary of the ABP estimate"
   (relation := adapted)]

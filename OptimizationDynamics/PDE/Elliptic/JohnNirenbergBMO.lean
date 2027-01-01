@@ -118,7 +118,8 @@ lemma volume_dyadicParent_eq {d k : ℕ} (idx : Fin d → Fin (2 ^ (k + 1))) :
 /-- **Exact dyadic John–Nirenberg level-set decay (John–Nirenberg 1961)** for ALL `d : ℕ`,
 ALL `M_bmo > 0`, ALL `m : ℕ`, and ALL dyadic cubes `Q = dyadicCube k₀ idx₀`:
 setting `α := 2 ^ (d + 1) * M_bmo`,
-`volume {x ∈ Q | m * α < |g x - cubeAvg Q g|} ≤ ofReal ((1 / 2) ^ m) * volume Q`. -/
+`volume {x ∈ Q | m * α < |g x - cubeAvg Q g|} ≤ ofReal ((1 / 2) ^ m) * volume Q`.
+Adapted from [johnnirenberg1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := adapted)]
 theorem john_nirenberg_level_decay {d : ℕ} {M_bmo : ℝ} (hM : 0 < M_bmo)
     {g : (Fin d → ℝ) → ℝ} (hg_int : IntegrableOn g (unitCube d) volume)
@@ -480,7 +481,8 @@ theorem john_nirenberg_level_decay {d : ℕ} {M_bmo : ℝ} (hM : 0 < M_bmo)
           rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity), pow_succ]
 
 /-- **John–Nirenberg exponential tail bound** on `unitCube d` (all `d : ℕ`, all `t ≥ 0`):
-`volume {x ∈ unitCube d | t < |g x - avg g|} ≤ ofReal (2 * exp(-(log 2 / α) * t))`. -/
+`volume {x ∈ unitCube d | t < |g x - avg g|} ≤ ofReal (2 * exp(-(log 2 / α) * t))`.
+Adapted from [johnnirenberg1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := adapted)]
 theorem john_nirenberg_exp_tail {d : ℕ} {M_bmo : ℝ} (hM : 0 < M_bmo)
     {g : (Fin d → ℝ) → ℝ} (hg_int : IntegrableOn g (unitCube d) volume)
@@ -523,7 +525,8 @@ theorem john_nirenberg_exp_tail {d : ℕ} {M_bmo : ℝ} (hM : 0 < M_bmo)
 
 /-- **John–Nirenberg exponential `L¹` integrability** on `unitCube d` (all `d : ℕ`,
 all `p ∈ (0, log 2 / α)`):
-`∫⁻ x in unitCube d, exp(p |g x - avg g|) ≤ ofReal (1 + 2 (p α) / (log 2 - p α))`! -/
+`∫⁻ x in unitCube d, exp(p |g x - avg g|) ≤ ofReal (1 + 2 (p α) / (log 2 - p α))`!
+Adapted from [johnnirenberg1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := adapted)]
 theorem john_nirenberg_exp_integrable {d : ℕ} {M_bmo p : ℝ} (hM : 0 < M_bmo)
     {g : (Fin d → ℝ) → ℝ} (hg_int : IntegrableOn g (unitCube d) volume)
@@ -861,7 +864,8 @@ private lemma dyadic_bmo_of_cube_bmo {d : ℕ} (a : Fin d → ℝ) {L M_bmo : �
 
 /-- **John–Nirenberg level-set decay on arbitrary axis-parallel cubes** (John–Nirenberg 1961,
 Lemma 1): for ALL `d : ℕ`, ALL `a : Fin d → ℝ`, ALL `L > 0`, ALL `M_bmo > 0`, and ANY integrable
-`g` on `axisCube a L` with BMO bound `M_bmo` over all axis-parallel subcubes `Q ⊆ axisCube a L`. -/
+`g` on `axisCube a L` with BMO bound `M_bmo` over all axis-parallel subcubes `Q ⊆ axisCube a L`.
+Ref: [johnnirenberg1961]. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := exact)]
 theorem john_nirenberg_cube_level_decay {d : ℕ} (a : Fin d → ℝ) {L M_bmo : ℝ}
     (hL : 0 < L) (hM : 0 < M_bmo)
@@ -902,7 +906,8 @@ theorem john_nirenberg_cube_level_decay {d : ℕ} (a : Fin d → ℝ) {L M_bmo :
     _ = ENNReal.ofReal ((1 / 2 : ℝ) ^ m) * ENNReal.ofReal (L ^ d) := mul_comm _ _
 
 /-- **John–Nirenberg exponential tail bound on arbitrary axis-parallel cubes** (John–Nirenberg
-1961, Lemma 1): for ALL `d : ℕ`, `a : Fin d → ℝ`, `L > 0`, `M_bmo > 0`, and `t ≥ 0`. -/
+1961, Lemma 1): for ALL `d : ℕ`, `a : Fin d → ℝ`, `L > 0`, `M_bmo > 0`, and `t ≥ 0`.
+Ref: [johnnirenberg1961]. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := exact)]
 theorem john_nirenberg_cube_exp_tail {d : ℕ} (a : Fin d → ℝ) {L M_bmo : ℝ}
     (hL : 0 < L) (hM : 0 < M_bmo)
@@ -942,7 +947,7 @@ theorem john_nirenberg_cube_exp_tail {d : ℕ} (a : Fin d → ℝ) {L M_bmo : �
 
 /-- **John–Nirenberg exponential `L¹` integrability on arbitrary axis-parallel cubes**
 (John–Nirenberg 1961, Lemma 1): for ALL `d : ℕ`, `a : Fin d → ℝ`, `L > 0`, `M_bmo > 0`, and
-ALL `p ∈ (0, log 2 / α)`. -/
+ALL `p ∈ (0, log 2 / α)`. Ref: [johnnirenberg1961]. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := exact)]
 theorem john_nirenberg_cube_exp_integrable {d : ℕ} (a : Fin d → ℝ) {L M_bmo p : ℝ}
     (hL : 0 < L) (hM : 0 < M_bmo)
@@ -975,7 +980,8 @@ theorem john_nirenberg_cube_exp_integrable {d : ℕ} (a : Fin d → ℝ) {L M_bm
         mul_comm _ _
 
 /-- **John–Nirenberg `BMO ↪ L^q` moment bound on arbitrary axis-parallel cubes**
-(John–Nirenberg 1961, Lemma 1 corollary): for ALL `q : ℕ`, ALL `a : Fin d → ℝ`, and ALL `L > 0`. -/
+(John–Nirenberg 1961, Lemma 1 corollary): for ALL `q : ℕ`, ALL `a : Fin d → ℝ`, and ALL `L > 0`.
+Ref: [johnnirenberg1961]. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := exact)]
 theorem john_nirenberg_cube_lp_bound {d : ℕ} (a : Fin d → ℝ) {L M_bmo : ℝ}
     (hL : 0 < L) (hM : 0 < M_bmo)
@@ -1047,7 +1053,8 @@ theorem john_nirenberg_cube_lp_bound {d : ℕ} (a : Fin d → ℝ) {L M_bmo : �
 (John–Nirenberg 1961, Lemma 1 on balls `B_R(x₀)`): for ALL `d ≥ 1`, ALL centers `x₀ : Fin d → ℝ`,
 ALL radii `R > 0`, and ALL `p ∈ (0, log 2 / α)`, centered at `cubeAvg (euclBall x₀ R) g` itself,
 assuming BMO bound `M_bmo` on all axis-parallel subcubes of the circumscribing cube
-`axisCube (fun i ↦ x₀ i - R) (2 * R)`. -/
+`axisCube (fun i ↦ x₀ i - R) (2 * R)`.
+Adapted from [johnnirenberg1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite johnnirenberg1961 "Lemma 1" (relation := adapted)]
 theorem john_nirenberg_ball_exp_integrable {d : ℕ} (hd : 0 < d) (x₀ : Fin d → ℝ)
     {R M_bmo p : ℝ} (hR : 0 < R) (hM : 0 < M_bmo)
@@ -1202,7 +1209,8 @@ section GiaquintaAndSmallP0
 /-- **Giaquinta iteration lemma (Giaquinta 1983, Lemma 3.1 / Giusti, Lemma 6.1)**:
 for ANY `0 ≤ θ < 1`, `0 < γ`, `0 ≤ A`, `0 ≤ B`, `r₀ ≤ R₀`, and any bounded nonnegative
 `φ : ℝ → ℝ` on `[r₀, R₀]` satisfying `φ r ≤ θ * φ s + A * (s - r)^(-γ) + B` (`r₀ ≤ r < s ≤ R₀`),
-gives `φ r ≤ ((θ + 1) / (1 - θ)) * (1 - ((θ + 1) / 2)^(γ⁻¹))^(-γ) * (A * (R₀ - r)^(-γ) + B)`. -/
+gives `φ r ≤ ((θ + 1) / (1 - θ)) * (1 - ((θ + 1) / 2)^(γ⁻¹))^(-γ) * (A * (R₀ - r)^(-γ) + B)`.
+Ref: [giaquinta1983]. -/
 @[main_result, cite giaquinta1983 "Chapter V, Lemma 3.1" (relation := exact)]
 theorem giaquinta_iteration_lemma {θ γ A B r₀ R₀ : ℝ} {φ : ℝ → ℝ}
     (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (hγ : 0 < γ) (hA : 0 ≤ A) (hB : 0 ≤ B)
@@ -1307,7 +1315,8 @@ theorem giaquinta_iteration_lemma {θ γ A B r₀ R₀ : ℝ} {φ : ℝ → ℝ}
 
 /-- **De Giorgi–Nash–Moser `L^{p₀} → L^∞` local boundedness for ALL `p₀ > 0`**
 (Gilbarg–Trudinger Theorem 8.17 — extending `DeGiorgiMoserIteration.moser_local_boundedness_ball`
-to ALL `p₀ ∈ (0, 2]` via `giaquinta_iteration_lemma` + weighted AM–GM)! -/
+to ALL `p₀ ∈ (0, 2]` via `giaquinta_iteration_lemma` + weighted AM–GM)!
+Adapted from [gilbargtrudinger2001]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gilbargtrudinger2001 "Theorem 8.17" (relation := adapted)]
 theorem moser_sup_bound_small_p0 {n : ℕ}
     {A : (Fin (n + 3) → ℝ) → Matrix (Fin (n + 3)) (Fin (n + 3)) ℝ}
@@ -1661,7 +1670,8 @@ for ALL `d = n + 3 ≥ 3`, measurable discontinuous non-symmetric uniformly elli
 strictly positive `C¹` weak solution `u` of `-div(A ∇u) = 0` on `ℝ^d`:
 fuses `log_supersol_bmo_l2_box` + Cauchy–Schwarz + `john_nirenberg_exp_integrable` +
 `moser_sup_bound_small_p0` + `moser_inf_bound_ball` + `exp_bmo_crossover` to eliminate `hbmo`
-COMPLETELY! -/
+COMPLETELY!
+Adapted from [gilbargtrudinger2001]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gilbargtrudinger2001 "Theorem 8.20" (relation := adapted)]
 theorem moser_full_harnack_zero_hbmo {n : ℕ}
     {A : (Fin (n + 3) → ℝ) → Matrix (Fin (n + 3)) (Fin (n + 3)) ℝ}
@@ -2059,7 +2069,8 @@ def moserZeroHBMOHarnackConst (d : ℕ) (lam Lam : ℝ) : ℝ :=
 /-- **Zero-`hbmo` full Moser Harnack inequality on ANY ball `euclBall x₀ R` (`d = n + 3 ≥ 3`)**
 (Gilbarg–Trudinger Theorem 8.20): obtained from `moser_full_harnack_zero_hbmo` by affine rescaling
 `z ↦ x₀ + (4 * R) • (z - (1/2, …, 1/2))`, with constant `moserZeroHBMOHarnackConst (n + 3) lam Lam`
-completely independent of `x₀`, `R`, and `u`. -/
+completely independent of `x₀`, `R`, and `u`.
+Adapted from [gilbargtrudinger2001]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gilbargtrudinger2001 "Theorem 8.20" (relation := adapted)]
 theorem moser_full_harnack_zero_hbmo_ball_d3 {n : ℕ}
     {A : (Fin (n + 3) → ℝ) → Matrix (Fin (n + 3)) (Fin (n + 3)) ℝ}
@@ -2166,7 +2177,8 @@ theorem moser_full_harnack_zero_hbmo_ball_d3 {n : ℕ}
 
 /-- **Zero-`hbmo` full Moser Harnack inequality in dimension `d = 2`** (Moser 1961, Theorem 1;
 Gilbarg–Trudinger Theorem 8.20): proved by lifting `(A, u)` with a dummy third variable to
-`d = 3` and applying `moser_full_harnack_zero_hbmo_ball_d3`. -/
+`d = 3` and applying `moser_full_harnack_zero_hbmo_ball_d3`.
+Adapted from [moser1961]; differs from the cited statement in formalization scope. -/
 @[main_result, cite moser1961 "Theorem 1" (relation := adapted)]
 theorem moser_full_harnack_zero_hbmo_ball_d2
     {A : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ}
@@ -2384,7 +2396,8 @@ theorem moser_full_harnack_zero_hbmo_ball_d2
 
 /-- **Zero-`hbmo` full Moser Harnack inequality on ANY ball `euclBall x₀ R` for ALL `d ≥ 2`**
 (Gilbarg–Trudinger Theorem 8.20; Moser 1961, Theorem 1): unifies `d = 2` and `d ≥ 3` with a single
-explicit constant depending only on `(d, lam, Lam)`. -/
+explicit constant depending only on `(d, lam, Lam)`.
+Adapted from [gilbargtrudinger2001]; differs from the cited statement in formalization scope. -/
 @[main_result, cite gilbargtrudinger2001 "Theorem 8.20" (relation := adapted)]
 theorem moser_full_harnack_zero_hbmo_any_ball {d : ℕ} (hd : 2 ≤ d)
     {A : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ}

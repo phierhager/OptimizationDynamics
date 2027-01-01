@@ -77,7 +77,8 @@ def carlemanBulkCoeff (s φx φxx φxxxx φtx φtt : ℝ) : ℝ :=
   4 * s ^ 3 * φx ^ 2 * φxx - 4 * s ^ 2 * φx * φtx + s * φtt - s * φxxxx
 
 /-- **Exact Carleman conjugation identity** for `v = exp(s φ) u`:
-`exp(s φ) (u_t + u_xx) = P_s v + P_a v` identically for all `s ∈ ℝ`. -/
+`exp(s φ) (u_t + u_xx) = P_s v + P_a v` identically for all `s ∈ ℝ`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem carleman1D_conjugation_eq (s φ φt φx φxx u ut ux uxx : ℝ) :
     let e := Real.exp (s * φ)
@@ -93,7 +94,8 @@ theorem carleman1D_conjugation_eq (s φ φt φx φxx u ut ux uxx : ℝ) :
 
 /-- **Exact pointwise parabolic Carleman commutator identity**:
 for all real values representing `v, φ` and their partial derivatives (with `φ_tx = φ_xt`),
-`2 (P_s v)(P_a v) = ∂_t F_t + ∂_x F_x + 4 s φ_xx v_x² + carlemanBulkCoeff · v²`. -/
+`2 (P_s v)(P_a v) = ∂_t F_t + ∂_x F_x + 4 s φ_xx v_x² + carlemanBulkCoeff · v²`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem carleman1D_pointwise_commutator
     (s φt φx φxx φxxx φxxxx φtx φtt v vt vx vxx vtx : ℝ) :
@@ -167,7 +169,8 @@ section IntegratedAndExpWeight
 /-- **Integrated 1D parabolic Carleman estimate** on `[0, T] × [0, 1]`:
 if the temporal and spatial divergence integrals vanish (e.g., `v, v_x, v_t` vanish on the
 parabolic boundary and at `t = 0, T`), then
-`∫₀ᵀ ∫₀¹ (4 s φ_xx v_x² + carlemanBulkCoeff · v²) dx dt ≤ ∫₀ᵀ ∫₀¹ (P_s v + P_a v)² dx dt`. -/
+`∫₀ᵀ ∫₀¹ (4 s φ_xx v_x² + carlemanBulkCoeff · v²) dx dt ≤ ∫₀ᵀ ∫₀¹ (P_s v + P_a v)² dx dt`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem carleman1D_integrated_estimate {T s : ℝ} (hT : 0 ≤ T)
     {φt φx φxx φxxx φxxxx φtx φtt v vt vx vxx vtx : ℝ → ℝ → ℝ}
@@ -295,7 +298,8 @@ theorem carleman1D_integrated_estimate {T s : ℝ} (hT : 0 ≤ T)
 
 /-- **Explicit Fursikov–Imanuvilov positivity for `φ(x) = exp(λ x)`**:
 for all `λ > 0`, `s ≥ 1`, and `x ≥ 0`, the zero-order Carleman bulk coefficient satisfies
-`3 s³ λ⁴ exp(3 λ x) ≤ carlemanBulkCoeff s (λ e^{λx}) (λ² e^{λx}) (λ⁴ e^{λx}) 0 0`. -/
+`3 s³ λ⁴ exp(3 λ x) ≤ carlemanBulkCoeff s (λ e^{λx}) (λ² e^{λx}) (λ⁴ e^{λx}) 0 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem carleman1D_exp_weight_positivity {lam s x : ℝ}
     (hlam : 0 < lam) (hs : 1 ≤ s) (hx : 0 ≤ x) :
@@ -324,7 +328,8 @@ theorem carleman1D_exp_weight_positivity {lam s x : ℝ}
 
 /-- **Unique continuation from the 1D Carleman bulk lower bound**:
 if `v ∈ C([0, 1])` satisfies `∫₀ᵀ ∫₀¹ (3 s³ λ⁴ exp(3 λ x)) v(t, x)² dx dt ≤ 0`
-with `λ > 0`, `s ≥ 1`, then `v(t, x) = 0` for all `t ∈ [0, T]` and `x ∈ [0, 1]`. -/
+with `λ > 0`, `s ≥ 1`, then `v(t, x) = 0` for all `t ∈ [0, T]` and `x ∈ [0, 1]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 7" (relation := adapted)]
 theorem carleman1D_unique_continuation_zero {T lam s : ℝ}
     (hT : 0 < T) (hlam : 0 < lam) (hs : 0 < s)

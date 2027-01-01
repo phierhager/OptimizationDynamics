@@ -14,7 +14,7 @@ import Mathlib.Topology.Compactness.Compact
 # General Parabolic Crandall–Ishii Theorem & Comparison Principle (CIL §8, Theorems 8.2 & 8.3)
 
 This module closes the **parabolic twin half of `depth_audit.md` Rank #1** by lifting
-`GeneralCrandallIshii.crandall_ishii_theorem_general` from `Fin (n + 1) → ℝ` directly to
+`GeneralCrandallIshii.crandall_ishii_general` from `Fin (n + 1) → ℝ` directly to
 space-time `ℝ × (Fin n → ℝ)`, eliminating **both `hCI` and `C^{1,1}` (and semiconvexity, and
 strict properness `γ > 0`!)** from `SecondOrderParabolic.parabolic_comparison_principle`:
 
@@ -306,7 +306,8 @@ symmetric spatial matrices `X, Y : Matrix (Fin n) (Fin n) ℝ` such that:
 3. **`(fromBlocks (α' • 1) (-(α' • 1)) (-(α' • 1)) (α' • 1) -
      fromBlocks X 0 0 (-Y)).PosSemidef`**,
 4. **`(X + (1 / δ + 2 * α) • 1).PosSemidef ∧ ((1 / δ + 2 * α) • 1 - Y).PosSemidef`**,
-5. **`(Y - X).PosSemidef`**. -/
+5. **`(Y - X).PosSemidef`**.
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 8.3, Parabolic Crandall–Ishii lemma for bounded u.s.c./l.s.c. functions"
   (relation := adapted)]
@@ -348,7 +349,7 @@ theorem parabolic_crandall_ishii_general {M α δ : ℝ}
     rw [hzw, h0]
     simpa [U, V, packTX, Fin.tail_cons] using hmax (z 0) (w 0) (Fin.tail z) (Fin.tail w)
   obtain ⟨H₁, H₂, hU, hV, hblk, hH₁_lb, hH₂_ub, hH₁₂⟩ :=
-    crandall_ishii_theorem_general (M := M) (α := α) (δ := δ)
+    crandall_ishii_general (M := M) (α := α) (δ := δ)
       hM hα hδ (fun z ↦ hu_bd (z 0) (Fin.tail z)) (fun w ↦ hv_bd (w 0) (Fin.tail w))
       (hu_usc.comp hpack_c) (hv_lsc.comp hpack_c) hmaxUV
   have hp_eq : α • (packTX t₀ x₀ - packTX s₀ y₀) = packTX a p := by
@@ -421,7 +422,8 @@ theorem parabolic_crandall_ishii_general {M α δ : ℝ}
     hblk_sp, hX_lb, hY_ub, hYX⟩
 
 /-- **Unconditional Parabolic Comparison Principle (Crandall–Ishii–Lions 1992, Theorem 8.2):**
-NO `hCI`, NO `C^{1,1}`, NO semiconvexity, and NO strict properness (`γ > 0`)! -/
+NO `hCI`, NO `C^{1,1}`, NO semiconvexity, and NO strict properness (`γ > 0`)!
+Adapted from [crandallishii1992]; differs from the cited statement in formalization scope. -/
 @[main_result, cite crandallishii1992
   "Theorem 8.2, Unconditional parabolic comparison principle for u.s.c./l.s.c. solutions"
   (relation := adapted)]

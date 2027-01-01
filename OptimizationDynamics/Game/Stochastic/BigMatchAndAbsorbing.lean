@@ -64,8 +64,11 @@ namespace OptimizationDynamics.Game.BigMatch
 with probability `absorb a b ∈ [0, 1]` into a constant payoff `absVal a b` forever, and otherwise
 continues in the single non-absorbing state. -/
 structure AbsorbingGame (A B : Type*) where
+  /-- Stage payoff function. -/
   payoff : A → B → ℝ
+  /-- Absorption probability matrix. -/
   absorb : A → B → ℝ
+  /-- Payoff received upon absorption. -/
   absVal : A → B → ℝ
   absorb_nonneg : ∀ a b, 0 ≤ absorb a b
   absorb_le_one : ∀ a b, absorb a b ≤ 1

@@ -52,7 +52,8 @@ namespace OptimizationDynamics.Probability.LevyKhintchine
 
 /-! ### 1. Compensated jump integrand bounds & integrability -/
 
-/-- Exact chord bound on the unit circle: `‖exp(i θ) - 1‖ ≤ min 2 |θ|` for all `θ : ℝ`. -/
+/-- Exact chord bound on the unit circle: `‖exp(i θ) - 1‖ ≤ min 2 |θ|` for all `θ : ℝ`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 15 (Unit-circle chord bound for Lévy–Khintchine integrands)" (relation := adapted)]
 theorem norm_exp_I_sub_one_le (θ : ℝ) :
@@ -77,7 +78,8 @@ theorem norm_exp_I_sub_one_le (θ : ℝ) :
     simpa [Real.norm_eq_abs] using hmv
 
 /-- Exact quadratic bound on the compensated exponential:
-`‖exp(i θ) - 1 - i θ‖ ≤ ½ θ²` for all `θ : ℝ`. -/
+`‖exp(i θ) - 1 - i θ‖ ≤ ½ θ²` for all `θ : ℝ`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 15 (Quadratic bound ‖e^{iθ} - 1 - iθ‖ ≤ θ²/2)" (relation := adapted)]
 theorem norm_exp_I_sub_one_sub_I_le (θ : ℝ) :
@@ -184,7 +186,8 @@ theorem lkIntegrand_re_nonpos (u x : ℝ) : (lkIntegrand u x).re ≤ 0 := by
   rw [Complex.sub_re, Complex.sub_re, hre_exp, hre_lin, sub_zero, Complex.one_re]
   linarith [Real.cos_le_one (u * x)]
 
-/-- **Exact dissipativity:** `Re(lkExponent b σ ν u) ≤ 0` for all `(b, σ, ν, u)`. -/
+/-- **Exact dissipativity:** `Re(lkExponent b σ ν u) ≤ 0` for all `(b, σ, ν, u)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Theorem 15.12 (Dissipativity Re ψ(u) ≤ 0 of Lévy–Khintchine exponents)" (relation := adapted)]
 theorem lkExponent_re_nonpos (b σ : ℝ) {ν : Measure ℝ}
@@ -212,7 +215,8 @@ theorem lkCharFun_norm_le_one_and_ne_zero (b σ : ℝ) {ν : Measure ℝ}
   exact Real.exp_le_one_iff.mpr (mul_nonpos_of_nonneg_of_nonpos ht (lkExponent_re_nonpos b σ hν u))
 
 /-- **Exact infinite-divisibility convolution semigroup** `φ_t(u) = exp(t ψ(u))`:
-`φ_0 = 1`, `φ_{s+t} = φ_s φ_t`, and `φ_t = (φ_{t / n})^n` for every `n ≥ 1`. -/
+`φ_0 = 1`, `φ_{s+t} = φ_s φ_t`, and `φ_t = (φ_{t / n})^n` for every `n ≥ 1`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Theorem 15.12 (Infinite-divisibility convolution semigroup of Lévy–Khintchine)"
   (relation := adapted)]
@@ -255,7 +259,8 @@ def stableExponent (α γ u : ℝ) : ℂ := -((γ * |u| ^ α : ℝ) : ℂ)
 
 /-- **Exact `α`-stable self-similarity scaling:**
 for every `α > 0`, `γ : ℝ`, `t > 0`, and `u ∈ ℝ`:
-`t * stableExponent α γ u = stableExponent α γ (t^{1/α} * u)`. -/
+`t * stableExponent α γ u = stableExponent α γ (t^{1/α} * u)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 15 (Self-similarity scaling t ψ_α(u) = ψ_α(t^{1/α} u) of symmetric α-stable laws)"
   (relation := adapted)]
@@ -279,7 +284,8 @@ theorem cauchy_exponent_scaling (γ c u : ℝ) :
 
 /-- **Counterexample 1 — `Bern(1/2)` is NOT infinitely divisible:**
 its characteristic function vanishes at `u = π` (`(1 + e^{i π}) / 2 = 0`), whereas no
-exponential `exp(ψ(u))` can ever vanish. -/
+exponential `exp(ψ(u))` can ever vanish.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 15 (Bernoulli(1/2) is not infinitely divisible)" (relation := adapted)]
 theorem bernoulli_half_not_id :
@@ -293,7 +299,8 @@ theorem bernoulli_half_not_id :
   exact Complex.exp_ne_zero (ψ Real.pi) h.symm
 
 /-- **Counterexample 2 — `Uniform[-1, 1]` is NOT infinitely divisible:**
-its characteristic function `sin(u) / u` vanishes at `u = π`, whereas `exp(ψ(π)) ≠ 0`. -/
+its characteristic function `sin(u) / u` vanishes at `u = π`, whereas `exp(ψ(π)) ≠ 0`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 15 (Uniform[-1, 1] is not infinitely divisible)" (relation := adapted)]
 theorem uniform_symm_not_id :

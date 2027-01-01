@@ -449,7 +449,7 @@ private lemma exists_convergent_subseq_of_equicoercive
 
 /-- **Convergence of global infima under Γ-convergence and equicoercivity** ([dalmaso1993],
 Theorem 7.8). Works for all `EReal` values including `⊥` and `⊤`. -/
-@[main_result, cite dalmaso1993 "Theorem 7.8 (convergence of infima)"]
+@[main_result, cite dalmaso1993 "Theorem 7.8 (convergence of infima)", nolint unusedArguments]
 theorem gamma_convergence_inf_tendsto [Nonempty X]
     {F : ℕ → X → EReal} {F₀ : X → EReal}
     (hF : SeqGammaConverges F F₀) (hco : IsEquicoercive F) :

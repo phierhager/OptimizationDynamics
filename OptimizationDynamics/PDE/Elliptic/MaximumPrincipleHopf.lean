@@ -56,7 +56,8 @@ section WeakMaxPrinciple
 /-- **1D strict elliptic weak maximum principle**:
 if `u` is continuous on `[α, β]`, twice differentiable on `(α, β)`, `a > 0`, `c ≥ 0`, and
 `-a(x) u''(x) + b(x) u'(x) + c(x) u(x) < 0` on `(α, β)`, then
-`∀ x ∈ [α, β], u x ≤ max 0 (max (u α) (u β))`. -/
+`∀ x ∈ [α, β], u x ≤ max 0 (max (u α) (u β))`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.1" (relation := adapted)]
 theorem elliptic_wmp_1d_strict {α β : ℝ} (hαβ : α ≤ β)
     {u a b c : ℝ → ℝ}
@@ -125,7 +126,8 @@ theorem elliptic_wmp_1d_strict {α β : ℝ} (hαβ : α ≤ β)
 
 /-- **1D elliptic weak maximum principle (`L u ≤ 0`)** via exponential barrier `ε exp(γ x)`:
 if `a(x) ≥ a_min > 0`, `|b(x)| ≤ B`, `c(x) ≥ 0`, and `L u ≤ 0` on `(α, β)`, then
-`∀ x ∈ [α, β], u x ≤ max 0 (max (u α) (u β))`. -/
+`∀ x ∈ [α, β], u x ≤ max 0 (max (u α) (u β))`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.1" (relation := adapted)]
 theorem elliptic_wmp_1d {α β a_min B : ℝ} (hαβ : α ≤ β) (ha_min : 0 < a_min) (hB : 0 ≤ B)
     {u a b c : ℝ → ℝ}
@@ -226,7 +228,8 @@ for the annular barrier `v(x) = exp(-α ‖x - y‖²) - exp(-α R²)` on `{ r �
 (`0 < r < R`), uniform ellipticity `∑ a_{ij} ξ_i ξ_j ≥ λ ‖ξ‖²`, trace upper bound `Λ_tr`,
 drift bound `|b · ξ| ≤ B R`, and `0 ≤ c ≤ C₀`, choosing
 `α := (Λ_tr + B * R + C₀ + 1) / (λ * r²) + 1` gives strict subsolution inequality
-`L v(x) < 0` AND strict outward normal derivative `∇v(x₀) · ν = -2 α R exp(-α R²) < 0`. -/
+`L v(x) < 0` AND strict outward normal derivative `∇v(x₀) · ν = -2 α R exp(-α R²) < 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.2" (relation := adapted)]
 theorem hopf_radial_barrier_elliptic {lam r R Λ_tr B C₀ quad ξsq trA bdot c : ℝ}
     (hlam : 0 < lam) (hr : 0 < r) (hrR : r < R)
@@ -294,7 +297,8 @@ theorem hopf_radial_barrier_elliptic {lam r R Λ_tr B C₀ quad ξsq trA bdot c 
 /-- **Hopf's Boundary Point Lemma (1D)**:
 if `u` is continuous on `[y + r, y + R]`, `u(x) < u(y + R)` on `[y + r, y + R)`,
 `u` satisfies `L u ≤ 0` with `a ≥ a_min > 0`, `|b| ≤ B`, `c ≥ 0`, then at the boundary
-point `x₀ = y + R`, the outward derivative is strictly positive: `deriv u x₀ > 0`! -/
+point `x₀ = y + R`, the outward derivative is strictly positive: `deriv u x₀ > 0`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.2" (relation := adapted)]
 theorem hopf_boundary_point_1d {y r R a_min B : ℝ}
     (hr : 0 < r) (hrR : r < R) (ha_min : 0 < a_min) (hB : 0 ≤ B)
@@ -473,7 +477,8 @@ section HarnackAndCounterexamples
 
 /-- **Sharp 1D Harnack inequality for nonnegative harmonic functions** (`-u'' = 0` on `[α, β]`):
 on any compact subinterval `[c, d] ⊂ (α, β)`:
-`u x ≤ max ((β - c) / (β - d)) ((d - α) / (c - α)) * u y` for all `x, y ∈ [c, d]`. -/
+`u x ≤ max ((β - c) / (β - d)) ((d - α) / (c - α)) * u y` for all `x, y ∈ [c, d]`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.3" (relation := adapted)]
 theorem harnack_1d_harmonic {α β c d : ℝ}
     (hαc : α < c) (hcd : c ≤ d) (hdβ : d < β)
@@ -527,7 +532,8 @@ lemma poisson_kernel_bounds {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (θ : ℝ) :
 
 /-- **2D Poisson-kernel Harnack inequality on the unit disk**:
 for any continuous nonnegative boundary data `g` and `r ∈ [0, 1)`,
-`((1 - r) / (1 + r)) * u₀ ≤ u(r, φ) ≤ ((1 + r) / (1 - r)) * u₀`. -/
+`((1 - r) / (1 + r)) * u₀ ≤ u(r, φ) ≤ ((1 + r) / (1 - r)) * u₀`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 2.2" (relation := adapted)]
 theorem harnack_2d_poisson_kernel {r φ : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
     {g : ℝ → ℝ} (hg_c : Continuous g) (hg_nn : ∀ θ, 0 ≤ g θ) :
@@ -571,7 +577,8 @@ theorem harnack_2d_poisson_kernel {r φ : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
     nlinarith
 
 /-- **Counterexample to WMP for negative zero-order term** (`c = -π² < 0`):
-`u(x) = sin(π x)` satisfies `-u'' - π² u = 0`, `u(0) = u(1) = 0`, yet `u(1/2) = 1 > 0`. -/
+`u(x) = sin(π x)` satisfies `-u'' - π² u = 0`, `u(0) = u(1) = 0`, yet `u(1/2) = 1 > 0`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.1" (relation := adapted)]
 theorem wmp_counterexample_neg_c :
     let u : ℝ → ℝ := fun x ↦ Real.sin (Real.pi * x)
@@ -595,7 +602,8 @@ theorem wmp_counterexample_neg_c :
 
 /-- **Counterexample to Hopf's lemma at a re-entrant corner** (interior sphere condition fails):
 the harmonic function `u(x, y) = x² - y²` satisfies `Δu = 0` everywhere, `u(x, y) > 0 = u(0, 0)`
-on the open wedge `{ (x, y) | |y| < x }`, yet `∇u(0, 0) = (0, 0)`. -/
+on the open wedge `{ (x, y) | |y| < x }`, yet `∇u(0, 0) = (0, 0)`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.2" (relation := adapted)]
 theorem hopf_counterexample_reentrant_corner :
     let u : ℝ × ℝ → ℝ := fun p ↦ p.1 ^ 2 - p.2 ^ 2

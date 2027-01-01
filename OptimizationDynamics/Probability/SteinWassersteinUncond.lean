@@ -411,7 +411,8 @@ theorem steinR_diff_le {h : ℝ → ℝ} (hlip : ∀ u v, |h u - h v| ≤ |u - v
 /-! ### 3. Unconditional uniform bound `|f_h'(w)| ≤ 4` for ALL `1`-Lipschitz `h` -/
 
 /-- **Unconditional Stein derivative representation & uniform bound `|f_h'(w)| ≤ 4`**
-for **EVERY** `1`-Lipschitz function `h : ℝ → ℝ` (including non-smooth `|x|` and `max 0 x`!). -/
+for **EVERY** `1`-Lipschitz function `h : ℝ → ℝ` (including non-smooth `|x|` and `max 0 x`!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chen–Goldstein–Shao Lemma 2.4: unconditional uniform bound |f_h'(w)| ≤ 4"
   (relation := adapted)]
@@ -560,7 +561,8 @@ theorem steinSol_deriv_abs_le_four {h : ℝ → ℝ}
 
 /-- **Unconditional Stein Wasserstein-1 CLT bound** (discharging `h_cont`, `h_eq`, `hf_deriv`
 directly from `SteinCLT.steinSol_hasDerivAt`, with global Lipschitz constant `K` on `f_h'`!):
-`|E[h(W)] - E[h(Z)]| ≤ 2 * K * ∑_i E[|X_i|³]` for ALL `1`-Lipschitz `h : ℝ → ℝ`! -/
+`|E[h(W)] - E[h(Z)]| ≤ 2 * K * ∑_i E[|X_i|³]` for ALL `1`-Lipschitz `h : ℝ → ℝ`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Stein Wasserstein-1 CLT bound discharging Stein equation and differentiability"
   (relation := adapted)]
@@ -721,7 +723,8 @@ theorem taylor_rem_le_half_lip_sq {f f' : ℝ → ℝ} {K : ℝ} (hK : 0 ≤ K)
 for **ANY** mutually independent centered random variables `X : Fin n → Ω → ℝ` with
 `∑_i E[X_i²] = 1` and `∀ i, E[|X_i|³] < ∞`, and **ANY** bounded `1`-Lipschitz `h : ℝ → ℝ`
 whose Stein derivative `f_h'` is globally `K`-Lipschitz:
-**`|E[h(∑_i X_i)] - E[h(Z)]| ≤ (3 / 2) * K * ∑_i E[|X_i|³]`!** -/
+**`|E[h(∑_i X_i)] - E[h(Z)]| ≤ (3 / 2) * K * ∑_i E[|X_i|³]`!**
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Stein Wasserstein-1 CLT bound with unconditional leave-one-out identity (constant 3K/2)"
   (relation := adapted)]

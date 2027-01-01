@@ -58,7 +58,8 @@ namespace OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityComplete
 section CompleteSchrodinger
 
 /-- **Exact pointwise mass and energy invariance for any Schrödinger Dirichlet eigenmode**
-`p(t, x) = cos(λ t) φ(x)`, `q(t, x) = -sin(λ t) φ(x)` (all `d : ℕ`, all `λ, t : ℝ`). -/
+`p(t, x) = cos(λ t) φ(x)`, `q(t, x) = -sin(λ t) φ(x)` (all `d : ℕ`, all `λ, t : ℝ`).
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 7.2" (relation := adapted)]
 theorem schrodinger_eigenmode_conservation {d : ℕ} (lam t : ℝ) (phi : ℝ) (dphi : Fin d → ℝ) :
     let p := Real.cos (lam * t) * phi
@@ -77,7 +78,8 @@ theorem schrodinger_eigenmode_conservation {d : ℕ} (lam t : ℝ) (phi : ℝ) (
 
 /-- **Monolithic end-to-end `C²` `d`-D Machtyngier Schrödinger boundary observability**
 on ANY coordinate box `Q = Π_i (a_i, b_i] ⊂ ℝ^{n+1}` (`d = n + 1 ≥ 1`):
-discharges `hM_cons`, `hE_cons`, `hmorawetz`, `hX0`, and `hXT` automatically! -/
+discharges `hM_cons`, `hE_cons`, `hmorawetz`, `hX0`, and `hXT` automatically!
+Adapted from [brezis2011]; differs from the cited statement in formalization scope. -/
 @[main_result, cite brezis2011 "Chapter 10" (relation := adapted)]
 theorem schrodinger_observability_box_complete {n : ℕ} {a b x₀ : Fin (n + 1) → ℝ} {T R : ℝ}
     (hab : ∀ i : Fin (n + 1), a i ≤ b i) (hT : 0 ≤ T) (hR : 0 < R)

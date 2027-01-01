@@ -97,7 +97,8 @@ lemma torusCubeFDeriv_opNorm_le (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
 
 /-- **Exact 2nd Fréchet derivative of `y ↦ y³` from `H²(𝕋^d)` to `L²(𝕋^d)` (`d ≤ 3`)**:
 `HasFDerivAt (torusCubeFDeriv d hd) (torusCubeFDeriv2 d hd y) y` with exact operator-norm
-remainder `≤ 3 * ‖torusH2ToL1 d hd‖³ * ‖h‖²`. -/
+remainder `≤ 3 * ‖torusH2ToL1 d hd‖³ * ‖h‖²`.
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem hasFDerivAt_torusCubeFDeriv (d : ℕ) (hd : d ≤ 3) (y : TorusHs d 2) :
     HasFDerivAt (torusCubeFDeriv d hd) (torusCubeFDeriv2 d hd y) y := by
@@ -173,7 +174,8 @@ section NeumannInvertibilityAndAdjoint
 /-- **Unconditional Neumann-series invertibility of `L_y = (-Δ + c₀) + 3 y²`** on `𝕋^d` (`d ≤ 3`):
 whenever `3 * ‖torusH2ToL1 d hd‖³ * ‖y‖² < min c₀ 1`, there exists a bounded linear isomorphism
 `L_isom : H²(𝕋^d) ≃L[ℝ] L²(𝕋^d)` matching
-`torusEllipticOp d (fun _ ↦ 1) c₀ 0 + torusCubeFDeriv d hd y`. -/
+`torusEllipticOp d (fun _ ↦ 1) c₀ 0 + torusCubeFDeriv d hd y`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Chapter 6" (relation := adapted)]
 theorem torus_cubic_linearized_isom (d : ℕ) (hd : d ≤ 3) {c₀ : ℝ} (hc₀ : 0 < c₀)
     (y : TorusHs d 2)
@@ -282,7 +284,8 @@ theorem torus_cubic_reduced_gradient_nhds (d : ℕ) (hd : d ≤ 3) {c₀ α : �
 `𝕋^d` (`d ≤ 3`)**:
 for `J(u) = ½ ‖ι (S u) - y_d‖² + (α / 2) ‖u‖²` with `ι = torusEmbed d (by norm_num : (0 : ℝ) ≤ 2)`,
 the unique adjoint state `p := (ι ∘ L_isom⁻¹)† (ι (S u₀) - y_d) ∈ L²(𝕋^d)` satisfies
-`HasFDerivAt J (innerSL ℝ (p + α • u₀)) u₀`! -/
+`HasFDerivAt J (innerSL ℝ (p + α • u₀)) u₀`!
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_cubic_reduced_gradient (d : ℕ) (hd : d ≤ 3) {c₀ α : ℝ}
     {S : TorusHs d 0 → TorusHs d 2} {u₀ y_d : TorusHs d 0}
@@ -302,7 +305,8 @@ theorem torus_cubic_reduced_gradient (d : ℕ) (hd : d ≤ 3) {c₀ α : ℝ}
   torus_cubic_reduced_gradient_nhds d hd L_isom hL_eq (Eventually.of_forall hpde) hKS hS_lip
 
 /-- **Unconditional control-to-state existence, uniqueness, and Fréchet differentiability for
-`(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**: zero assumed `S`, `L_isom`, `hpde`, or `hS_lip`! -/
+`(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**: zero assumed `S`, `L_isom`, `hpde`, or `hS_lip`!
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_cubic_state_hasFDerivAt_uncond (d : ℕ) (hd : d ≤ 3) {c₀ R : ℝ}
     (hc₀ : 0 < c₀) (hR : 0 < R)
@@ -347,7 +351,8 @@ theorem torus_cubic_state_hasFDerivAt_uncond (d : ℕ) (hd : d ≤ 3) {c₀ R : 
 
 /-- **Unconditional existence & uniqueness of state, weak adjoint state, and reduced gradient
 for cubic elliptic tracking control `(-Δ + c₀) y + y³ = u` on `𝕋^d` (`d ≤ 3`)**:
-zero assumed `S`, `L_isom`, `hpde`, or `hS_lip`! -/
+zero assumed `S`, `L_isom`, `hpde`, or `hS_lip`!
+Adapted from [troltzsch2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem torus_cubic_reduced_gradient_uncond (d : ℕ) (hd : d ≤ 3) {c₀ R α : ℝ}
     (hc₀ : 0 < c₀) (hR : 0 < R)

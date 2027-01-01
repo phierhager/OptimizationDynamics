@@ -51,7 +51,8 @@ namespace OptimizationDynamics.Probability.SteinBerryEsseen
 /-- **Stein Wasserstein-1 CLT bound** (reusing `SteinCLT.stein_clt_bound` and
 `SteinCLT.steinSol_hasDerivAt`): for any `1`-Lipschitz test `h` whose Stein solution `f_h`
 has `2`-Lipschitz derivative,
-`|E[h(W)] - E[h(Z)]| ≤ 4 * ∑_{i : Fin n} E[|X_i|³]`. -/
+`|E[h(W)] - E[h(Z)]| ≤ 4 * ∑_{i : Fin n} E[|X_i|³]`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Stein Wasserstein-1 CLT bound with explicit constant 4" (relation := adapted)]
 theorem stein_wasserstein1_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -86,7 +87,8 @@ theorem stein_wasserstein1_bound {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
 
 /-- **Explicit `O(1/√n)` i.i.d. Wasserstein-1 CLT rate** (chaining `stein_wasserstein1_bound`
 with `SteinCLT.stein_lyapunov_iid_scaling`):
-if `∀ i, E[|X_i|³] = ρ / (√n)³`, then `|E[h(W_n)] - E[h(Z)]| ≤ 4 * ρ / √n`! -/
+if `∀ i, E[|X_i|³] = ρ / (√n)³`, then `|E[h(W_n)] - E[h(Z)]| ≤ 4 * ρ / √n`!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Explicit O(1/√n) i.i.d. Wasserstein-1 CLT rate via Stein's method" (relation := adapted)]
 theorem stein_wasserstein1_iid_rate {n : ℕ} (hn : 0 < n) (ρ : ℝ)
@@ -108,7 +110,8 @@ theorem smoothInd_mem_Icc (z ε x : ℝ) :
   unfold smoothInd
   exact ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
 
-/-- **Exact `ε⁻¹`-Lipschitz bound** on `smoothInd z ε` for every `ε > 0`. -/
+/-- **Exact `ε⁻¹`-Lipschitz bound** on `smoothInd z ε` for every `ε > 0`.
+Adapted from [chen1993]; differs from the cited statement in formalization scope. -/
 @[main_result, cite chen1993
   "Exact ε⁻¹-Lipschitz bound for the piecewise-linear smooth indicator ramp"
   (relation := adapted)]
@@ -138,7 +141,8 @@ theorem smoothInd_lipschitz (z : ℝ) {ε : ℝ} (hε : 0 < ε) (x y : ℝ) :
   rwa [min_comm (1 : ℝ), min_comm (1 : ℝ)]
 
 /-- **Exact indicator sandwich:**
-`1_{(-∞, z]}(x) ≤ smoothInd z ε x ≤ 1_{(-∞, z + ε]}(x)` for every `ε > 0` and `x ∈ ℝ`. -/
+`1_{(-∞, z]}(x) ≤ smoothInd z ε x ≤ 1_{(-∞, z + ε]}(x)` for every `ε > 0` and `x ∈ ℝ`.
+Adapted from [chen1993]; differs from the cited statement in formalization scope. -/
 @[main_result, cite chen1993
   "Two-sided indicator sandwich for the smooth indicator ramp" (relation := adapted)]
 theorem smoothInd_sandwich (z : ℝ) {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
@@ -166,7 +170,8 @@ theorem smoothInd_sandwich (z : ℝ) {ε : ℝ} (hε : 0 < ε) (x : ℝ) :
 
 /-- **Unconditional Gaussian anti-concentration bound:**
 for EVERY `z : ℝ` and EVERY `ε ≥ 0`,
-`(gaussianReal 0 1).real (Set.Ioc z (z + ε)) ≤ ε / √(2 * π)`. -/
+`(gaussianReal 0 1).real (Set.Ioc z (z + ε)) ≤ ε / √(2 * π)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Gaussian anti-concentration bound γ₁((z, z + ε]) ≤ ε / √(2π)" (relation := adapted)]
 theorem gaussian_interval_le (z : ℝ) {ε : ℝ} (hε : 0 ≤ ε) :
@@ -196,7 +201,8 @@ theorem gaussian_interval_le (z : ℝ) {ε : ℝ} (hε : 0 ≤ ε) :
 /-- **Unconditional Kolmogorov-from-Wasserstein-1 conversion** (optimizing `ε = √(δ √(2π))`):
 If a probability measure `ν` on `ℝ` satisfies
 `|∫ h dν - ∫ h dγ₁| ≤ δ * L` for every `L`-Lipschitz bounded function `h : ℝ → ℝ` (`δ ≥ 0`),
-then **`∀ z : ℝ, |ν.real (Iic z) - γ₁.real (Iic z)| ≤ 2 * √(δ / √(2 * π))`**! -/
+then **`∀ z : ℝ, |ν.real (Iic z) - γ₁.real (Iic z)| ≤ 2 * √(δ / √(2 * π))`**!
+Adapted from [chen1993]; differs from the cited statement in formalization scope. -/
 @[main_result, cite chen1993
   "Explicit Kolmogorov-from-Wasserstein-1 conversion bound 2 √(δ / √(2π))"
   (relation := adapted)]

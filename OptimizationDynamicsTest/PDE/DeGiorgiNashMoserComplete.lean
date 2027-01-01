@@ -19,16 +19,16 @@ open OptimizationDynamics.PDE.Elliptic.DeGiorgiMoserIteration
 open OptimizationDynamics.PDE.Elliptic.DeGiorgiNashMoserComplete
 
 -- 1. `d = 3` discontinuous elliptic matrix `A(x) = (if x 0 < 0 then 1 else 4) • I_3`
---    on a shifted scaled ball `euclBall x₀ 10`: arbitrary-ball zero-`hbmo` Harnack!
+--    on a shifted scaled ball `euclBall x₀ 10`: local zero-`hbmo` Harnack!
 example (x₀ : Fin 3 → ℝ) {u : (Fin 3 → ℝ) → ℝ}
     (hu : ContDiff ℝ 1 u) (hu_pos : ∀ x, 0 < u x)
     (hsol : ∀ φ : (Fin 3 → ℝ) → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
-      (∀ x, 0 ≤ φ x) →
+      tsupport φ ⊆ euclBall x₀ (4 * 10) →
       ∫ x, dotProduct
         (((if x 0 < 0 then (1 : ℝ) else 4) • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ gradVec u x)
         (gradVec φ x) = 0) :
-    ∀ x ∈ euclBall x₀ 5, ∀ y ∈ euclBall x₀ 5,
-      u x ≤ moserHarnackConst 3 1 4 * u y := by
+    ∀ x ∈ euclBall x₀ 10, ∀ y ∈ euclBall x₀ 10,
+      u x ≤ moserLocalHarnackConst 3 1 4 * u y := by
   let A : (Fin 3 → ℝ) → Matrix (Fin 3) (Fin 3) ℝ :=
     fun x ↦ (if x 0 < 0 then (1 : ℝ) else 4) • 1
   have hmeas : ∀ i j : Fin 3, Measurable (fun x : Fin 3 → ℝ ↦ A x i j) := fun i j ↦ by
@@ -50,16 +50,14 @@ example (x₀ : Fin 3 → ℝ) {u : (Fin 3 → ℝ) → ℝ}
       ← Finset.mul_sum]
     have hnn : 0 ≤ ∑ i : Fin 3, ξ i ^ 2 := Finset.sum_nonneg fun i _ ↦ sq_nonneg _
     split_ifs <;> nlinarith
-  have h := moser_full_harnack_any_ball (n := 0) (A := A) (lam := 1) (Lam := 4) (R := 10)
-    x₀ zero_lt_one (by norm_num) (by norm_num) hmeas hell hbd hu hu_pos hsol
-  norm_num at h ⊢
-  exact h
+  exact moser_local_harnack_ball_c1 (d := 3) (by decide) x₀ (A := A) (lam := 1) (Lam := 4)
+    (R := 10) zero_lt_one (by norm_num) (by norm_num) hmeas
+    (fun x _ ξ ↦ hell x ξ) (fun x _ ξ ↦ hbd x ξ) hu (fun x _ ↦ (hu_pos x).le) hsol
 
 -- 2. Moser (1961) Liouville theorem on the same discontinuous elliptic matrix `A`:
 --    any bounded-below entire weak solution is constant!
 example {u : (Fin 3 → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hbdd : BddBelow (Set.range u))
     (hsol : ∀ φ : (Fin 3 → ℝ) → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
-      (∀ x, 0 ≤ φ x) →
       ∫ x, dotProduct
         (((if x 0 < 0 then (1 : ℝ) else 4) • (1 : Matrix (Fin 3) (Fin 3) ℝ)) *ᵥ gradVec u x)
         (gradVec φ x) = 0) :
@@ -85,8 +83,9 @@ example {u : (Fin 3 → ℝ) → ℝ} (hu : ContDiff ℝ 1 u) (hbdd : BddBelow (
       ← Finset.mul_sum]
     have hnn : 0 ≤ ∑ i : Fin 3, ξ i ^ 2 := Finset.sum_nonneg fun i _ ↦ sq_nonneg _
     split_ifs <;> nlinarith
-  exact moser_liouville_bddBelow (n := 0) (A := A) (lam := 1) (Lam := 4)
-    zero_lt_one (by norm_num) hmeas hell hbd hu hbdd hsol
+  obtain ⟨m, hm⟩ := hbdd
+  exact moser_liouville_bddBelow_c1 (d := 3) (by decide) (A := A) (lam := 1) (Lam := 4) (m := m)
+    zero_lt_one (by norm_num) hmeas hell hbd hu (fun x ↦ hm ⟨x, rfl⟩) hsol
 
 -- 3. Counterexample showing one-sided boundedness is necessary for Liouville:
 --    the harmonic polynomial `u(x) = x₀² - x₁²` satisfies `Δu = 2 - 2 = 0` everywhere, is

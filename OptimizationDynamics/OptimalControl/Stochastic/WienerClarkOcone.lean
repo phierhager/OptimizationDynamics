@@ -120,7 +120,8 @@ def stdGaussPi (n : ℕ) : Measure (Fin n → ℝ) :=
 
 /-- **Unconditional directional Malliavin IBP** on `stdGaussPi n` (for any fixed direction
 `c : Fin n → ℝ`): if every coordinate slice satisfies `gaussian_ibp_1d`'s polynomial growth
-condition, then **`∫ ∑ i, c_i * ∂_i f = ∫ f * (∑ i, c_i * x_i)`**! -/
+condition, then **`∫ ∑ i, c_i * ∂_i f = ∫ f * (∑ i, c_i * x_i)`**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Multi-dimensional Gaussian Malliavin integration by parts" (relation := adapted)]
 theorem malliavin_ibp_cyl {n : ℕ} {f : (Fin n → ℝ) → ℝ} {df : Fin n → (Fin n → ℝ) → ℝ}
@@ -146,7 +147,8 @@ theorem malliavin_ibp_cyl {n : ℕ} {f : (Fin n → ℝ) → ℝ} {df : Fin n �
   exact Finset.sum_congr rfl fun i _ ↦ by rw [hcoord i]
 
 /-- **Unconditional coordinate Gaussian IBP** on `stdGaussPi (n + 1)` for coordinate `0`,
-proved directly from `MalliavinClarkOcone.gaussian_ibp_1d` and Fubini! -/
+proved directly from `MalliavinClarkOcone.gaussian_ibp_1d` and Fubini!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Coordinate Gaussian integration by parts on ℝ^{n+1} via gaussian_ibp_1d and Fubini"
   (relation := adapted)]
@@ -235,7 +237,8 @@ theorem malliavin_ibp_product_cyl {n : ℕ}
 /-- **Closability of the Malliavin derivative** (reusing
 `MalliavinClarkOcone.malliavin_closable_of_ibp`): if `F_k → 0` in `L²` and `D F_k → u` in
 `L²([0, T] × Ω)`, and `u` is orthogonal to no dense class of Skorokhod test elements,
-then `u = 0`! -/
+then `u = 0`!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Closability of the Wiener-space Malliavin derivative (Nualart Prop. 1.2.1)"
   (relation := adapted)]
@@ -262,7 +265,8 @@ on canonical Wiener space (reusing `MalliavinClarkOcone.clark_ocone_from_mrt`!):
 For ANY `F ∈ L²(wienerMeasure)` (`ℱ_T`-measurable) and ANY candidate predictable integrand
 `ψ ∈ PredictableL2 wienerMeasure wienerFiltration T` satisfying the Malliavin–Itô duality
 `E[(F - Y₀) · ∫₀ᵀ g dW] = ⟪ψ, g⟫_{L²([0, T] × Ω)}` for ALL predictable `g`,
-we have **`ψ = φ`** (the unique `MRT` integrand) and **`F = Y₀ + ∫₀ᵀ ψ dW` a.s.**! -/
+we have **`ψ = φ`** (the unique `MRT` integrand) and **`F = Y₀ + ∫₀ᵀ ψ dW` a.s.**!
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Clark–Ocone representation identifying the MRT integrand via Malliavin duality)"
   (relation := adapted)]
@@ -316,7 +320,8 @@ theorem malliavin_W2_cond_deriv (x : ℝ) (dt : ℝ≥0) :
 /-- **Exact Malliavin derivative & Clark–Ocone integrand for `F = W_{t₁} * W_T` (`0 < t₁ < T`):**
 - `D_t (W_{t₁} W_T) = W_T · 1_{t ≤ t₁} + W_{t₁} · 1_{t ≤ T}`,
 - conditional expectation `E[D_t (W_{t₁} W_T) | ℱ_t] = 2 W_t · 1_{t ≤ t₁} + W_{t₁} · 1_{t > t₁}`,
-- exact Itô decomposition identity `(W_{t₁}² - t₁) + W_{t₁} (W_T - W_{t₁}) = W_{t₁} W_T - t₁`. -/
+- exact Itô decomposition identity `(W_{t₁}² - t₁) + W_{t₁} (W_T - W_{t₁}) = W_{t₁} W_T - t₁`.
+Adapted from [karatzasshreve1991]; differs from the cited statement in formalization scope. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Exact Clark–Ocone integrand for the two-time Wiener functional W_{t₁} W_T)"
   (relation := adapted)]
@@ -801,7 +806,7 @@ theorem wiener_rect_ibp_terminal_fn {T a b : ℝ≥0} (hab : a ≤ b) (hbT : b �
 
 /-- **Unconditional Clark–Ocone representation from rectangle duality** (NO `hdual` over
 arbitrary `φ, g`! Uses `ext_rectangleIndicators` + `clark_ocone_from_mrt` + Itô isometry
-polarization). -/
+polarization). Ref: [karatzasshreve1991]. -/
 @[main_result, cite karatzasshreve1991
   "Section 3.4 (Clark–Ocone representation from predictable rectangle IBP)"]
 theorem clark_ocone_of_rect_ibp (T : ℝ≥0) (F : Lp ℝ 2 wienerMeasure)

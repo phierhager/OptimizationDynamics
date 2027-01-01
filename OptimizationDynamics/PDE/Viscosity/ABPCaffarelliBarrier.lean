@@ -76,7 +76,8 @@ noncomputable def pucciMinus (lam Lam : ℝ) {M : Matrix (Fin n) (Fin n) ℝ}
   ∑ i : Fin n, (lam * max (hM.eigenvalues i) 0 - Lam * max (-hM.eigenvalues i) 0)
 
 /-- For any uniformly elliptic matrix `lam • 1 ⪯ A ⪯ Lam • 1` and any symmetric matrix `M`,
-`pucciMinus lam Lam hM ≤ trace (A * M) ≤ pucciPlus lam Lam hM`. -/
+`pucciMinus lam Lam hM ≤ trace (A * M) ≤ pucciPlus lam Lam hM`.
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Two-sided trace bound by Pucci extremal operators" (relation := adapted)]
 theorem pucciMinus_le_trace_le_pucciPlus {lam Lam : ℝ}
@@ -292,7 +293,8 @@ theorem singularBarrierHess_isSymm (α : ℝ) (x : Fin n → ℝ) :
 /-- **Caffarelli–Cabré (1995) singular barrier superharmonicity:**
 for ANY `0 < lam ≤ Lam`, ANY `α ≥ Lam * (n - 1) / lam` (`α ≥ 0`), and ANY `x ≠ 0`,
 `0 ≤ trace (A * singularBarrierHess α x)` for ALL `lam • 1 ⪯ A ⪯ Lam • 1`, and hence
-**`0 ≤ pucciMinus lam Lam (singularBarrierHess α x)`**! -/
+**`0 ≤ pucciMinus lam Lam (singularBarrierHess α x)`**!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Pucci minimal operator nonnegativity on Caffarelli-Cabre singular barrier"
   (relation := adapted)]
@@ -606,7 +608,8 @@ variable {n : ℕ}
 for ANY `n ≥ 1`, bounded open `Ω ⊂ Fin n → ℝ`, uniformly elliptic `A(x)` (`lam • 1 ⪯ A`),
 bounded drift `b(x)` (`|b x 0| ≤ B`), `c(x) ≤ 0`, and `u ∈ C²(Ω) ∩ C⁰(Ω̄)` with
 `trace (A x * H x) + dotProduct (b x) (g x) + c x * u x ≥ 0` on `Ω` and `u ≤ s` on `∂Ω` (`s ≥ 0`),
-**`∀ x ∈ closure Ω, u x ≤ s`**! -/
+**`∀ x ∈ closure Ω, u x ≤ s`**!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 6, ABP weak maximum principle with bounded drift and c ≤ 0" (relation := adapted)]
 theorem abp_with_drift_weak_max (hn : 0 < n)
@@ -789,7 +792,8 @@ for ANY `n ≥ 1`, `0 < lam ≤ Lam`, `R > 0`, and ANY nonnegative `u ∈ C²(B_
 `u(x₀) ≤ 1` (`x₀ ∈ B_{R/2}`), `trace (A x * H x) ≤ f x` (`lam • 1 ⪯ A x ⪯ Lam • 1`), and
 small `L^n` norm of `f⁺`:
 **`volume ({ x ∈ B_R | u x ≤ M_b }) ≥ ε₀ * volume(B_R)`** with explicit scale-invariant
-constants `M_b(n, lam, Lam) > 1` and `ε₀(n, lam, Lam) > 0`! -/
+constants `M_b(n, lam, Lam) > 1` and `ε₀(n, lam, Lam) > 0`!
+Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010
   "Chapter 9, Caffarelli-Cabre measure-to-pointwise growth lemma via ABP" (relation := adapted)]
 theorem caffarelli_cabre_growth_lemma (hn : 0 < n) {lam Lam R : ℝ}

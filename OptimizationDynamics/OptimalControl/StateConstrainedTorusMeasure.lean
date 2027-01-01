@@ -82,7 +82,7 @@ for all `d ≤ 3`, `c₀ > 0`, `α > 0`, `y_d : TorusHs d 0`, and any continuous
 `Λ : StrongDual ℝ C(TorusD d, ℝ)`, its **unique regular finite Borel Radon measure
 `μ : Measure (TorusD d)`**, and the adjoint state `p : TorusHs d 0` with exact variational
 adjoint equation, complementary slackness, active-set support `μ {x | S uBar x < ψ x} = 0`,
-total-mass identity `(μ univ).toReal = ‖Λ‖`, and strictly-inactive vanishing. -/
+total-mass identity `(μ univ).toReal = ‖Λ‖`, and strictly-inactive vanishing. Ref: [casasm1986]. -/
 @[main_result, cite casasm1986 "Theorem 4.1 (Radon measure multiplier)"]
 theorem state_constrained_torus_borel_measure (d : ℕ) (hd : d ≤ 3) {c₀ α : ℝ}
     (hc₀ : 0 < c₀) (hα : 0 < α) (y_d : TorusHs d 0) (ψ : C(TorusD d, ℝ)) :
@@ -147,7 +147,7 @@ theorem state_constrained_torus_borel_measure (d : ℕ) (hd : d ≤ 3) {c₀ α 
     hμ_mass, hcs_int, hsupp, hae, hinact, p, hp_eq, hadj⟩
 
 /-- Concrete `d = 2` Casas (1986) state-constrained elliptic control theorem on `𝕋²` with
-genuine regular finite nonnegative Borel Radon multiplier measure. -/
+genuine regular finite nonnegative Borel Radon multiplier measure. Ref: [casasm1986]. -/
 @[main_result, cite casasm1986 "Theorem 4.1 (d = 2 Radon measure multiplier)"]
 theorem state_constrained_torus_2d_borel_measure {c₀ α : ℝ} (hc₀ : 0 < c₀) (hα : 0 < α)
     (y_d : TorusHs 2 0) (ψ : C(TorusD 2, ℝ)) :
@@ -178,7 +178,7 @@ theorem state_constrained_torus_2d_borel_measure {c₀ α : ℝ} (hc₀ : 0 < c�
   state_constrained_torus_borel_measure 2 (by norm_num) hc₀ hα y_d ψ
 
 /-- Concrete `d = 3` Casas (1986) state-constrained elliptic control theorem on `𝕋³` with
-genuine regular finite nonnegative Borel Radon multiplier measure. -/
+genuine regular finite nonnegative Borel Radon multiplier measure. Ref: [casasm1986]. -/
 @[main_result, cite casasm1986 "Theorem 4.1 (d = 3 Radon measure multiplier)"]
 theorem state_constrained_torus_3d_borel_measure {c₀ α : ℝ} (hc₀ : 0 < c₀) (hα : 0 < α)
     (y_d : TorusHs 3 0) (ψ : C(TorusD 3, ℝ)) :

@@ -76,7 +76,8 @@ private lemma boundedMeas_exp_integrable {Ω : Type*} [MeasurableSpace Ω]
       exact Real.exp_le_exp.mpr ((le_abs_self _).trans (hC x)))
 
 /-- **Real-valued Donsker–Varadhan inequality** on any `[MeasurableSpace Ω]`:
-only `Integrable φ ν` and `Integrable (exp ∘ φ) μ` are required (no boundedness or topology!). -/
+only `Integrable φ ν` and `Integrable (exp ∘ φ) μ` are required (no boundedness or topology!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Donsker–Varadhan inequality on general measurable spaces)"
   (relation := adapted)]
@@ -139,7 +140,8 @@ theorem klDiv_tilted_left_eq {Ω : Type*} [MeasurableSpace Ω]
 
 /-- **Exact Donsker–Varadhan log-MGF variational identity** on any `[MeasurableSpace Ω]`:
 for any bounded measurable `φ : Ω → ℝ`,
-`log (∫ exp φ ∂μ) = ⨆ ν ∈ {ν | IsProbabilityMeasure ν ∧ klDiv ν μ ≠ ∞}, (∫ φ ∂ν - klDiv ν μ)`. -/
+`log (∫ exp φ ∂μ) = ⨆ ν ∈ {ν | IsProbabilityMeasure ν ∧ klDiv ν μ ≠ ∞}, (∫ φ ∂ν - klDiv ν μ)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Donsker–Varadhan log-MGF variational formula)" (relation := adapted)]
 theorem donsker_varadhan_log_mgf_eq {Ω : Type*} [MeasurableSpace Ω]
@@ -192,7 +194,8 @@ theorem donsker_varadhan_log_mgf_eq {Ω : Type*} [MeasurableSpace Ω]
 
 /-- **Exact Donsker–Varadhan variational representation of `klDiv ν μ`** over ALL bounded
 measurable functions on ANY `[MeasurableSpace Ω]` (covers `¬ (ν ≪ μ)`, finite KL, AND
-`ν ≪ μ` with `¬ Integrable (llr ν μ) ν`!). -/
+`ν ≪ μ` with `¬ Integrable (llr ν μ) ν`!).
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Donsker–Varadhan variational formula for KL divergence)"
   (relation := adapted)]
@@ -545,7 +548,8 @@ theorem bernoulli_hoeffding_le {p t : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
 
 /-- **Sharp general Pinsker inequality on any `[MeasurableSpace Ω]`:**
 `2 * (ν.real A - μ.real A)² ≤ (klDiv ν μ).toReal` for ALL probability measures `ν, μ` and
-measurable sets `A`. -/
+measurable sets `A`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Sharp Pinsker inequality via Donsker–Varadhan)" (relation := adapted)]
 theorem pinsker_set_ineq {Ω : Type*} [MeasurableSpace Ω]
@@ -590,7 +594,8 @@ theorem pinsker_set_ineq {Ω : Type*} [MeasurableSpace Ω]
 
 /-- **General sub-Gaussian transport-entropy inequality** (`⇐` direction of Bobkov–Götze,
 requires NO boundedness on `f`): if `∫ exp (lam * (f - ∫ f ∂μ)) ∂μ ≤ exp (c * lam² / 2)` for all
-`lam > 0`, then `∫ f ∂ν - ∫ f ∂μ ≤ √(2 * c * (klDiv ν μ).toReal)`. -/
+`lam > 0`, then `∫ f ∂ν - ∫ f ∂μ ≤ √(2 * c * (klDiv ν μ).toReal)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Bobkov–Götze transport-entropy inequality from sub-Gaussian MGF)"
   (relation := adapted)]
@@ -653,7 +658,8 @@ theorem transport_entropy_of_subgaussian {Ω : Type*} [MeasurableSpace Ω]
 
 /-- **Exact Bobkov–Götze (1999) Thm. 1.3 Equivalence** for ANY probability measure `μ`, `c > 0`,
 and ANY class `ℱ` of bounded measurable functions on ANY `[MeasurableSpace Ω]`:
-`T₁`-style transport-entropy bound ↔ uniform sub-Gaussian MGF bound! -/
+`T₁`-style transport-entropy bound ↔ uniform sub-Gaussian MGF bound!
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Bobkov–Götze equivalence between transport-entropy and sub-Gaussianity)"
   (relation := adapted)]
@@ -781,7 +787,8 @@ private lemma dvTerm_zero {Ω : Type*} [MeasurableSpace Ω]
 /-- **Exact product-measure KL superadditivity (Marton tensorization) on any `[Fintype ι]`:**
 for arbitrary measurable spaces `X i`, probability measures `μ i`, and any joint probability
 measure `ν` on `∀ i : ι, X i`:
-`∑ i : ι, klDiv (ν.map (fun x ↦ x i)) (μ i) ≤ klDiv ν (Measure.pi μ)`. -/
+`∑ i : ι, klDiv (ν.map (fun x ↦ x i)) (μ i) ≤ klDiv ν (Measure.pi μ)`.
+Adapted from [kallenberg2021]; differs from the cited statement in formalization scope. -/
 @[main_result, cite kallenberg2021
   "Chapter 27 (Product-measure KL superadditivity / Marton tensorization)"
   (relation := adapted)]

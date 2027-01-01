@@ -119,7 +119,8 @@ noncomputable def coreBarrierProfile'' (q s₀ s : ℝ) : ℝ :=
   else
     q * (q + 1) * s ^ (-q - 2)
 
-/-- First derivative identity for `coreBarrierProfile q s₀` at EVERY `s : ℝ` (`s₀ > 0`). -/
+/-- First derivative identity for `coreBarrierProfile q s₀` at EVERY `s : ℝ` (`s₀ > 0`).
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, C1 matching of the core-smoothed singular barrier profile" (relation := adapted)]
 theorem hasDerivAt_coreBarrierProfile (q : ℝ) {s₀ : ℝ} (hs₀ : 0 < s₀) (s : ℝ) :
@@ -153,7 +154,8 @@ theorem hasDerivAt_coreBarrierProfile (q : ℝ) {s₀ : ℝ} (hs₀ : 0 < s₀) 
     rw [show coreBarrierProfile' q s₀ s = -q * s ^ (-q - 1) from ite_eq_right (not_le_of_gt hgt)]
     exact (hdR (hs₀.trans hgt)).congr_of_eventuallyEq hfeq
 
-/-- Second derivative identity for `coreBarrierProfile q s₀` at EVERY `s : ℝ` (`s₀ > 0`). -/
+/-- Second derivative identity for `coreBarrierProfile q s₀` at EVERY `s : ℝ` (`s₀ > 0`).
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, C2 matching of the core-smoothed singular barrier profile" (relation := adapted)]
 theorem hasDerivAt_coreBarrierProfile' (q : ℝ) {s₀ : ℝ} (hs₀ : 0 < s₀) (s : ℝ) :
@@ -298,7 +300,8 @@ theorem hasFDerivAt_coreBarrierGrad (q : ℝ) {s₀ R : ℝ} (hs₀ : 0 < s₀) 
 reusing `pucciMinus_le_trace_le_pucciPlus` and `pucciMinus_singularBarrierHess_nonneg` directly:
 1. Outside the core (`s₀ * R² < euclSq x`), **`0 ≤ trace (A * coreBarrierHess q s₀ R x)`**!
 2. Inside the core (`euclSq x ≤ s₀ * R²`),
-   **`-(2 q (q + 2) s₀^(-q-1) Lam n / R²) ≤ trace (A * coreBarrierHess q s₀ R x)`**! -/
+   **`-(2 q (q + 2) s₀^(-q-1) Lam n / R²) ≤ trace (A * coreBarrierHess q s₀ R x)`**!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, Two-region Pucci trace bound on core-smoothed singular barrier"
   (relation := adapted)]
@@ -1239,7 +1242,8 @@ and nonnegative `u ∈ C²(B_{8√n}(c₀))` solving `trace (A x * H x) ≤ f x`
 `ε := -log (1 - ε₁) / log M_b > 0` and ALL `p ∈ (0, ε)`:
 - Exact weak `L^ε` tail estimate, and
 - **`(∫⁻ x in unitCube n, ofReal ((u⁺ x)^p)).toReal^(1/p) ≤ C_h * (b + c_f * ‖f⁺‖_{L^n(B_{8√n})})`**
-  whenever `∃ x₀ ∈ unitCube n, u x₀ ≤ b` (and `0 ≤ b`). -/
+  whenever `∃ x₀ ∈ unitCube n, u x₀ ≤ b` (and `0 ≤ b`).
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, Unconditional Krylov-Safonov weak Harnack inequality for C2 elliptic PDEs"
   (relation := adapted)]
@@ -1609,7 +1613,8 @@ ZERO `hshrink`, ZERO `hcube`, ZERO `hdiff`, ZERO `hCI`, ZERO smoothness on `A`!
 For ANY `n ≥ 1`, `0 < lam ≤ Lam`, `z₀ : Fin n → ℝ`, `R > 0`, measurable (possibly discontinuous)
 `lam • 1 ⪯ A(x) ⪯ Lam • 1`, and `u ∈ C²(euclBall z₀ R)` solving `trace (A x * H x) = f x`
 with `f ∈ L^n(euclBall z₀ R)`: proves explicitly `0 < α < 1`, `0 < C`, and
-**`∀ r ∈ (0, R], osc (B_r) u ≤ C * (osc (B_R) u + R * ‖f‖_{L^n}) * (r / R)^α`**! -/
+**`∀ r ∈ (0, R], osc (B_r) u ≤ C * (osc (B_R) u + R * ‖f‖_{L^n}) * (r / R)^α`**!
+Adapted from [caffarellicabre1995]; differs from the cited statement in formalization scope. -/
 @[main_result, cite caffarellicabre1995
   "Chapter 9, Unconditional interior C^{0,alpha} Holder regularity for C2 elliptic PDEs"
   (relation := adapted)]
@@ -4196,7 +4201,8 @@ theorem abp_maximum_principle_pucci_visc_contact (hn : 0 < n) {lam Lam R : ℝ}
 /-- **Viscosity Alexandrov–Bakelman–Pucci (ABP) Maximum Principle (Caffarelli–Cabré Thm. 3.2):**
 for ANY `n ≥ 1`, `0 < lam ≤ Lam`, `R > 0`, continuous `w, h` on `closure (euclBall 0 R)` with
 `IsPucciViscSub lam Lam (euclBall 0 R) w h` and `w ≤ s` on `frontier (euclBall 0 R)`:
-**`w x₀ ≤ s + (2 R / (n * ω_n^(1/n) * lam)) * (∫⁻_{B_R} ofReal (max (-h) 0 ^ n)).toReal^(1/n)`!** -/
+**`w x₀ ≤ s + (2 R / (n * ω_n^(1/n) * lam)) * (∫⁻_{B_R} ofReal (max (-h) 0 ^ n)).toReal^(1/n)`!**
+Ref: [caffarellicabre1995]. -/
 @[main_result, cite caffarellicabre1995
   "Theorem 3.2 (ABP maximum principle for viscosity subsolutions)"]
 theorem abp_maximum_principle_pucci_visc (hn : 0 < n) {lam Lam R : ℝ}
@@ -4902,7 +4908,8 @@ theorem core_barrier_growth_translated_scaled_visc (hn : 0 < n) {lam Lam ℓ a :
 ZERO `C²` hypothesis, ZERO `hcube`, ZERO `hdiff`, ZERO smoothness on `A`!
 For ANY `n ≥ 1`, `0 < lam ≤ Lam`, continuous nonnegative viscosity supersolution `u` of
 `M⁻_{λ,Λ}(D²u) ≤ f` on `B_{8√n}(unitCenter n)` (`f` continuous on its closure), and `p ∈ (0, ε)`:
-**`(∫⁻_{unitCube n} ofReal ((u⁺ x)^p)).toReal^(1/p) ≤ C_p * M_b * (b + c_f * ‖f⁺‖_{L^n})`!** -/
+**`(∫⁻_{unitCube n} ofReal ((u⁺ x)^p)).toReal^(1/p) ≤ C_p * M_b * (b + c_f * ‖f⁺‖_{L^n})`!**
+Ref: [caffarellicabre1995]. -/
 @[main_result, cite caffarellicabre1995
   "Theorem 4.8 (Weak Harnack inequality for viscosity supersolutions)"]
 theorem krylov_safonov_weak_harnack_visc (hn : 0 < n) {lam Lam b p : ℝ}
@@ -5171,7 +5178,8 @@ set_option maxHeartbeats 600000 in
 -- Elaborating the full viscosity proof term needs extra heartbeats.
 /-- **Unconditional Interior `C^{0,α}` Hölder Regularity for Viscosity Solutions
 (Caffarelli–Cabré Prop. 4.10):**
-ZERO `C²` hypothesis, ZERO `hshrink`, ZERO `hcube`, ZERO smoothness on `A`! -/
+ZERO `C²` hypothesis, ZERO `hshrink`, ZERO `hcube`, ZERO smoothness on `A`!
+Ref: [caffarellicabre1995]. -/
 @[main_result, cite caffarellicabre1995
   "Proposition 4.10 (Interior C^{0,alpha} estimate for viscosity solutions)"]
 theorem krylov_safonov_holder_visc (hn : 0 < n) {lam Lam R : ℝ}

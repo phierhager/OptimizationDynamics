@@ -99,6 +99,7 @@ theorem dirac_mem_simplex {ι : Type*} [Fintype ι] [DecidableEq ι] (i₀ : ι)
 prior `p ∈ Δ(K)`; informed Player 1 chooses `a ∈ A` to **maximize** `payoff k a b`, while
 uninformed Player 2 chooses `b ∈ B` to **minimize** it. -/
 structure IncompleteInfoGame (K A B : Type*) where
+  /-- Stage payoff function. -/
   payoff : K → A → B → ℝ
 
 variable {K A B : Type*} [Fintype K] [Fintype A] [Fintype B]
@@ -576,17 +577,24 @@ theorem concavification_exists_supporting_vector [Nonempty K] {f : (K → ℝ) �
 
 /-! ### Part 3: Concrete finite-horizon repeated games -/
 
+/-- Public history of length `t` recording action pairs. -/
 abbrev PubHist (A B : Type*) (t : ℕ) := Fin t → A × B
 
+/-- Behavioral strategy for the informed player (player 1). -/
 structure BehavioralStrategy1 (K A B : Type*) [Fintype A] where
+  /-- Action-distribution choice at stage `t` given public history. -/
   play : K → (t : ℕ) → PubHist A B t → {x : A → ℝ // x ∈ simplex A}
 
+/-- Behavioral strategy for the uninformed player (player 2). -/
 structure BehavioralStrategy2 (A B : Type*) [Fintype B] where
+  /-- Action-distribution choice at stage `t` given public history. -/
   play : (t : ℕ) → PubHist A B t → {y : B → ℝ // y ∈ simplex B}
 
+/-- Appends one action pair to a public history. -/
 def snocHist {A B : Type*} {t : ℕ} (h : PubHist A B t) (ab : A × B) : PubHist A B (t + 1) :=
   Fin.snoc h ab
 
+/-- Remaining expected payoff along a continuation play. -/
 noncomputable def remPayoff (G : IncompleteInfoGame K A B)
     (σ : BehavioralStrategy1 K A B) (τ : BehavioralStrategy2 A B)
     (k : K) : ∀ (_m t : ℕ), PubHist A B t → ℝ
@@ -596,14 +604,17 @@ noncomputable def remPayoff (G : IncompleteInfoGame K A B)
         FiniteProbability.expectation (τ.play t h).1 fun b ↦
           G.payoff k a b + remPayoff G σ τ k m (t + 1) (snocHist h (a, b))
 
+/-- Total expected `n`-stage payoff under prior `p`. -/
 noncomputable def expPayoff (G : IncompleteInfoGame K A B) (n : ℕ) (p : K → ℝ)
     (σ : BehavioralStrategy1 K A B) (τ : BehavioralStrategy2 A B) : ℝ :=
   ∑ k : K, p k * remPayoff G σ τ k n 0 Fin.elim0
 
+/-- Normalized `n`-stage lower value under prior `p`. -/
 noncomputable def avgLowerVal (G : IncompleteInfoGame K A B) (n : ℕ) (p : K → ℝ) : ℝ :=
   (n : ℝ)⁻¹ * sSup (Set.range fun σ : BehavioralStrategy1 K A B ↦
     sInf (Set.range fun τ : BehavioralStrategy2 A B ↦ expPayoff G n p σ τ))
 
+/-- Normalized `n`-stage upper value under prior `p`. -/
 noncomputable def avgUpperVal (G : IncompleteInfoGame K A B) (n : ℕ) (p : K → ℝ) : ℝ :=
   (n : ℝ)⁻¹ * sInf (Set.range fun τ : BehavioralStrategy2 A B ↦
     sSup (Set.range fun σ : BehavioralStrategy1 K A B ↦ expPayoff G n p σ τ))
@@ -649,6 +660,7 @@ theorem avgLowerVal_le_avgUpperVal [Nonempty K] [Nonempty A] [Nonempty B]
 
 /-! ### Part 4: Aumann–Maschler upper bound via Blackwell approachability -/
 
+/-- Positive-part squared-norm potential for Blackwell approachability. -/
 def excessPot (s : K → ℝ) : ℝ := ∑ k : K, (max 0 (s k)) ^ 2
 
 theorem excessPot_nonneg (s : K → ℝ) : 0 ≤ excessPot s := sum_nonneg fun _ _ ↦ sq_nonneg _
@@ -661,6 +673,8 @@ private lemma sq_max_add_le (u d : ℝ) :
     have hsq := pow_le_pow_left₀ h.le (add_le_add (le_max_right 0 u) le_rfl) 2
     nlinarith
 
+/-- Blackwell approachability strategy for the uninformed player. -/
+@[nolint unusedArguments]
 noncomputable def blackwellStrategy [Nonempty K] [Nonempty A] [Nonempty B]
     (G : IncompleteInfoGame K A B) (c : K → ℝ) : BehavioralStrategy2 A B where
   play t h := by
@@ -943,6 +957,7 @@ theorem avgUpperVal_le_supporting [Nonempty K] [Nonempty A] [Nonempty B]
 
 /-! ### Part 5: Aumann–Maschler martingale belief-splitting lower bound -/
 
+/-- Conditional posterior weights for an Aumann–Maschler belief split. -/
 noncomputable def splitCond (m : ℕ) (w : Fin m → ℝ) (q : Fin m → K → ℝ) (p : K → ℝ)
     (i₀ : Fin m) (k : K) (i : Fin m) : ℝ :=
   if 0 < p k then w i * q i k / p k else if i = i₀ then 1 else 0

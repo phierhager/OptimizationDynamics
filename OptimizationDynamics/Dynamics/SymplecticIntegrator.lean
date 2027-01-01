@@ -362,7 +362,7 @@ theorem harmonicOsc_verlet_modified_energy_iter (ω h : ℝ) (x : ℝ × ℝ) (n
 /-- **Uniform all-time `O(h²)` energy drift bound for Störmer–Verlet on the harmonic oscillator**:
 for `h² ω² < 4`, the true energy `H(x_n)` satisfies
 `H(x_n) ≤ H(x_0) / (1 - h² ω² / 4)` and `|H(x_n) - H(x_0)| ≤ (h² ω² / (4 - h² ω²)) * H(x_0)`
-uniformly for ALL `n : ℕ`. -/
+uniformly for ALL `n : ℕ`. Ref: [hairer2006]. -/
 @[main_result, cite hairer2006 "Chapter IX.1, All-time energy bound for Störmer–Verlet"]
 theorem harmonicOsc_verlet_energy_drift_bound {ω h : ℝ}
     (hstab : h ^ 2 * ω ^ 2 < 4) (x₀ : ℝ × ℝ) (n : ℕ) :

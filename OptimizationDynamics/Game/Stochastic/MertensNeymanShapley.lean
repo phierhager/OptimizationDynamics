@@ -40,9 +40,9 @@ Mertens–Neyman strategy `mnStrat1` from `MertensNeymanEndToEnd.lean` — disch
      `absorbingGame p rStar` against ALL arbitrary history-dependent strategies!
 
 ## References
-* Existing key in `docs/references.bib`: `shapley1953`.
-* Missing keys for integrator (do not `@[cite]` until added): `mertensneyman1981`,
-  `bewleykohlberg1976`, `sorin2002`.
+* Existing keys in `docs/references.bib`: `shapley1953`, `mertensneyman1981`,
+  `bewleykohlberg1976`.
+* Missing key for integrator (do not `@[cite]` until added): `sorin2002`.
 -/
 
 @[expose] public section
@@ -56,7 +56,8 @@ open OptimizationDynamics.Game.Stochastic.MertensNeymanE2E
 /-! ### Part 1: Unconditional Shapley-operator discount-Lipschitz regularity -/
 
 /-- **Unconditional Shapley-operator discount-Lipschitz bound** on `(0, 1]`:
-derived directly from `discVal G` with zero assumed `hcontr_l`/`hcontr_m` hypotheses. -/
+derived directly from `discVal G` with zero assumed `hcontr_l`/`hcontr_m` hypotheses.
+Ref: [shapley1953]. -/
 @[main_result, cite shapley1953
   "Lipschitz continuity of discounted value"]
 theorem shapley_discVal_lip_of_game {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -80,7 +81,7 @@ theorem shapley_discVal_lip_min_of_game {S A B : Type*} [Fintype S] [Fintype A] 
     (div_le_div_of_nonneg_left (by positivity) hmin_pos min_le_max) (abs_nonneg _)
 
 /-- **Unconditional continuity of `l ↦ discVal G l s` on `(0, 1]`** for every finite zero-sum
-stochastic game `G`. -/
+stochastic game `G`. Ref: [shapley1953]. -/
 @[main_result, cite shapley1953
   "Continuity of discounted value in discount"]
 theorem discVal_continuousOn {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -122,7 +123,7 @@ theorem discVal_continuousOn {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
 /-- **Exact total variation bound for monotone bounded grids**:
 if `|f k| ≤ M` for all `k ≤ n` and `f` is monotone across `0, …, n`, then
 `∑ k ∈ range n, |f (k + 1) - f k| ≤ 2 * M` independent of `n`. -/
-@[main_result]
+@[main_result, folklore]
 theorem monotone_grid_tv_le {n : ℕ} {f : ℕ → ℝ} {M : ℝ}
     (hbd : ∀ k ≤ n, |f k| ≤ M)
     (hmono : (∀ k < n, f k ≤ f (k + 1)) ∨ (∀ k < n, f (k + 1) ≤ f k)) :
@@ -145,7 +146,8 @@ theorem monotone_grid_tv_le {n : ℕ} {f : ℕ → ℝ} {M : ℝ}
 
 /-- **Unconditional uniform value existence for uniformly-Lipschitz discounted values**
 (zero `hshap`, zero `hvar`!): a uniform Lipschitz bound on `discVal G` over `(0, l₀]` gives
-`1/1`-Puiseux regularity and fires `mertens_neyman_uniform_value_exists` directly. -/
+`1/1`-Puiseux regularity and fires `mertens_neyman_uniform_value_exists` directly.
+Ref: [mertensneyman1981]. -/
 @[main_result, cite mertensneyman1981
   "Main theorem (Uniform value, Lipschitz branch)" (relation := specializes)]
 theorem mertens_neyman_uniform_value_of_lip {S A B : Type*} [Fintype S] [Fintype A] [Fintype B]
@@ -185,7 +187,7 @@ def absorbingGame (p rStar : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : StochGame Bo
   trans_sum s _ _ := by cases s <;> simp
 
 /-- **Exact Bellman–Shapley fixed-point equation** for `absorbingVal p rStar lam`. -/
-@[main_result]
+@[main_result, folklore]
 theorem absorbingVal_solves_bellman {p rStar lam : ℝ} (hp : 0 < p) (hlam : 0 < lam)
     (hlam1 : lam ≤ 1) :
     absorbingVal p rStar lam true =
@@ -202,7 +204,8 @@ theorem absorbingVal_solves_bellman {p rStar lam : ℝ} (hp : 0 < p) (hlam : 0 <
     field_simp [hden.ne']; ring
 
 /-- **Exact identification**: `discVal (absorbingGame p rStar hp0 hp1) lam =`
-`absorbingVal p rStar lam` for all `lam ∈ (0, 1]` by Banach fixed-point uniqueness! -/
+`absorbingVal p rStar lam` for all `lam ∈ (0, 1]` by Banach fixed-point uniqueness!
+Ref: [shapley1953]. -/
 @[main_result, cite shapley1953
   "Closed-form discounted value of absorbing game" (relation := specializes)]
 theorem discVal_absorbingGame_eq {p rStar lam : ℝ} (hp : 0 < p) (hp1 : p ≤ 1)
@@ -228,7 +231,7 @@ theorem discVal_absorbingGame_eq {p rStar lam : ℝ} (hp : 0 < p) (hp1 : p ≤ 1
   exact congrFun (discVal_unique (absorbingGame p rStar hp.le hp1) hlam hlam1 hfix).symm s
 
 /-- **Exact monotonicity of `absorbingVal p rStar lam s` in `lam`**. -/
-@[main_result]
+@[main_result, folklore]
 theorem absorbingVal_antitone_in_lam {p rStar lam₁ lam₂ : ℝ}
     (hp : 0 < p) (hr : 0 ≤ rStar)
     (hl₁ : 0 < lam₁) (hl₁1 : lam₁ ≤ 1) (hl₂ : 0 < lam₂) (hl₂1 : lam₂ ≤ 1)
@@ -278,7 +281,7 @@ theorem absorbingVal_lipschitz {p rStar l μ : ℝ} (hp : 0 < p) (hp1 : p ≤ 1)
 
 /-- **Exact uniform asymptotic value limit**: `lim_{lam → 0⁺} absorbingVal p rStar lam s = rStar`.
 -/
-@[main_result]
+@[main_result, folklore]
 theorem absorbingVal_tendsto_uniform {p rStar : ℝ} (hp : 0 < p) (s : Bool) :
     Tendsto (fun lam : ℝ ↦ absorbingVal p rStar lam s) (𝓝[>] 0) (𝓝 rStar) := by
   cases s
@@ -298,7 +301,7 @@ theorem absorbingVal_tendsto_uniform {p rStar : ℝ} (hp : 0 < p) (s : Bool) :
 
 /-- **End-to-end uniform value existence on the actual absorbing stochastic game tree**
 (zero external hypotheses!): fires `mertens_neyman_uniform_value_of_lip` directly on
-`absorbingGame p rStar`. -/
+`absorbingGame p rStar`. Ref: [mertensneyman1981]. -/
 @[main_result, cite mertensneyman1981
   "Uniform value for absorbing stochastic games" (relation := specializes)]
 theorem absorbingGame_uniform_value_exists {p rStar : ℝ} (hp : 0 < p) (hp1 : p ≤ 1) :

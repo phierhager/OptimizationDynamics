@@ -9,9 +9,11 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import OptimizationDynamics.PDE.Parabolic.NavierStokesEvolution
+public import OptimizationDynamics.PDE.Parabolic.LionsMagenesComplete
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Optimal control of the evolutionary 2D Navier–Stokes equations
@@ -46,7 +48,7 @@ embedding `ι : V →L[ℝ] H` (zero `[FiniteDimensional]` assumptions):
 ## References
 
 * [temam1997]
-* [casasm1986]
+* [troltzsch2010]
 * [evans2010]
 * [brezis2011]
 -/
@@ -337,7 +339,7 @@ omit [CompleteSpace V] [CompleteSpace H] in
 for any optimal candidate `(y*, u*)` with adjoint `(p, p')` and ANY feasible trajectory `(y, u)`
 with `δy = y - y*`, `h = u - u*` (zero asymptotic remainder!):
 `J(y, u) - J(y*, u*) = ∫₀ᵀ ⟪ι p + α u*, h⟫ + ½ ∫₀ᵀ (‖ι δy‖² + α ‖h‖² - 2 b(δy, δy, p))`. -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem ns_exact_cost_expansion (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {ν α T : ℝ} (hT : 0 ≤ T) {yd uStar u : ℝ → H} {yStar yStar' y y' p p' : ℝ → V}
     (hyStar : IsNSEvolutionCurve B ι ν T (nsForcing ι uStar) yStar yStar')
@@ -474,7 +476,7 @@ omit [CompleteSpace V] [CompleteSpace H] in
 if `(y*, u*)` satisfies the first-order VI and `|b(δy t, δy t, p t)| ≤ c_p ‖ι (δy t)‖²`
 with `c_p < 1 / 2`, then
 `J(y, u) - J(y*, u*) ≥ (α / 2) ∫₀ᵀ ‖u - u*‖² + ((1 - 2 c_p) / 2) ∫₀ᵀ ‖ι (y - y*)‖²`. -/
-@[main_result, cite casasm1986 "Section 2" (relation := adapted)]
+@[main_result, cite troltzsch2010 "Chapter 4" (relation := adapted)]
 theorem ns_global_quadratic_growth_ssc (B : NavierStokesConvection V) (ι : V →L[ℝ] H)
     {ν α T c_p : ℝ} (hT : 0 ≤ T) {yd uStar u : ℝ → H} {yStar yStar' y y' p p' : ℝ → V}
     (hyStar : IsNSEvolutionCurve B ι ν T (nsForcing ι uStar) yStar yStar')
@@ -560,5 +562,669 @@ theorem ns_ssc_nonconvex_counterexample {α M : ℝ} (hM : (1 + α) / 2 < M) :
   linarith
 
 end Counterexample
+
+section WeakExistenceAndAdjointDuality
+
+open OptimizationDynamics.PDE.Parabolic.LionsMagenesTrace
+open OptimizationDynamics.PDE.Parabolic.FaedoGalerkinEvolution
+open OptimizationDynamics.PDE.Parabolic.LionsMagenesComplete
+open scoped ENNReal
+
+variable {V H : Type*}
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+  [TopologicalSpace.SeparableSpace V]
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+/-- Real bilinear inner product `(z, v) ↦ ⟪z, v⟫_ℝ` as a continuous bilinear map. -/
+def nsInnerCLM : V →L[ℝ] V →L[ℝ] ℝ :=
+  LinearMap.mkContinuous
+    { toFun := fun z ↦ innerSL ℝ z
+      map_add' := fun z₁ z₂ ↦ by ext v; exact inner_add_left z₁ z₂ v
+      map_smul' := fun c z ↦ by ext v; exact real_inner_smul_left z v c }
+    1 fun z ↦ ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ by
+      simpa [innerSL_apply_apply] using abs_real_inner_le_norm z v
+
+omit [CompleteSpace V] [TopologicalSpace.SeparableSpace V] in
+/-- Non-autonomous, non-symmetric linearized Navier–Stokes bilinear form around `y : ℝ → V`:
+`a_y(t; z, v) := ν ⟪z, v⟫_V + b(z, y t, v) + b(y t, z, v)`. -/
+def nsLinearizedForm (B : NavierStokesConvection V) (ν : ℝ) (y : ℝ → V) (t : ℝ) :
+    V →L[ℝ] V →L[ℝ] ℝ :=
+  ν • nsInnerCLM + B.form.flip (y t) + B.form (y t)
+
+omit [CompleteSpace V] [TopologicalSpace.SeparableSpace V] in
+/-- Evaluation formula for `nsLinearizedForm`. -/
+lemma nsLinearizedForm_apply (B : NavierStokesConvection V) (ν : ℝ) (y : ℝ → V) (t : ℝ)
+    (z v : V) :
+    nsLinearizedForm B ν y t z v =
+      ν * ⟪z, v⟫_ℝ + B.form z (y t) v + B.form (y t) z v := by
+  simp [nsLinearizedForm, nsInnerCLM, ContinuousLinearMap.flip_apply]
+
+omit [CompleteSpace V] [TopologicalSpace.SeparableSpace V] in
+/-- Non-autonomous backward adjoint Navier–Stokes bilinear form around `y : ℝ → V`:
+`a_y*(t; p, v) := a_y(t; v, p) = ν ⟪p, v⟫_V + b(v, y t, p) + b(y t, v, p)`. -/
+def nsAdjointForm (B : NavierStokesConvection V) (ν : ℝ) (y : ℝ → V) (t : ℝ) :
+    V →L[ℝ] V →L[ℝ] ℝ :=
+  (nsLinearizedForm B ν y t).flip
+
+omit [CompleteSpace V] [TopologicalSpace.SeparableSpace V] in
+/-- Evaluation formula for `nsAdjointForm`. -/
+lemma nsAdjointForm_apply (B : NavierStokesConvection V) (ν : ℝ) (y : ℝ → V) (t : ℝ)
+    (p v : V) :
+    nsAdjointForm B ν y t p v =
+      ν * ⟪p, v⟫_ℝ + B.form v (y t) p + B.form (y t) v p := by
+  rw [nsAdjointForm, ContinuousLinearMap.flip_apply, nsLinearizedForm_apply,
+    real_inner_comm v p]
+
+omit [CompleteSpace V] [TopologicalSpace.SeparableSpace V] in
+lemma nsLinearizedForm_continuousOn (B : NavierStokesConvection V) (ν : ℝ)
+    {T : ℝ} {y : ℝ → V} (hy : ContinuousOn y (Icc 0 T)) :
+    ContinuousOn (nsLinearizedForm B ν y) (Icc 0 T) := by
+  unfold nsLinearizedForm
+  exact (continuousOn_const.add (B.form.flip.continuous.comp_continuousOn hy)).add
+    (B.form.continuous.comp_continuousOn hy)
+
+omit [CompleteSpace V] [TopologicalSpace.SeparableSpace V] in
+lemma nsLinearizedForm_bound (B : NavierStokesConvection V) (ν : ℝ)
+    {T M_y : ℝ} {y : ℝ → V} (hy_bd : ∀ t ∈ Icc (0 : ℝ) T, ‖y t‖ ≤ M_y)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) (z v : V) :
+    |nsLinearizedForm B ν y t z v| ≤ (|ν| + 2 * ‖B.form‖ * M_y) * ‖z‖ * ‖v‖ := by
+  rw [nsLinearizedForm_apply]
+  have h1 : |ν * ⟪z, v⟫_ℝ| ≤ |ν| * ‖z‖ * ‖v‖ := by
+    rw [abs_mul, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (abs_real_inner_le_norm z v) (abs_nonneg ν)
+  have hB1 : |B.form z (y t) v| ≤ ‖B.form‖ * M_y * ‖z‖ * ‖v‖ := by
+    calc |B.form z (y t) v|
+        ≤ ‖B.form z (y t)‖ * ‖v‖ := Real.norm_eq_abs _ ▸ ContinuousLinearMap.le_opNorm _ _
+      _ ≤ (‖B.form z‖ * ‖y t‖) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
+      _ ≤ (‖B.form‖ * ‖z‖ * ‖y t‖) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _))
+              (norm_nonneg _)
+      _ ≤ (‖B.form‖ * ‖z‖ * M_y) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left (hy_bd t ht) (by positivity)) (norm_nonneg _)
+      _ = ‖B.form‖ * M_y * ‖z‖ * ‖v‖ := by ring
+  have hB2 : |B.form (y t) z v| ≤ ‖B.form‖ * M_y * ‖z‖ * ‖v‖ := by
+    calc |B.form (y t) z v|
+        ≤ ‖B.form (y t) z‖ * ‖v‖ := Real.norm_eq_abs _ ▸ ContinuousLinearMap.le_opNorm _ _
+      _ ≤ (‖B.form (y t)‖ * ‖z‖) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
+      _ ≤ (‖B.form‖ * ‖y t‖ * ‖z‖) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _))
+              (norm_nonneg _)
+      _ ≤ (‖B.form‖ * M_y * ‖z‖) * ‖v‖ :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left (hy_bd t ht) (norm_nonneg _)) (norm_nonneg _))
+              (norm_nonneg _)
+  calc |ν * ⟪z, v⟫_ℝ + B.form z (y t) v + B.form (y t) z v|
+      ≤ |ν * ⟪z, v⟫_ℝ| + |B.form z (y t) v| + |B.form (y t) z v| :=
+          (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
+    _ ≤ (|ν| + 2 * ‖B.form‖ * M_y) * ‖z‖ * ‖v‖ := by linarith
+
+omit [TopologicalSpace.SeparableSpace V] in
+lemma nsLinearizedForm_coercive (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    {ν T C_L M_y : ℝ} (hν : 0 < ν) (hCL : 0 ≤ C_L) {y : ℝ → V}
+    (hy_bd : ∀ t ∈ Icc (0 : ℝ) T, ‖y t‖ ≤ M_y)
+    (hLady : ∀ z w : V, |B.form z w z| ≤ C_L * ‖E.ι z‖ * ‖z‖ * ‖w‖)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) (z : V) :
+    (ν / 2) * ‖z‖ ^ 2 ≤
+      nsLinearizedForm B ν y t z z + (C_L ^ 2 * M_y ^ 2 / (2 * ν)) * ‖E.ι z‖ ^ 2 := by
+  rw [nsLinearizedForm_apply, B.self_zero (y t) z, add_zero, real_inner_self_eq_norm_sq]
+  have hL : |B.form z (y t) z| ≤ C_L * M_y * ‖E.ι z‖ * ‖z‖ := by
+    calc |B.form z (y t) z|
+        ≤ C_L * ‖E.ι z‖ * ‖z‖ * ‖y t‖ := hLady z (y t)
+      _ ≤ C_L * ‖E.ι z‖ * ‖z‖ * M_y :=
+            mul_le_mul_of_nonneg_left (hy_bd t ht) (by positivity)
+      _ = C_L * M_y * ‖E.ι z‖ * ‖z‖ := by ring
+  have hsq : 0 ≤ (ν * ‖z‖ - C_L * M_y * ‖E.ι z‖) ^ 2 := sq_nonneg _
+  have hyoung : C_L * M_y * ‖E.ι z‖ * ‖z‖ ≤
+      (ν / 2) * ‖z‖ ^ 2 + (C_L ^ 2 * M_y ^ 2 / (2 * ν)) * ‖E.ι z‖ ^ 2 := by
+    have hmul : (C_L * M_y * ‖E.ι z‖ * ‖z‖) * (2 * ν) ≤
+        ν ^ 2 * ‖z‖ ^ 2 + C_L ^ 2 * M_y ^ 2 * ‖E.ι z‖ ^ 2 := by linarith
+    calc C_L * M_y * ‖E.ι z‖ * ‖z‖
+        ≤ (ν ^ 2 * ‖z‖ ^ 2 + C_L ^ 2 * M_y ^ 2 * ‖E.ι z‖ ^ 2) / (2 * ν) :=
+            (le_div_iff₀ (by positivity : 0 < 2 * ν)).mpr hmul
+      _ = (ν / 2) * ‖z‖ ^ 2 + (C_L ^ 2 * M_y ^ 2 / (2 * ν)) * ‖E.ι z‖ ^ 2 := by
+            field_simp [hν.ne']
+  linarith [neg_le_abs (B.form z (y t) z)]
+
+omit [TopologicalSpace.SeparableSpace V] in
+lemma nsEmbedForce_memLp (E : EvolutionTriple V H) {T : ℝ}
+    (h : Lp H 2 (volume.restrict (Icc (0 : ℝ) T))) :
+    MemLp (fun s ↦ (InnerProductSpace.toDual ℝ V).symm ((innerSL ℝ (h s)).comp E.ι))
+      2 (volume.restrict (Icc (0 : ℝ) T)) := by
+  let R : H →L[ℝ] V :=
+    LinearMap.mkContinuous
+      { toFun := fun w ↦ (InnerProductSpace.toDual ℝ V).symm ((innerSL ℝ w).comp E.ι)
+        map_add' := fun w₁ w₂ ↦ by
+          apply (InnerProductSpace.toDual ℝ V).injective
+          ext v; simp [map_add]
+        map_smul' := fun c w ↦ by
+          apply (InnerProductSpace.toDual ℝ V).injective
+          ext v; simp [map_smul] }
+      ‖E.ι‖ fun w ↦ by
+        change ‖(InnerProductSpace.toDual ℝ V).symm ((innerSL ℝ w).comp E.ι)‖ ≤ _
+        rw [LinearIsometryEquiv.norm_map]
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
+        dsimp only [ContinuousLinearMap.comp_apply, innerSL_apply_apply]
+        calc |⟪w, E.ι v⟫_ℝ| ≤ ‖w‖ * ‖E.ι v‖ := abs_real_inner_le_norm _ _
+          _ ≤ ‖w‖ * (‖E.ι‖ * ‖v‖) := mul_le_mul_of_nonneg_left (E.ι.le_opNorm v) (norm_nonneg _)
+          _ = ‖E.ι‖ * ‖w‖ * ‖v‖ := by ring
+  exact R.comp_memLp h
+
+/-- Riesz representative in `L²(0, T; V)` of distributed forcing `t ↦ (v ↦ ⟪h t, E.ι v⟫_H)`. -/
+def nsEmbedForceLp (E : EvolutionTriple V H) {T : ℝ}
+    (h : Lp H 2 (volume.restrict (Icc (0 : ℝ) T))) :
+    Lp V 2 (volume.restrict (Icc (0 : ℝ) T)) :=
+  (nsEmbedForce_memLp E h).toLp _
+
+omit [TopologicalSpace.SeparableSpace V] in
+lemma nsEmbedForceLp_inner (E : EvolutionTriple V H) {T : ℝ}
+    (h : Lp H 2 (volume.restrict (Icc (0 : ℝ) T))) (v : V) :
+    ∀ᵐ s ∂(volume.restrict (Icc (0 : ℝ) T)),
+      ⟪nsEmbedForceLp E h s, v⟫_ℝ = ⟪h s, E.ι v⟫_ℝ := by
+  filter_upwards [MemLp.coeFn_toLp (nsEmbedForce_memLp E h)] with s hs
+  unfold nsEmbedForceLp
+  rw [hs]
+  exact congrArg (fun ℓ : StrongDual ℝ V ↦ ℓ v)
+    ((InnerProductSpace.toDual ℝ V).apply_symm_apply _)
+
+omit [TopologicalSpace.SeparableSpace V] in
+lemma nsEmbedForceLp_inner_fn (E : EvolutionTriple V H) {T : ℝ}
+    (h : Lp H 2 (volume.restrict (Icc (0 : ℝ) T))) (w : ℝ → V) :
+    ∀ᵐ s ∂(volume.restrict (Icc (0 : ℝ) T)),
+      ⟪nsEmbedForceLp E h s, w s⟫_ℝ = ⟪h s, E.ι (w s)⟫_ℝ := by
+  filter_upwards [MemLp.coeFn_toLp (nsEmbedForce_memLp E h)] with s hs
+  unfold nsEmbedForceLp
+  rw [hs]
+  exact congrArg (fun ℓ : StrongDual ℝ V ↦ ℓ (w s))
+    ((InnerProductSpace.toDual ℝ V).apply_symm_apply _)
+
+/-- **Genuine existence, uniqueness, and exact energy equality for the linearized 2D
+Navier–Stokes equation** (constructed directly via `lions_magenes_parabolic_wellposed` — zero
+assumed `IsNSLinearizedCurve`!). -/
+@[main_result, cite temam1997 "Chapter III" (relation := adapted)]
+theorem ns_linearized_exists_unique (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    {ν T C_L : ℝ} (hν : 0 < ν) (hT : 0 < T) (hCL : 0 ≤ C_L)
+    {y : ℝ → V} (hy_c : ContinuousOn y (Icc 0 T))
+    (hLady : ∀ z w : V, |B.form z w z| ≤ C_L * ‖E.ι z‖ * ‖z‖ * ‖w‖)
+    (h : Lp H 2 (volume.restrict (Icc (0 : ℝ) T))) :
+    let μT := volume.restrict (Icc (0 : ℝ) T)
+    let a := nsLinearizedForm B ν y
+    let f := nsEmbedForceLp E h
+    ∃ (z g_z : Lp V 2 μT) (z_tilde : ℝ → H),
+      IsWeakParabolicSol E a 0 f z ∧
+      HasWeakTimeDerivInit E T 0 z g_z ∧
+      ContinuousOn z_tilde (Icc 0 T) ∧
+      z_tilde 0 = 0 ∧
+      (∀ᵐ t ∂μT, z_tilde t = E.ι (z t)) ∧
+      (∀ t ∈ Icc 0 T,
+        ‖z_tilde t‖ ^ 2 + 2 * ∫ s in (0 : ℝ)..t, a s (z s) (z s) =
+          2 * ∫ s in (0 : ℝ)..t, ⟪h s, E.ι (z s)⟫_ℝ) ∧
+      (∀ z' : Lp V 2 μT, IsWeakParabolicSol E a 0 f z' → z' = z) := by
+  intro μT a f
+  obtain ⟨M_y, hM_y⟩ := isCompact_Icc.exists_bound_of_continuousOn hy_c
+  have hM_y_nn : 0 ≤ M_y := (norm_nonneg (y 0)).trans (hM_y 0 ⟨le_rfl, hT.le⟩)
+  have hA_meas : AEStronglyMeasurable a μT :=
+    (nsLinearizedForm_continuousOn B ν hy_c).aestronglyMeasurable measurableSet_Icc
+  have hM_nn : 0 ≤ |ν| + 2 * ‖B.form‖ * M_y := by positivity
+  obtain ⟨z, g_z, z_tilde, hz_w, hgz_w, hzt_c, hzt_0, hzt_ae, hzt_en, huniq, _, _⟩ :=
+    lions_magenes_parabolic_wellposed E hT (α := ν / 2)
+      (lam := C_L ^ 2 * M_y ^ 2 / (2 * ν)) (M := |ν| + 2 * ‖B.form‖ * M_y)
+      (by positivity) hM_nn a hA_meas
+      (fun s hs u v ↦ nsLinearizedForm_bound B ν hM_y hs u v)
+      (fun s hs v ↦ nsLinearizedForm_coercive E B hν hCL hM_y hLady hs v) 0 f
+  refine ⟨z, g_z, z_tilde, hz_w, hgz_w, hzt_c, hzt_0, hzt_ae, fun t ht ↦ ?_, huniq⟩
+  have he := hzt_en t ht
+  rw [norm_zero, zero_pow two_ne_zero, sub_zero] at he
+  have hcongr : ∫ s in (0 : ℝ)..t, ⟪f s, z s⟫_ℝ = ∫ s in (0 : ℝ)..t, ⟪h s, E.ι (z s)⟫_ℝ := by
+    rw [intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1]
+    exact integral_congr_ae
+      ((nsEmbedForceLp_inner_fn E h z).filter_mono
+        (ae_mono (Measure.restrict_mono (Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2))
+          le_rfl)))
+  rwa [hcongr] at he
+
+/-- **Genuine existence, uniqueness, and backward energy equality for the 2D Navier–Stokes
+adjoint PDE** (constructed directly via time-reversed `lions_magenes_parabolic_wellposed` — zero
+assumed `IsNSAdjointCurve`!). -/
+@[main_result, cite temam1997 "Chapter III" (relation := adapted)]
+theorem ns_adjoint_exists_unique (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    {ν T C_L : ℝ} (hν : 0 < ν) (hT : 0 < T) (hCL : 0 ≤ C_L)
+    {y : ℝ → V} (hy_c : ContinuousOn y (Icc 0 T))
+    (hLady : ∀ z w : V, |B.form z w z| ≤ C_L * ‖E.ι z‖ * ‖z‖ * ‖w‖)
+    (yd : Lp H 2 (volume.restrict (Icc (0 : ℝ) T))) :
+    let μT := volume.restrict (Icc (0 : ℝ) T)
+    let a := nsLinearizedForm B ν y
+    let q_H : Lp H 2 μT := -yd
+    ∃ (p : Lp V 2 μT) (p_tilde : ℝ → H),
+      ContinuousOn p_tilde (Icc 0 T) ∧
+      p_tilde T = 0 ∧
+      (∀ᵐ t ∂μT, p_tilde t = E.ι (p t)) ∧
+      (∀ (v : V) (φ : ℝ → ℝ),
+        ContinuousOn φ (Icc 0 T) →
+        (∀ s ∈ Icc 0 T, HasDerivAt φ (deriv φ s) s) →
+        ContinuousOn (deriv φ) (Icc 0 T) →
+        φ 0 = 0 →
+        (∫ s in (0 : ℝ)..T, ⟪E.ι (p s), E.ι v⟫_ℝ * deriv φ s) +
+          (∫ s in (0 : ℝ)..T, a s v (p s) * φ s) =
+          ∫ s in (0 : ℝ)..T, ⟪q_H s, E.ι v⟫_ℝ * φ s) := by
+  intro μT a q_H
+  let q : Lp V 2 μT := nsEmbedForceLp E q_H
+  have hrev_mp : MeasurePreserving (fun s : ℝ ↦ T - s) μT μT := by
+    have hm : Measurable (fun s : ℝ ↦ T - s) := measurable_const.sub measurable_id
+    refine ⟨hm, ?_⟩
+    ext s hs
+    rw [Measure.map_apply hm hs, Measure.restrict_apply (hm hs), Measure.restrict_apply hs,
+      show (fun x : ℝ ↦ T - x) ⁻¹' s ∩ Icc 0 T = (fun x : ℝ ↦ T - x) ⁻¹' (s ∩ Icc 0 T) by
+        ext x; simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_Icc]
+        exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h1, by linarith, by linarith⟩,
+          fun ⟨h1, h2, h3⟩ ↦ ⟨h1, by linarith, by linarith⟩⟩,
+      ← Measure.map_apply hm (hs.inter measurableSet_Icc),
+      (Measure.measurePreserving_sub_left (volume : Measure ℝ) T).map_eq]
+  obtain ⟨M_y, hM_y⟩ := isCompact_Icc.exists_bound_of_continuousOn hy_c
+  have hM_y_nn : 0 ≤ M_y := (norm_nonneg (y 0)).trans (hM_y 0 ⟨le_rfl, hT.le⟩)
+  let M : ℝ := |ν| + 2 * ‖B.form‖ * M_y
+  have hM_nn : 0 ≤ M := by positivity
+  let astar : ℝ → V →L[ℝ] V →L[ℝ] ℝ := fun s ↦ (a (T - s)).flip
+  let flipB1 : V →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ :=
+    LinearMap.mkContinuous
+      { toFun := fun w ↦ (B.form.flip w).flip
+        map_add' := fun w₁ w₂ ↦ by ext p v; simp
+        map_smul' := fun c w ↦ by ext p v; simp }
+      ‖B.form‖ fun w ↦ by
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun p ↦ ?_
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
+        change |B.form v w p| ≤ _
+        calc |B.form v w p|
+            ≤ ‖B.form v w‖ * ‖p‖ := Real.norm_eq_abs _ ▸ ContinuousLinearMap.le_opNorm _ _
+          _ ≤ (‖B.form v‖ * ‖w‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
+          _ ≤ (‖B.form‖ * ‖v‖ * ‖w‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _))
+                  (norm_nonneg _)
+          _ = ‖B.form‖ * ‖w‖ * ‖p‖ * ‖v‖ := by ring
+  let flipB2 : V →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ :=
+    LinearMap.mkContinuous
+      { toFun := fun w ↦ (B.form w).flip
+        map_add' := fun w₁ w₂ ↦ by ext p v; simp
+        map_smul' := fun c w ↦ by ext p v; simp }
+      ‖B.form‖ fun w ↦ by
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun p ↦ ?_
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
+        change |B.form w v p| ≤ _
+        calc |B.form w v p|
+            ≤ ‖B.form w v‖ * ‖p‖ := Real.norm_eq_abs _ ▸ ContinuousLinearMap.le_opNorm _ _
+          _ ≤ (‖B.form w‖ * ‖v‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
+          _ ≤ (‖B.form‖ * ‖w‖ * ‖v‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _))
+                  (norm_nonneg _)
+          _ = ‖B.form‖ * ‖w‖ * ‖p‖ * ‖v‖ := by ring
+  have hastar_eq : ∀ s : ℝ, astar s =
+      ν • nsInnerCLM + flipB1 (y (T - s)) + flipB2 (y (T - s)) := fun s ↦ by
+    ext p v
+    change nsLinearizedForm B ν y (T - s) v p = _
+    rw [nsLinearizedForm_apply, real_inner_comm p v]
+    simp [nsInnerCLM, flipB1, flipB2]
+  have hastar_c : ContinuousOn astar (Icc 0 T) := by
+    have hy_rev : ContinuousOn (fun s ↦ y (T - s)) (Icc 0 T) :=
+      hy_c.comp (continuous_const.sub continuous_id).continuousOn
+        fun s hs ↦ ⟨by change 0 ≤ T - s; linarith [hs.2],
+          by change T - s ≤ T; linarith [hs.1]⟩
+    exact ((continuousOn_const.add (flipB1.continuous.comp_continuousOn hy_rev)).add
+      (flipB2.continuous.comp_continuousOn hy_rev)).congr fun s _ ↦ hastar_eq s
+  have hastar_m : AEStronglyMeasurable astar μT := hastar_c.aestronglyMeasurable measurableSet_Icc
+  have hastar_bd : ∀ s ∈ Icc 0 T, ∀ u v : V, |astar s u v| ≤ M * ‖u‖ * ‖v‖ :=
+    fun s hs u v ↦ by
+      rw [show astar s u v = a (T - s) v u from rfl,
+        show M * ‖u‖ * ‖v‖ = M * ‖v‖ * ‖u‖ by ring]
+      exact nsLinearizedForm_bound B ν hM_y ⟨by linarith [hs.2], by linarith [hs.1]⟩ v u
+  have hastar_co : ∀ s ∈ Icc 0 T, ∀ v : V,
+      (ν / 2) * ‖v‖ ^ 2 ≤ astar s v v + (C_L ^ 2 * M_y ^ 2 / (2 * ν)) * ‖E.ι v‖ ^ 2 :=
+    fun s hs v ↦ nsLinearizedForm_coercive E B hν hCL hM_y hLady
+      ⟨by linarith [hs.2], by linarith [hs.1]⟩ v
+  let q_rev : Lp V 2 μT := ((Lp.memLp q).comp_measurePreserving hrev_mp).toLp (q ∘ fun s ↦ T - s)
+  obtain ⟨pr, _, pr_tilde, hpr_w, _, hprt_c, hprt_0, hprt_ae, _, _, _, _⟩ :=
+    lions_magenes_parabolic_wellposed E hT (α := ν / 2)
+      (lam := C_L ^ 2 * M_y ^ 2 / (2 * ν)) (M := M)
+      (by positivity) hM_nn astar hastar_m hastar_bd hastar_co 0 q_rev
+  let p : Lp V 2 μT := ((Lp.memLp pr).comp_measurePreserving hrev_mp).toLp (pr ∘ fun s ↦ T - s)
+  let p_tilde : ℝ → H := fun t ↦ pr_tilde (T - t)
+  refine ⟨p, p_tilde,
+    hprt_c.comp (continuous_const.sub continuous_id).continuousOn
+      fun t ht ↦ ⟨by change 0 ≤ T - t; linarith [ht.2], by change T - t ≤ T; linarith [ht.1]⟩,
+    by dsimp only [p_tilde]; rw [sub_self, hprt_0], ?_, ?_⟩
+  · filter_upwards [MemLp.coeFn_toLp ((Lp.memLp pr).comp_measurePreserving hrev_mp),
+      hrev_mp.quasiMeasurePreserving.ae hprt_ae] with t h1 h2
+    dsimp only [p_tilde, p]
+    rw [h1]; exact h2
+  · intro v φ hφ_c hφ_d hφ'_c hφ0
+    let χ : ℝ → ℝ := fun s ↦ φ (T - s)
+    have hχ_d : ∀ s ∈ Icc 0 T, HasDerivAt χ (-deriv φ (T - s)) s := fun s hs ↦
+      ((hφ_d (T - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩).comp s
+        ((hasDerivAt_const s T).sub (hasDerivAt_id' s))).congr_deriv (by ring)
+    have hχ'_eq : ∀ s ∈ Icc 0 T, deriv χ s = -deriv φ (T - s) := fun s hs ↦ (hχ_d s hs).deriv
+    have hw := hpr_w v χ
+      (hφ_c.comp (continuous_const.sub continuous_id).continuousOn
+        fun s hs ↦ ⟨by change 0 ≤ T - s; linarith [hs.2], by change T - s ≤ T; linarith [hs.1]⟩)
+      (fun s hs ↦ by rw [hχ'_eq s hs]; exact hχ_d s hs)
+      ((hφ'_c.comp (continuous_const.sub continuous_id).continuousOn
+        fun s hs ↦ ⟨by change 0 ≤ T - s; linarith [hs.2],
+          by change T - s ≤ T; linarith [hs.1]⟩).neg.congr fun s hs ↦ hχ'_eq s hs)
+      (by simp [χ, hφ0])
+    rw [inner_zero_left, mul_zero, zero_add] at hw
+    have hs1 : ∫ s in (0 : ℝ)..T, ⟪E.ι (pr s), E.ι v⟫_ℝ * deriv χ s =
+        -(∫ s in (0 : ℝ)..T, ⟪E.ι (p s), E.ι v⟫_ℝ * deriv φ s) := by
+      have hp_eq : ∫ s in (0 : ℝ)..T, ⟪E.ι (p s), E.ι v⟫_ℝ * deriv φ s =
+          ∫ s in (0 : ℝ)..T, ⟪E.ι (pr (T - s)), E.ι v⟫_ℝ * deriv φ s := by
+        rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        exact integral_congr_ae (by
+          filter_upwards [MemLp.coeFn_toLp
+            ((Lp.memLp pr).comp_measurePreserving hrev_mp)] with s hs
+          dsimp only [p]; rw [hs]; rfl)
+      rw [hp_eq, ← intervalIntegral.integral_neg]
+      have hcv := intervalIntegral.integral_comp_sub_left
+        (f := fun r ↦ ⟪E.ι (pr r), E.ι v⟫_ℝ * deriv χ r) (a := 0) (b := T) T
+      rw [show T - T = 0 by ring, sub_zero] at hcv
+      rw [← hcv]
+      exact intervalIntegral.integral_congr fun s hs ↦ by
+        rw [uIcc_of_le hT.le] at hs
+        rw [hχ'_eq (T - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩, sub_sub_cancel]; ring
+    have hs2 : ∫ s in (0 : ℝ)..T, astar s (pr s) v * χ s =
+        ∫ s in (0 : ℝ)..T, a s v (p s) * φ s := by
+      have hp_eq : ∫ s in (0 : ℝ)..T, a s v (p s) * φ s =
+          ∫ s in (0 : ℝ)..T, a s v (pr (T - s)) * φ s := by
+        rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        exact integral_congr_ae (by
+          filter_upwards [MemLp.coeFn_toLp
+            ((Lp.memLp pr).comp_measurePreserving hrev_mp)] with s hs
+          dsimp only [p]; rw [hs]; rfl)
+      rw [hp_eq]
+      have hcv := intervalIntegral.integral_comp_sub_left
+        (f := fun r ↦ astar r (pr r) v * χ r) (a := 0) (b := T) T
+      rw [show T - T = 0 by ring, sub_zero] at hcv
+      rw [← hcv]
+      exact intervalIntegral.integral_congr fun s _ ↦ by simp [astar, χ, sub_sub_cancel]
+    have hs3 : ∫ s in (0 : ℝ)..T, ⟪q_rev s, v⟫_ℝ * χ s =
+        ∫ s in (0 : ℝ)..T, ⟪q_H s, E.ι v⟫_ℝ * φ s := by
+      have hq1 : ∫ s in (0 : ℝ)..T, ⟪q_rev s, v⟫_ℝ * χ s =
+          ∫ s in (0 : ℝ)..T, ⟪q (T - s), v⟫_ℝ * χ s := by
+        rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        exact integral_congr_ae (by
+          filter_upwards [MemLp.coeFn_toLp
+            ((Lp.memLp q).comp_measurePreserving hrev_mp)] with s hs
+          dsimp only [q_rev]; rw [hs]; rfl)
+      have hq2 : ∫ s in (0 : ℝ)..T, ⟪q_H s, E.ι v⟫_ℝ * φ s =
+          ∫ s in (0 : ℝ)..T, ⟪q s, v⟫_ℝ * φ s := by
+        rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        exact integral_congr_ae (by
+          filter_upwards [nsEmbedForceLp_inner E q_H v] with s hs
+          rw [hs])
+      rw [hq1, hq2]
+      have hcv := intervalIntegral.integral_comp_sub_left
+        (f := fun r ↦ ⟪q r, v⟫_ℝ * φ r) (a := 0) (b := T) T
+      simpa [χ] using hcv
+    rw [hs1, hs2, hs3] at hw
+    linarith
+
+/-- **End-to-end constructed linearized state, backward adjoint, and exact reduced-gradient
+duality for 2D Navier–Stokes optimal control** (zero assumed `IsNSLinearizedCurve`, zero assumed
+`IsNSAdjointCurve`, zero assumed `HasDerivAt` / `ContinuousOn` on `z` or `p`!). -/
+@[main_result, cite temam1997 "Chapter III" (relation := adapted)]
+theorem ns_end_to_end_gradient_duality (E : EvolutionTriple V H) (B : NavierStokesConvection V)
+    {ν T C_L : ℝ} (hν : 0 < ν) (hT : 0 < T) (hCL : 0 ≤ C_L)
+    {y : ℝ → V} (hy_c : ContinuousOn y (Icc 0 T))
+    (hLady : ∀ z w : V, |B.form z w z| ≤ C_L * ‖E.ι z‖ * ‖z‖ * ‖w‖)
+    (q_H h : Lp H 2 (volume.restrict (Icc (0 : ℝ) T))) :
+    let μT := volume.restrict (Icc (0 : ℝ) T)
+    let a := nsLinearizedForm B ν y
+    ∃ (z p : Lp V 2 μT) (z_tilde p_tilde : ℝ → H),
+      IsWeakParabolicSol E a 0 (nsEmbedForceLp E h) z ∧
+      ContinuousOn z_tilde (Icc 0 T) ∧ z_tilde 0 = 0 ∧
+      ContinuousOn p_tilde (Icc 0 T) ∧ p_tilde T = 0 ∧
+      (∀ᵐ t ∂μT, z_tilde t = E.ι (z t)) ∧
+      (∀ᵐ t ∂μT, p_tilde t = E.ι (p t)) ∧
+      (∀ z' : Lp V 2 μT, IsWeakParabolicSol E a 0 (nsEmbedForceLp E h) z' → z' = z) ∧
+      ∫ r in (0 : ℝ)..T, ⟪h r, E.ι (p r)⟫_ℝ = ∫ r in (0 : ℝ)..T, ⟪q_H r, E.ι (z r)⟫_ℝ := by
+  intro μT a
+  obtain ⟨M_y, hM_y⟩ := isCompact_Icc.exists_bound_of_continuousOn hy_c
+  have hM_y_nn : 0 ≤ M_y := (norm_nonneg (y 0)).trans (hM_y 0 ⟨le_rfl, hT.le⟩)
+  let M : ℝ := |ν| + 2 * ‖B.form‖ * M_y
+  have hM_nn : 0 ≤ M := by positivity
+  have hA_meas : AEStronglyMeasurable a μT :=
+    (nsLinearizedForm_continuousOn B ν hy_c).aestronglyMeasurable measurableSet_Icc
+  have hA_bd : ∀ s ∈ Icc 0 T, ∀ u v : V, |a s u v| ≤ M * ‖u‖ * ‖v‖ :=
+    fun s hs u v ↦ nsLinearizedForm_bound B ν hM_y hs u v
+  have hA_co : ∀ s ∈ Icc 0 T, ∀ v : V,
+      (ν / 2) * ‖v‖ ^ 2 ≤ a s v v + (C_L ^ 2 * M_y ^ 2 / (2 * ν)) * ‖E.ι v‖ ^ 2 :=
+    fun s hs v ↦ nsLinearizedForm_coercive E B hν hCL hM_y hLady hs v
+  let f : Lp V 2 μT := nsEmbedForceLp E h
+  let q : Lp V 2 μT := nsEmbedForceLp E q_H
+  obtain ⟨z, _, z_tilde, hz_w, _, hzt_c, hzt_0, hzt_ae, _, hz_uniq, _, _⟩ :=
+    lions_magenes_parabolic_wellposed E hT (α := ν / 2)
+      (lam := C_L ^ 2 * M_y ^ 2 / (2 * ν)) (M := M)
+      (by positivity) hM_nn a hA_meas hA_bd hA_co 0 f
+  -- Construct backward adjoint `p` for arbitrary `q_H` via time reversal.
+  have hrev_mp : MeasurePreserving (fun s : ℝ ↦ T - s) μT μT := by
+    have hm : Measurable (fun s : ℝ ↦ T - s) := measurable_const.sub measurable_id
+    refine ⟨hm, ?_⟩
+    ext s hs
+    rw [Measure.map_apply hm hs, Measure.restrict_apply (hm hs), Measure.restrict_apply hs,
+      show (fun x : ℝ ↦ T - x) ⁻¹' s ∩ Icc 0 T = (fun x : ℝ ↦ T - x) ⁻¹' (s ∩ Icc 0 T) by
+        ext x; simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_Icc]
+        exact ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h1, by linarith, by linarith⟩,
+          fun ⟨h1, h2, h3⟩ ↦ ⟨h1, by linarith, by linarith⟩⟩,
+      ← Measure.map_apply hm (hs.inter measurableSet_Icc),
+      (Measure.measurePreserving_sub_left (volume : Measure ℝ) T).map_eq]
+  let astar : ℝ → V →L[ℝ] V →L[ℝ] ℝ := fun s ↦ (a (T - s)).flip
+  let flipB1 : V →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ :=
+    LinearMap.mkContinuous
+      { toFun := fun w ↦ (B.form.flip w).flip
+        map_add' := fun w₁ w₂ ↦ by ext p v; simp
+        map_smul' := fun c w ↦ by ext p v; simp }
+      ‖B.form‖ fun w ↦ by
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun p ↦ ?_
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
+        change |B.form v w p| ≤ _
+        calc |B.form v w p|
+            ≤ ‖B.form v w‖ * ‖p‖ := Real.norm_eq_abs _ ▸ ContinuousLinearMap.le_opNorm _ _
+          _ ≤ (‖B.form v‖ * ‖w‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
+          _ ≤ (‖B.form‖ * ‖v‖ * ‖w‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _))
+                  (norm_nonneg _)
+          _ = ‖B.form‖ * ‖w‖ * ‖p‖ * ‖v‖ := by ring
+  let flipB2 : V →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ :=
+    LinearMap.mkContinuous
+      { toFun := fun w ↦ (B.form w).flip
+        map_add' := fun w₁ w₂ ↦ by ext p v; simp
+        map_smul' := fun c w ↦ by ext p v; simp }
+      ‖B.form‖ fun w ↦ by
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun p ↦ ?_
+        refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
+        change |B.form w v p| ≤ _
+        calc |B.form w v p|
+            ≤ ‖B.form w v‖ * ‖p‖ := Real.norm_eq_abs _ ▸ ContinuousLinearMap.le_opNorm _ _
+          _ ≤ (‖B.form w‖ * ‖v‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
+          _ ≤ (‖B.form‖ * ‖w‖ * ‖v‖) * ‖p‖ :=
+                mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _))
+                  (norm_nonneg _)
+          _ = ‖B.form‖ * ‖w‖ * ‖p‖ * ‖v‖ := by ring
+  have hastar_m : AEStronglyMeasurable astar μT := by
+    have hy_rev : ContinuousOn (fun s ↦ y (T - s)) (Icc 0 T) :=
+      hy_c.comp (continuous_const.sub continuous_id).continuousOn
+        fun s hs ↦ ⟨by change 0 ≤ T - s; linarith [hs.2],
+          by change T - s ≤ T; linarith [hs.1]⟩
+    let c0 : V →L[ℝ] V →L[ℝ] ℝ := ν • nsInnerCLM
+    have hc : ContinuousOn astar (Icc 0 T) :=
+      (((continuousOn_const (c := c0)).add (flipB1.continuous.comp_continuousOn hy_rev)).add
+        (flipB2.continuous.comp_continuousOn hy_rev)).congr fun s _ ↦ by
+          ext p v
+          change nsLinearizedForm B ν y (T - s) v p = _
+          rw [nsLinearizedForm_apply, real_inner_comm p v]
+          simp [c0, nsInnerCLM, flipB1, flipB2]
+    exact hc.aestronglyMeasurable measurableSet_Icc
+  have hastar_bd : ∀ s ∈ Icc 0 T, ∀ u v : V, |astar s u v| ≤ M * ‖u‖ * ‖v‖ :=
+    fun s hs u v ↦ by
+      rw [show astar s u v = a (T - s) v u from rfl,
+        show M * ‖u‖ * ‖v‖ = M * ‖v‖ * ‖u‖ by ring]
+      exact hA_bd (T - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩ v u
+  have hastar_co : ∀ s ∈ Icc 0 T, ∀ v : V,
+      (ν / 2) * ‖v‖ ^ 2 ≤ astar s v v + (C_L ^ 2 * M_y ^ 2 / (2 * ν)) * ‖E.ι v‖ ^ 2 :=
+    fun s hs v ↦ hA_co (T - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩ v
+  let q_rev : Lp V 2 μT := ((Lp.memLp q).comp_measurePreserving hrev_mp).toLp (q ∘ fun s ↦ T - s)
+  obtain ⟨pr, _, pr_tilde, hpr_w, _, hprt_c, hprt_0, hprt_ae, _, _, _, _⟩ :=
+    lions_magenes_parabolic_wellposed E hT (α := ν / 2)
+      (lam := C_L ^ 2 * M_y ^ 2 / (2 * ν)) (M := M)
+      (by positivity) hM_nn astar hastar_m hastar_bd hastar_co 0 q_rev
+  let p : Lp V 2 μT := ((Lp.memLp pr).comp_measurePreserving hrev_mp).toLp (pr ∘ fun s ↦ T - s)
+  let p_tilde : ℝ → H := fun t ↦ pr_tilde (T - t)
+  have hpt_c : ContinuousOn p_tilde (Icc 0 T) :=
+    hprt_c.comp (continuous_const.sub continuous_id).continuousOn
+      fun t ht ↦ ⟨by change 0 ≤ T - t; linarith [ht.2], by change T - t ≤ T; linarith [ht.1]⟩
+  have hpt_T : p_tilde T = 0 := by dsimp only [p_tilde]; rw [sub_self, hprt_0]
+  have hpt_ae : ∀ᵐ t ∂μT, p_tilde t = E.ι (p t) := by
+    filter_upwards [MemLp.coeFn_toLp ((Lp.memLp pr).comp_measurePreserving hrev_mp),
+      hrev_mp.quasiMeasurePreserving.ae hprt_ae] with t h1 h2
+    dsimp only [p_tilde, p]; rw [h1]; exact h2
+  have hp_weak : ∀ (v : V) (φ : ℝ → ℝ),
+      ContinuousOn φ (Icc 0 T) →
+      (∀ s ∈ Icc 0 T, HasDerivAt φ (deriv φ s) s) →
+      ContinuousOn (deriv φ) (Icc 0 T) →
+      φ 0 = 0 →
+      (∫ s in (0 : ℝ)..T, ⟪E.ι (p s), E.ι v⟫_ℝ * deriv φ s) +
+        (∫ s in (0 : ℝ)..T, a s v (p s) * φ s) =
+        φ T * ⟪(0 : H), E.ι v⟫_ℝ + ∫ s in (0 : ℝ)..T, ⟪q s, v⟫_ℝ * φ s := by
+    intro v φ hφ_c hφ_d hφ'_c hφ0
+    let χ : ℝ → ℝ := fun s ↦ φ (T - s)
+    have hχ_d : ∀ s ∈ Icc 0 T, HasDerivAt χ (-deriv φ (T - s)) s := fun s hs ↦
+      ((hφ_d (T - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩).comp s
+        ((hasDerivAt_const s T).sub (hasDerivAt_id' s))).congr_deriv (by ring)
+    have hχ'_eq : ∀ s ∈ Icc 0 T, deriv χ s = -deriv φ (T - s) := fun s hs ↦ (hχ_d s hs).deriv
+    have hw := hpr_w v χ
+      (hφ_c.comp (continuous_const.sub continuous_id).continuousOn
+        fun s hs ↦ ⟨by change 0 ≤ T - s; linarith [hs.2], by change T - s ≤ T; linarith [hs.1]⟩)
+      (fun s hs ↦ by rw [hχ'_eq s hs]; exact hχ_d s hs)
+      ((hφ'_c.comp (continuous_const.sub continuous_id).continuousOn
+        fun s hs ↦ ⟨by change 0 ≤ T - s; linarith [hs.2],
+          by change T - s ≤ T; linarith [hs.1]⟩).neg.congr fun s hs ↦ hχ'_eq s hs)
+      (by simp [χ, hφ0])
+    have hs1 : ∫ s in (0 : ℝ)..T, ⟪E.ι (pr s), E.ι v⟫_ℝ * deriv χ s =
+        -(∫ s in (0 : ℝ)..T, ⟪E.ι (p s), E.ι v⟫_ℝ * deriv φ s) := by
+      have hp_eq : ∫ s in (0 : ℝ)..T, ⟪E.ι (p s), E.ι v⟫_ℝ * deriv φ s =
+          ∫ s in (0 : ℝ)..T, ⟪E.ι (pr (T - s)), E.ι v⟫_ℝ * deriv φ s := by
+        rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        exact integral_congr_ae (by
+          filter_upwards [MemLp.coeFn_toLp
+            ((Lp.memLp pr).comp_measurePreserving hrev_mp)] with s hs
+          dsimp only [p]; rw [hs]; rfl)
+      rw [hp_eq, ← intervalIntegral.integral_neg]
+      have hcv := intervalIntegral.integral_comp_sub_left
+        (f := fun r ↦ ⟪E.ι (pr r), E.ι v⟫_ℝ * deriv χ r) (a := 0) (b := T) T
+      rw [show T - T = 0 by ring, sub_zero] at hcv
+      rw [← hcv]
+      exact intervalIntegral.integral_congr fun s hs ↦ by
+        rw [uIcc_of_le hT.le] at hs
+        rw [hχ'_eq (T - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩, sub_sub_cancel]; ring
+    have hs2 : ∫ s in (0 : ℝ)..T, astar s (pr s) v * χ s =
+        ∫ s in (0 : ℝ)..T, a s v (p s) * φ s := by
+      have hp_eq : ∫ s in (0 : ℝ)..T, a s v (p s) * φ s =
+          ∫ s in (0 : ℝ)..T, a s v (pr (T - s)) * φ s := by
+        rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        exact integral_congr_ae (by
+          filter_upwards [MemLp.coeFn_toLp
+            ((Lp.memLp pr).comp_measurePreserving hrev_mp)] with s hs
+          dsimp only [p]; rw [hs]; rfl)
+      rw [hp_eq]
+      have hcv := intervalIntegral.integral_comp_sub_left
+        (f := fun r ↦ astar r (pr r) v * χ r) (a := 0) (b := T) T
+      rw [show T - T = 0 by ring, sub_zero] at hcv
+      rw [← hcv]
+      exact intervalIntegral.integral_congr fun s _ ↦ by simp [astar, χ, sub_sub_cancel]
+    have hs3 : ∫ s in (0 : ℝ)..T, ⟪q_rev s, v⟫_ℝ * χ s =
+        ∫ s in (0 : ℝ)..T, ⟪q s, v⟫_ℝ * φ s := by
+      have hq_eq : ∫ s in (0 : ℝ)..T, ⟪q_rev s, v⟫_ℝ * χ s =
+          ∫ s in (0 : ℝ)..T, ⟪q (T - s), v⟫_ℝ * χ s := by
+        rw [intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc,
+          ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+        exact integral_congr_ae (by
+          filter_upwards [MemLp.coeFn_toLp
+            ((Lp.memLp q).comp_measurePreserving hrev_mp)] with s hs
+          dsimp only [q_rev]; rw [hs]; rfl)
+      rw [hq_eq]
+      have hcv := intervalIntegral.integral_comp_sub_left
+        (f := fun r ↦ ⟪q r, v⟫_ℝ * φ r) (a := 0) (b := T) T
+      simpa [χ] using hcv
+    rw [hs1, hs2, hs3, inner_zero_left, mul_zero, zero_add] at hw
+    rw [inner_zero_left, mul_zero, zero_add]; linarith
+  have hdual := lions_magenes_adjoint_duality E hT hM_nn a hA_meas hA_bd hz_w hp_weak
+    hzt_c hzt_0 hzt_ae hpt_c hpt_T hpt_ae
+  rw [inner_zero_right, inner_zero_left, sub_self] at hdual
+  have hcf : ∫ r in (0 : ℝ)..T, (⟪f r, p r⟫_ℝ - ⟪q r, z r⟫_ℝ) =
+      (∫ r in (0 : ℝ)..T, ⟪h r, E.ι (p r)⟫_ℝ) - ∫ r in (0 : ℝ)..T, ⟪q_H r, E.ι (z r)⟫_ℝ := by
+    have hif : IntervalIntegrable (fun r ↦ ⟪h r, E.ι (p r)⟫_ℝ) volume 0 T := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le]
+      have hsq : IntegrableOn (fun r ↦ ⟪h r, E.ι (p r)⟫_ℝ) (Icc 0 T) volume :=
+        (((Lp.memLp h).integrable_norm_rpow (by norm_num) (by norm_num)).congr
+            (Eventually.of_forall fun _ ↦ Real.rpow_two _) |>.add
+          ((((Lp.memLp p).integrable_norm_rpow (by norm_num) (by norm_num)).congr
+            (Eventually.of_forall fun _ ↦ Real.rpow_two _)).const_mul (‖E.ι‖ ^ 2))).mono'
+          ((Lp.memLp h).aestronglyMeasurable.inner
+            (E.ι.continuous.comp_aestronglyMeasurable (Lp.memLp p).aestronglyMeasurable))
+          (Eventually.of_forall fun r ↦ by
+            change |⟪h r, E.ι (p r)⟫_ℝ| ≤ ‖h r‖ ^ 2 + ‖E.ι‖ ^ 2 * ‖p r‖ ^ 2
+            have hcs : |⟪h r, E.ι (p r)⟫_ℝ| ≤ ‖h r‖ * (‖E.ι‖ * ‖p r‖) :=
+              (abs_real_inner_le_norm _ _).trans
+                (mul_le_mul_of_nonneg_left (E.ι.le_opNorm _) (norm_nonneg _))
+            nlinarith [sq_nonneg (‖h r‖ - ‖E.ι‖ * ‖p r‖)])
+      exact hsq.mono_set Ioc_subset_Icc_self
+    have hiq : IntervalIntegrable (fun r ↦ ⟪q_H r, E.ι (z r)⟫_ℝ) volume 0 T := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le]
+      have hsq : IntegrableOn (fun r ↦ ⟪q_H r, E.ι (z r)⟫_ℝ) (Icc 0 T) volume :=
+        (((Lp.memLp q_H).integrable_norm_rpow (by norm_num) (by norm_num)).congr
+            (Eventually.of_forall fun _ ↦ Real.rpow_two _) |>.add
+          ((((Lp.memLp z).integrable_norm_rpow (by norm_num) (by norm_num)).congr
+            (Eventually.of_forall fun _ ↦ Real.rpow_two _)).const_mul (‖E.ι‖ ^ 2))).mono'
+          ((Lp.memLp q_H).aestronglyMeasurable.inner
+            (E.ι.continuous.comp_aestronglyMeasurable (Lp.memLp z).aestronglyMeasurable))
+          (Eventually.of_forall fun r ↦ by
+            change |⟪q_H r, E.ι (z r)⟫_ℝ| ≤ ‖q_H r‖ ^ 2 + ‖E.ι‖ ^ 2 * ‖z r‖ ^ 2
+            have hcs : |⟪q_H r, E.ι (z r)⟫_ℝ| ≤ ‖q_H r‖ * (‖E.ι‖ * ‖z r‖) :=
+              (abs_real_inner_le_norm _ _).trans
+                (mul_le_mul_of_nonneg_left (E.ι.le_opNorm _) (norm_nonneg _))
+            nlinarith [sq_nonneg (‖q_H r‖ - ‖E.ι‖ * ‖z r‖)])
+      exact hsq.mono_set Ioc_subset_Icc_self
+    rw [← intervalIntegral.integral_sub hif hiq,
+      intervalIntegral.integral_of_le hT.le, intervalIntegral.integral_of_le hT.le,
+      ← MeasureTheory.integral_Icc_eq_integral_Ioc, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+    refine integral_congr_ae ?_
+    filter_upwards [nsEmbedForceLp_inner_fn E h p, nsEmbedForceLp_inner_fn E q_H z] with r h1 h2
+    rw [h1, h2]
+  exact ⟨z, p, z_tilde, p_tilde, hz_w, hzt_c, hzt_0, hpt_c, hpt_T, hzt_ae, hpt_ae, hz_uniq,
+    by linarith [hdual, hcf]⟩
+
+end WeakExistenceAndAdjointDuality
 
 end OptimizationDynamics.OptimalControl.NavierStokesControl

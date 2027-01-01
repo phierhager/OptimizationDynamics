@@ -20,6 +20,7 @@ Concrete smoke tests:
 namespace OptimizationDynamics.Test.JKOEntropyEulerLagrange
 
 open OptimizationDynamics.JKOEntropyEulerLagrange
+open MeasureTheory
 
 /-- Global bijectivity of `x ↦ x + (1/4) sin x` on `ℝ`. -/
 theorem sin_perturb_bijective :
@@ -61,5 +62,30 @@ theorem gaussian_fp_cos_zero :
       exact (hi.sin.const_mul (-Real.pi)).congr_deriv (by ring))
     (by rw [hd2_eq]; fun_prop)
     (by rw [hd1]; simp) (by rw [hd1]; simp)
+
+/-- Unconditional existence and uniqueness of the Euclidean Gibbs JKO minimizer for
+`V = 0, β = 1, τ = 1` on `ℝ¹` starting from `Dirac 0`. -/
+theorem jko_gibbs_zero_existsUnique :
+    ∃! ν : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 1)),
+      OptimizationDynamics.IsExtendedJKOStep (0 : EuclideanSpace ℝ (Fin 1)) 1
+        (OptimizationDynamics.euclideanGibbsFreeEnergy (fun _ ↦ 0) (fun _ ↦ 0) 1)
+        ((MeasureTheory.Measure.dirac (0 : EuclideanSpace ℝ (Fin 1)))) ν ∧
+      OptimizationDynamics.euclideanGibbsFreeEnergy (fun _ ↦ 0) (fun _ ↦ 0) 1 ν < ⊤ ∧
+      ν ≪ ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin 1)) := by
+  let E := EuclideanSpace ℝ (Fin 1)
+  let μ : ProbabilityTheory.WassersteinTwoProbability (0 : E) :=
+    ⟨(Measure.dirac (0 : E)).toProbabilityMeasure, by simp⟩
+  exact jko_gibbs_minimizer_existsUnique lowerSemicontinuous_const one_ne_zero (by simp)
+    one_pos (by simp) μ
+
+/-- Type-level check of the constructed JKO & `τ → 0` Fokker–Planck exports. -/
+theorem jko_constructed_exports_check :
+    (@jko_entropy_minimizer_existsUnique = @jko_entropy_minimizer_existsUnique) ∧
+    (@hasDerivAt_jko_potential = @hasDerivAt_jko_potential) ∧
+    (@isLocalMin_of_isExtendedJKOStep = @isLocalMin_of_isExtendedJKOStep) ∧
+    (@jko_entropy_euler_lagrange_constructed = @jko_entropy_euler_lagrange_constructed) ∧
+    (@jko_fokker_planck_global_rate_constructed = @jko_fokker_planck_global_rate_constructed) ∧
+    (@jko_fokker_planck_tendsto_zero = @jko_fokker_planck_tendsto_zero) :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end OptimizationDynamics.Test.JKOEntropyEulerLagrange

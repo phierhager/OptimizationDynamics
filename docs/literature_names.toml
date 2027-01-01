@@ -5627,6 +5627,32 @@
 "OptimizationDynamics.OptimalControl.BangBangEllipticControl.casas_elliptic_tracking_growth" = "Bang-bang elliptic tracking L¹ structural growth and uniqueness"
 "OptimizationDynamics.OptimalControl.BangBangEllipticControl.casas_elliptic_tracking_growth_kappa1" = "Quadratic L¹+tracking growth for elliptic bang-bang control (κ = 1)"
 
+"OptimizationDynamics.OptimalControl.NavierStokesControl.ns_adjoint_exists_unique" = "Weak well-posedness of the backward Navier–Stokes adjoint equation"
+"OptimizationDynamics.OptimalControl.NavierStokesControl.ns_end_to_end_gradient_duality" = "End-to-end reduced-gradient duality for evolutionary Navier–Stokes control"
+"OptimizationDynamics.OptimalControl.NavierStokesControl.ns_linearized_exists_unique" = "Weak well-posedness of the linearized Navier–Stokes state equation"
+
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_doubleWell_integral_le_nd" = "Modica–Mortola double-well integral vanishing bound"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_doubleWell_tendsto_zero_nd" = "Modica–Mortola phase-separation double-well convergence"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_energy_ge_planar_sub_l1_nd" = "Planar Modica–Mortola quantitative lower bound"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_energy_ge_tv_nd" = "Modica–Mortola energy lower bound by isotropic total variation"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_liminf_bv_nd" = "d-D BV isotropic total-variation Modica–Mortola Γ-liminf"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_liminf_perimeter_nd" = "d-D De Giorgi perimeter Modica–Mortola Γ-liminf"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_liminf_planar_nd" = "Planar d-D Modica–Mortola Γ-liminf inequality"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_planar_energy_eq_nd" = "Exact slicing identity for planar tanh transition energy"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_planar_energy_gap_le_nd" = "Exponential convergence rate for planar Modica–Mortola recovery"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_planar_energy_tendsto_nd" = "Exact surface-tension limit of planar tanh recovery sequence"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_planar_l1_tendsto_nd" = "L¹ convergence of planar tanh recovery sequence"
+"OptimizationDynamics.OptimalControl.ModicaMortolaND.mm_pointwise_amgm_nd" = "Pointwise d-D Modica–Mortola AM-GM inequality"
+
+"OptimizationDynamics.JKOEntropyEulerLagrange.hasDerivAt_jko_potential" = "First variation of the potential energy functional"
+"OptimizationDynamics.JKOEntropyEulerLagrange.jko_entropy_euler_lagrange_constructed" = "Entropic JKO Euler–Lagrange equation from the constructed minimizer"
+"OptimizationDynamics.JKOEntropyEulerLagrange.jko_entropy_minimizer_existsUnique" = "Existence and uniqueness of the entropic JKO step minimizer"
+"OptimizationDynamics.JKOEntropyEulerLagrange.jko_fokker_planck_global_rate_constructed" = "Global O(τ) weak Fokker–Planck rate from constructed JKO iterates"
+"OptimizationDynamics.JKOEntropyEulerLagrange.jko_gibbs_minimizer_existsUnique" = "Existence and uniqueness of the Gibbs-reference JKO step minimizer"
+
+"OptimizationDynamics.OptimalControl.SemilinearTorusSSC.torus_cubic_pde_exists_unique" = "Small-data well-posedness of cubic semilinear elliptic PDE on 𝕋^d (d ≤ 3)"
+"OptimizationDynamics.OptimalControl.SemilinearTorusSSC.torus_semilinear_pde_exists_unique" = "Well-posedness of Lipschitz semilinear elliptic PDE on 𝕋^d"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

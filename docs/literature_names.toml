@@ -5611,6 +5611,11 @@
 "OptimizationDynamics.Systems.ChowRashevskii.chow_rashevskii_orbit_isOpen" = "Openness of Lie-bracket-generating orbits (Chow–Rashevskii)"
 "OptimizationDynamics.Systems.ChowRashevskii.smoothFlow_bch_commutator" = "Baker–Campbell–Hausdorff second-order commutator flow expansion"
 
+"OptimizationDynamics.NonlinearMasterFBSDE.genNonlinMasterData_isPengWuMonotone" = "Peng–Wu monotonicity for the general non-LQ master FBSDE family"
+"OptimizationDynamics.NonlinearMasterFBSDE.genNonlinMaster_existsUnique_multiWiener" = "Well-posedness of the general non-LQ Peng–Wu master FBSDE"
+"OptimizationDynamics.NonlinearMasterFBSDE.master_decoupling_lipschitz_L2" = "Global L² Lipschitz continuity of the nonlinear master decoupling field"
+"OptimizationDynamics.NonlinearMasterFBSDE.pengWu_ito_duality_identity" = "Itô duality identity for coupled Peng–Wu FBSDEs"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

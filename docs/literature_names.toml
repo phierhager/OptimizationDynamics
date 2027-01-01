@@ -5675,6 +5675,10 @@
 "OptimizationDynamics.PDE.Parabolic.LerayHopfExistence2D.leray_hopf_2d_exists_strongDual" = "2D Leray–Hopf weak solution existence (V* dual forcing)"
 "OptimizationDynamics.PDE.Parabolic.LerayHopfExistence2D.ns_convection_limit_L2" = "Nonlinear convection limit passage in L²(0, T; V) (Temam Lemma 3.2)"
 
+"OptimizationDynamics.InfDimLQRComplete.infDimLQR_complete_coercive_exp_stable" = "Complete coercive infinite-dimensional LQR synthesis and exponential stabilization"
+"OptimizationDynamics.InfDimLQRComplete.infDimLQR_complete_synthesis" = "Unconditional infinite-dimensional C₀-semigroup LQR Riccati synthesis"
+"OptimizationDynamics.InfDimLQRComplete.infDimLQR_exp_stable_of_coercive" = "Exponential LQR closed-loop stability under coercive observation"
+
 [interfaces]
 "OptimizationDynamics.OnlineLearning.hedgeIterate" = { name = "Hedge trajectory from uniform weights", source = "freund1997", locator = "Hedge update with equal initial weights" }
 "OptimizationDynamics.OnlineLearning.hedgeStep" = { name = "Normalized exponential multiplicative-weights step", source = "freund1997", locator = "Hedge exponential-loss update" }

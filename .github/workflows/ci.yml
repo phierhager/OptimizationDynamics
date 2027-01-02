@@ -55,27 +55,27 @@ jobs:
           build: false
           test: false
           lint: false
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-l0
         with:
           path: .lake/layer-cache/L0-foundations.tar.gz
           key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-l1
         with:
           path: .lake/layer-cache/L1-core.tar.gz
           key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-l2
         with:
           path: .lake/layer-cache/L2-mid.tar.gz
           key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-l3
         with:
           path: .lake/layer-cache/L3-upper.tar.gz
           key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-l4
         with:
           path: .lake/layer-cache/L4-top.tar.gz
@@ -142,27 +142,27 @@ jobs:
           build: false
           test: false
           lint: false
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L0-foundations.tar.gz
           key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L1-core.tar.gz
           key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L2-mid.tar.gz
           key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L3-upper.tar.gz
           key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L4-top.tar.gz
           key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
@@ -214,27 +214,27 @@ jobs:
           build: false
           test: false
           lint: false
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L0-foundations.tar.gz
           key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L1-core.tar.gz
           key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L2-mid.tar.gz
           key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L3-upper.tar.gz
           key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L4-top.tar.gz
           key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
@@ -294,27 +294,27 @@ jobs:
           build: false
           test: false
           lint: false
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L0-foundations.tar.gz
           key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L1-core.tar.gz
           key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L2-mid.tar.gz
           key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L3-upper.tar.gz
           key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L4-top.tar.gz
           key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}
@@ -365,27 +365,27 @@ jobs:
           build: false
           test: false
           lint: false
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L0-foundations.tar.gz
           key: ${{ runner.os }}-lake-L0-foundations-${{ needs.layer-keys.outputs.L0_foundations }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L1-core.tar.gz
           key: ${{ runner.os }}-lake-L1-core-${{ needs.layer-keys.outputs.L1_core }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L2-mid.tar.gz
           key: ${{ runner.os }}-lake-L2-mid-${{ needs.layer-keys.outputs.L2_mid }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L3-upper.tar.gz
           key: ${{ runner.os }}-lake-L3-upper-${{ needs.layer-keys.outputs.L3_upper }}
           fail-on-cache-miss: true
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .lake/layer-cache/L4-top.tar.gz
           key: ${{ runner.os }}-lake-L4-top-${{ needs.layer-keys.outputs.L4_top }}

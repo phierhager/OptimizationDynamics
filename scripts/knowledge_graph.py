@@ -458,7 +458,11 @@ def registry_records(root: Path) -> dict[str, Json]:
             entry["record_url"] = publication.get("record_url")
         for name in {record["current_declaration"], *record["bindings"]}:
             if name:
-                by_declaration[name] = entry
+                by_declaration[name] = (
+                    entry
+                    if name == record["current_declaration"]
+                    else {**entry, "historical": True}
+                )
     return by_declaration
 
 
@@ -867,7 +871,7 @@ def build(
     missing = [
         name
         for name, record in records.items()
-        if record["lifecycle"] == "active" and name not in names
+        if record["lifecycle"] == "active" and not record.get("historical") and name not in names
     ]
     if missing:
         raise ValueError(f"Registry results missing from the graph: {sorted(missing)[:10]}")

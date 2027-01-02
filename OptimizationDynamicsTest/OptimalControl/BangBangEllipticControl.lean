@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.BangBangEllipticControl
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-! # Tests for bang-bang and directional-sparsity elliptic PDE control -/
 

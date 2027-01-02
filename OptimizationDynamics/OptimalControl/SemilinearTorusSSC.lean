@@ -6,14 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.PSeries
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import OptimizationDynamics.OptimalControl.SemilinearConeSSC
-public import OptimizationDynamics.OptimalControl.SemilinearSSC
 public import OptimizationDynamics.PDE.Elliptic.TorusSobolev
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Topology.MetricSpace.Contracting
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.PSeries
 
 /-! # Multidimensional `𝕋^d` (`d ≤ 3`) semilinear elliptic control and critical-cone SSC
 

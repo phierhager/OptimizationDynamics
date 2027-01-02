@@ -6,11 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.RingTheory.Polynomial.Chebyshev
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Analysis.InnerProductSpace.Basic -- shake: keep
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # PCG Chebyshev Convergence and Hackbusch Two-Grid / W-Cycle Multigrid Contraction

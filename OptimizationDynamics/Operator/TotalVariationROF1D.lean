@@ -5,18 +5,21 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.Fintype.Fin
-public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # 1D Total-Variation (ROF) Denoising, Fenchel Dual, Contrast Loss, and Bregman Recovery

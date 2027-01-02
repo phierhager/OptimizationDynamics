@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.MeanField.LQMFGAndApproxNash
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Tests for LQ-MFG vs. LQ-MFC, Price of Anarchy, and `ε_N`-Nash Property

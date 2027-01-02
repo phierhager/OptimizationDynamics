@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.OptimalTransport.OttoVillaniMeasureHWI
+public import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Tests for Real `d`-D Measure-Space Otto–Villani HWI, Gross LSI, Talagrand `T₂`, and Poincaré

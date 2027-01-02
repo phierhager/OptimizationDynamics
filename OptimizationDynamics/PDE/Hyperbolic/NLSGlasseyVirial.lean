@@ -6,14 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityBox
-import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-! # Focusing NLS conservation laws, Glassey virial identity, and finite-time blow-up
 

@@ -5,12 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.NumberTheory.ZetaValues
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.NumberTheory.ZetaValues
 
 /-! # Karhunen–Loève Expansions of Brownian Motion and Brownian Bridge
 

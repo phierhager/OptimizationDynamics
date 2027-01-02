@@ -6,11 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.EthierKurtzAndDonsker
-public import OptimizationDynamics.Dynamics.TrotterKato
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import OptimizationDynamics.Dynamics.TrotterKato
 
 /-! # Ethier–Kurtz Markov-Chain Convergence via Trotter–Kato (No `hyosida` Hypothesis)
 

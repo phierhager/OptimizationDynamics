@@ -5,15 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Basic.Complex.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The Lax–Richtmyer Equivalence Theorem and von Neumann Stability Analysis

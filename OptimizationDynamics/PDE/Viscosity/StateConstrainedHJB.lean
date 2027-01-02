@@ -6,16 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.HamiltonJacobi.MultidimHomogenization
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # State-Constrained Hamilton–Jacobi–Bellman Equations (Soner 1986)

@@ -5,14 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Folk Theorem of Evolutionary Games, Price Equation, and Rock–Paper–Scissors Hamiltonian

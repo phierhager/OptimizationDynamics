@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Systems.SontagISSSmallGain
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Tests for Sontag ISS-Lyapunov Sufficiency, Small-Gain & Willems Passivity `L²` Gain

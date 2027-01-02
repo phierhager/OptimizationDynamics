@@ -6,13 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Topology.Algebra.InfiniteSum.Order
-public import Mathlib.Topology.MetricSpace.Bounded
-public import OptimizationDynamics.PDE.Elliptic.Variational
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Analysis.RCLike.Lemmas
 
 /-!
 # Fourier Sobolev Spaces on the `d`-Torus and 2D Box Sine-Series `H²` Regularity

@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Foundations.Analysis.SewingLemma
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!
 # Young ODE Well-Posedness and Gubinelli Controlled Rough Paths

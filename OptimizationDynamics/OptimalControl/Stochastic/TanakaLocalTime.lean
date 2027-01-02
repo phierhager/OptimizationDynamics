@@ -5,13 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
-public import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
 import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import OptimizationDynamics.Probability.ItoFormula
+public import OptimizationDynamics.Probability.WienerItoProcess
+import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
+import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 
 /-! # Tanaka's Formula, Brownian Local Time & Occupation-Time Identity
 

@@ -5,27 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import OptimizationDynamics.Foundations.MeasureTheory.Integral.CalderonZygmundOperator
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.ContinuousHausdorffYoung
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.HardyLittlewoodAndMarcinkiewicz
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Fourier.Inversion
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.CategoryTheory.Category.Init
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.ContinuousHausdorffYoung
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.HardyLittlewoodAndMarcinkiewicz
 
 /-! # Calderón–Zygmund `L^p` elliptic regularity and Riesz transforms on `ℝ^d`
 

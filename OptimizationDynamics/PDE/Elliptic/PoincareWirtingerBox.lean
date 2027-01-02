@@ -6,16 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.MeasureTheory.Constructions.Pi
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-! # Unconditional `d`-D Poincaré–Wirtinger and Friedrichs–Poincaré inequalities on boxes
 

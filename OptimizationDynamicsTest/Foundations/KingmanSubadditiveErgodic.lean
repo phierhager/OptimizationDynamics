@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.NormNum
 public import OptimizationDynamics.Foundations.MeasureTheory.Integral.KingmanSubadditiveErgodic
+public import Mathlib.Dynamics.BirkhoffSum.Average
 
 /-!
 # Tests for Fekete's Lemma, Kingman's Subadditive Ergodic Theorem, and Furstenberg–Kesten Theorem

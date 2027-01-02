@@ -6,6 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Learning.BlackwellApproachability
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Tests for Blackwell (1956) Approachability and Regret Matching

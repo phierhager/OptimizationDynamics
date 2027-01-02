@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Viscosity.GeneralCrandallIshii
 public import OptimizationDynamics.PDE.Viscosity.SecondOrderParabolic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.Compactness.Compact
+public import OptimizationDynamics.PDE.Viscosity.AlexandrovCrandallIshii
+import OptimizationDynamics.PDE.Viscosity.GeneralCrandallIshii
 
 /-!
 # General Parabolic Crandall–Ishii Theorem & Comparison Principle (CIL §8, Theorems 8.2 & 8.3)

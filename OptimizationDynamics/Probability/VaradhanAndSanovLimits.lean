@@ -7,8 +7,9 @@ module
 
 public import OptimizationDynamics.Probability.SanovAndCramerPi
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Topology.Compactness.Compact
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # Sanov Limits, Topological Gärtner–Ellis, Varadhan's Lemma & Donsker–Varadhan
 

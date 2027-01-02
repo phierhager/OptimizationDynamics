@@ -6,11 +6,13 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Elliptic.Stokes
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Evolutionary Incompressible Navier–Stokes: Energy, Absorbing Ball, and 2D Uniqueness

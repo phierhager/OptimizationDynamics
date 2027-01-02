@@ -5,11 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerBox
 public import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityBox
-public import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityComplete
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # `d`-D linear Schrödinger conservation laws and Machtyngier boundary observability on boxes
 

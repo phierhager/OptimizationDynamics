@@ -10,12 +10,10 @@ import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 import OptimizationDynamics.OptimalControl.Stochastic.TimeDependentDynkin
 import OptimizationDynamics.Probability.WienerMaximal
-import OptimizationDynamics.Probability.WienerStopping
 import OptimizationDynamics.Probability.WienerMRTCore
 import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import OptimizationDynamics.OptimalControl.Stochastic.BSDEStability
+import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 
 /-! # Reflected Wiener BSDE Existence via Penalization (El Karoui et al. 1997)
 

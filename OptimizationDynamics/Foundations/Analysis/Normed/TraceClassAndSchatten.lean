@@ -5,20 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.MeanInequalities
-public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.Analysis.RCLike.Basic
 public import OptimizationDynamics.Foundations.Analysis.Normed.CompactSVDAndEckartYoung
-import Mathlib.Analysis.Convex.SpecificFunctions.Pow
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Finset.Sum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Ky Fan Norms, Schatten `p`-Norms, Mirsky's Theorem, and Trace-Class Operators

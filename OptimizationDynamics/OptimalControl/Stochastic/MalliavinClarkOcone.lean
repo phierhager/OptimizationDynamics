@@ -5,14 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
-public import OptimizationDynamics.Probability.ItoFormula
-public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.RingTheory.Polynomial.Hermite.Gaussian
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import OptimizationDynamics.Probability.ItoIntegral
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 
 /-! # Malliavin Calculus, Hermite Wiener Chaos, and Clark–Ocone Representation
 

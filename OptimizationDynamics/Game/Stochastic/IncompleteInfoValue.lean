@@ -7,12 +7,11 @@ module
 
 public import OptimizationDynamics.Game.MatrixValue
 public import Mathlib.Analysis.Convex.Hull
-public import Mathlib.Analysis.Convex.Combination
-public import Mathlib.Analysis.Convex.Caratheodory
-public import Mathlib.Analysis.LocallyConvex.Separation
-public import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Data.Nat.Log
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Data.Nat.Log
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.LocallyConvex.Separation
 
 /-!
 # Aumann–Maschler Repeated Games with Incomplete Information on One Side

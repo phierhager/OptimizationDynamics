@@ -5,18 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Elliptic.DeGiorgiMoserIteration
-public import OptimizationDynamics.PDE.Elliptic.MoserHarnack
 public import OptimizationDynamics.PDE.Viscosity.KrylovSafonovRegularity
-import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Covering.DensityTheorem
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
-import Mathlib.MeasureTheory.Integral.Prod
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.PDE.Elliptic.MoserHarnack -- shake: keep
 
 /-! # Dyadic John–Nirenberg inequality, Giaquinta iteration, and zero-`hbmo` Moser Harnack
 

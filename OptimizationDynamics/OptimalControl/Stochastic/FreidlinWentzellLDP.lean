@@ -5,26 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Probability.Moments.Basic
 import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import OptimizationDynamics.OptimalControl.Stochastic.BesselPolarity
 import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Data.EReal.Operations
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Probability.Independence.Basic
+import OptimizationDynamics.Probability.BrownianMotion
 
 /-! # Schilder's Theorem, Contraction Principle & `d`-Dimensional Freidlin–Wentzell LDP
 

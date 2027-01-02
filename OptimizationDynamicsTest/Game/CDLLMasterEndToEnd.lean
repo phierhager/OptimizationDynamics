@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.MeanField.CDLLMasterEndToEnd
+public import OptimizationDynamics.Game.MeanField.MultidimColeHopf
 
 /-!
 # Tests for End-to-End CDLL `O(1/N)` Master-Equation Convergence

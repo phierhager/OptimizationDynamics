@@ -6,9 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.OptimalTransport.FreeEnergyJKO
-public import OptimizationDynamics.Dynamics.OptimalTransport.WassersteinGradientFlow
 public import OptimizationDynamics.Dynamics.OptimalTransport.MultidimContinuity
-import Mathlib.Analysis.Calculus.MeanValue
 import OptimizationDynamics.Meta.Provenance
 
 /-!

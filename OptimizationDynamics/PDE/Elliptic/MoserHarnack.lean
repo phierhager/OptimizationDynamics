@@ -7,18 +7,11 @@ module
 
 public import OptimizationDynamics.PDE.Elliptic.DeGiorgiMoserIteration
 public import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerBox
-public import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerInd
-public import OptimizationDynamics.PDE.Viscosity.KrylovSafonovRegularity
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerInd
+import OptimizationDynamics.PDE.Viscosity.KrylovSafonovRegularity
 
 /-! # Full De Giorgi–Nash–Moser Harnack inequality and interior `C^{0,α}` decay
 

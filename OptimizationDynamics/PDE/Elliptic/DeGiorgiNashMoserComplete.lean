@@ -5,35 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Elliptic.DeGiorgiMoserIteration
 public import OptimizationDynamics.PDE.Elliptic.JohnNirenbergBMO
-public import OptimizationDynamics.PDE.Elliptic.MoserHarnack
-public import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerBox
-public import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerInd
-public import OptimizationDynamics.PDE.Viscosity.KrylovSafonovRegularity
-public import Mathlib.Analysis.Calculus.BumpFunction.Basic
-public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
-public import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-public import Mathlib.Analysis.Convolution
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Covering.Differentiation
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension -- shake: keep
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerInd
 
 /-! # Complete De Giorgi–Nash–Moser Harnack, `C^{0,α}` regularity, and Liouville theorem
 

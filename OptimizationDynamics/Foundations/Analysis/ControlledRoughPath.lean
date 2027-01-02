@@ -6,11 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Foundations.Analysis.SewingLemma
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!
 # Gubinelli Controlled Rough Paths, Rough Calculus, and Lévy-Area Sensitivity

@@ -5,13 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
-public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
-public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Algebra.Order.Module.PositiveLinearMap
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.ContinuousMap.Ordered
+import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 
 /-!
 # Signed Riesz–Markov–Kakutani Representation Theorem (Jordan–Riesz–Kakutani)

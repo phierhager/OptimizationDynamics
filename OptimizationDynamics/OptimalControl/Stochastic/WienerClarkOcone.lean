@@ -5,13 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.MalliavinClarkOcone
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Probability.Distributions.Gaussian.Real
+public import OptimizationDynamics.Probability.ItoIntegral
+import OptimizationDynamics.OptimalControl.Stochastic.MalliavinClarkOcone
+import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 
 /-! # Canonical Wiener-Space Malliavin Derivative, Closability & Clark–Ocone Formula
 

@@ -6,24 +6,15 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
-public import Mathlib.Analysis.Normed.Module.Dual
 public import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Analysis.Normed.Module.RieszLemma
 import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Group.Quotient
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+import Mathlib.Analysis.RCLike.Lemmas
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Riesz–Schauder Spectral Theory, Schauder Dual Compactness, and Fredholm Alternative

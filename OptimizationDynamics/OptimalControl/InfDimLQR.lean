@@ -7,14 +7,12 @@ module
 
 public import OptimizationDynamics.Dynamics.HilleYosida
 public import OptimizationDynamics.OptimalControl.InfDimControllability
-public import OptimizationDynamics.OptimalControl.RiccatiOperators
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import OptimizationDynamics.OptimalControl.LQR
+import OptimizationDynamics.OptimalControl.RiccatiOperators
 
 /-! # Infinite-dimensional `C₀`-semigroup LQR, operator Riccati equations, and Datko–Pazy
 

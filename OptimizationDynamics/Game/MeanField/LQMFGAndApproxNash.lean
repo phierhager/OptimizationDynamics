@@ -5,13 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.FieldSimp
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Basic.Real.Basic
+meta import Lean.Meta.Tactic.NormCast
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Linear-Quadratic Mean-Field Games vs. Mean-Field Control, Price of Anarchy, and `ε_N`-Nash

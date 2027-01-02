@@ -6,12 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-! # Lévy–Khintchine Formula, Infinite Divisibility & Stable Scaling
 

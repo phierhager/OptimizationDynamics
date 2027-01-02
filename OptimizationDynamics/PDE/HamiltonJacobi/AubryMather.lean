@@ -5,13 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.HamiltonJacobi.WeakKAMExistence
-public import OptimizationDynamics.PDE.HamiltonJacobi.Homogenization
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Weak KAM Theory: Mañé Potential, Peierls Barrier, Aubry Set, and Static Classes

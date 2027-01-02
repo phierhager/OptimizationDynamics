@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Parabolic.PorousMediumBarenblatt
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-!
 # Tests for General Barenblatt–Pattle Solutions (`d = 1, 2, 3`, `m = 2`)

@@ -5,12 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Matrix.Mul
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # Average dwell-time switching stability, hybrid Lyapunov bounds, and Zeno counterexample
 

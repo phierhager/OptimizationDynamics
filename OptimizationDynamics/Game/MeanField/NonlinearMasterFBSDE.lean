@@ -5,17 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.MeanField.MasterFBSDEUnconditional
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiItoProduct
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiBSDE
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiBSDEEnergy
-public import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Game.MeanField.MasterFBSDEUnconditional -- shake: keep
+import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiBSDEEnergy
+import OptimizationDynamics.Probability.Multidim.ItoFormulaSimple
 
 /-!
 # Genuinely Nonlinear (Non-LQ) Monotone Master Equation via Peng–Wu FBSDEs

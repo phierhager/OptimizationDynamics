@@ -5,9 +5,17 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Bound
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # Kushner–Dupuis Markov-Chain Approximation & Upwind HJB Consistency
 

@@ -7,8 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import OptimizationDynamics.PDE.Elliptic.Variational
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.PDE.Elliptic.Variational
 
 /-!
 # Periodic Homogenization: Variational Cell Problem, Voigt–Reuss Bounds, and 1D Laminate

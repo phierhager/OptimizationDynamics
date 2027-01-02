@@ -6,14 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.GrossGaussianLSI
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.BrezisLiebAndYoung
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.BrezisLiebAndYoung
 
 /-! # Gross (1975) Equivalence, Bonami–Beckner & Nelson (1973) OU Hypercontractivity
 

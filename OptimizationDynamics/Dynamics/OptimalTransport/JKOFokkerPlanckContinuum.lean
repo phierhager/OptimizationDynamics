@@ -5,15 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Dynamics.OptimalTransport.JKOFokkerPlanckLimit
-public import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoComplete
 public import OptimizationDynamics.Sequences.TimeMesh
-public import OptimizationDynamics.Dynamics.OptimalTransport.Variational
 import OptimizationDynamics.Foundations.MeasureTheory.Integral.WeakLowerSemicontinuity
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Dynamics.MinimizingMovement.Basic
+public import OptimizationDynamics.Dynamics.OptimalTransport.MultidimContinuity
+public import OptimizationDynamics.Dynamics.OptimalTransport.Potential
+import OptimizationDynamics.Dynamics.OptimalTransport.JKOFokkerPlanckLimit
+import OptimizationDynamics.Dynamics.OptimalTransport.Variational
+import OptimizationDynamics.Dynamics.OptimalTransport.WassersteinGradientFlow
+import OptimizationDynamics.Foundations.Probability.Wasserstein.TwoComplete
 
 /-!
 # Continuum JKO Weak Continuity Limit and Entropic JKO Euler–Lagrange Theory

@@ -5,9 +5,6 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import OptimizationDynamics.PDE.Parabolic.NavierStokesEvolution
 public import OptimizationDynamics.PDE.Parabolic.LionsMagenesComplete
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -15,6 +12,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 
 /-! # Optimal control of the evolutionary 2D Navier–Stokes equations
 

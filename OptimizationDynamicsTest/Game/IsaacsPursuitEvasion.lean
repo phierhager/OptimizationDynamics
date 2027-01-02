@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.Game.Differential.IsaacsPursuitEvasion
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 Smoke tests for Isaacs pursuit–evasion, Apollonius circle, and Lady-in-the-Lake escape:

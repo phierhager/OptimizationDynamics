@@ -6,15 +6,22 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Convex.Hull
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Topology.MetricSpace.ProperSpace
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import OptimizationDynamics.Foundations.Topology.FixedPoint.Projection
-public import OptimizationDynamics.Foundations.Topology.FixedPoint.Schauder
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic -- shake: keep
+import Mathlib.Logic.Equiv.PartialEquiv
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.MetricSpace.Contracting
+import OptimizationDynamics.Foundations.Topology.FixedPoint.Projection
+import OptimizationDynamics.Foundations.Topology.FixedPoint.Schauder
 
 /-!
 # Leray–Schauder Degree, Schaefer's Theorem & Krasnoselskii Fixed-Point Theorem

@@ -5,10 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 public import OptimizationDynamics.PDE.Elliptic.BoxSobolev
-public import OptimizationDynamics.VI.StrongMonotone
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.VI.StrongMonotone
 
 /-!
 # Elliptic Obstacle Problem and Lions–Stampacchia Variational Inequalities

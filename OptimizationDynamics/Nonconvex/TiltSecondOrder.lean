@@ -7,8 +7,8 @@ module
 
 public import OptimizationDynamics.Nonconvex.ProxRegularityAndTilt
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Mordukhovich Second-Order Subdifferential Calculus and `C²` Tilt Stability

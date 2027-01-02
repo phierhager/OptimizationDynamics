@@ -7,18 +7,10 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
-public import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 
 /-!
 # Spectral Theory of Compact Self-Adjoint Operators on Hilbert Spaces

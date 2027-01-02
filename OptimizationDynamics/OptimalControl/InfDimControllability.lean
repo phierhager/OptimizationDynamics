@@ -9,11 +9,10 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import OptimizationDynamics.Dynamics.SpectralStability
-public import OptimizationDynamics.PDE.Elliptic.Variational
 import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.PDE.Elliptic.Variational
 
 /-! # Infinite-dimensional observability–controllability duality and Lions' HUM
 

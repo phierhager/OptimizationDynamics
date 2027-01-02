@@ -7,10 +7,7 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimIndepBrownian
 public import OptimizationDynamics.OptimalControl.Stochastic.BDGAndMartingaleProblem
-public import OptimizationDynamics.Probability.ItoFormula
-public import Mathlib.Probability.Distributions.Gaussian.Real
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
 /-! # Lévy's Characterization of Brownian Motion and Itô–Stratonovich Calculus
 

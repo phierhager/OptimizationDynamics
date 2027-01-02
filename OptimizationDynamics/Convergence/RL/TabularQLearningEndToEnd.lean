@@ -8,9 +8,6 @@ module
 public import OptimizationDynamics.Convergence.RL.QLearningSARSA
 public import OptimizationDynamics.Convergence.RL.FiniteTimeQLearning
 public import OptimizationDynamics.Probability.StateActionProcess
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.Meta.Taxonomy
 
 /-!
 # End-to-End Sample-Based Tabular Q-Learning (`15.09`, `15.12`)

@@ -5,17 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.LinearAlgebra.Span.Basic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Basic
 
 /-!
 # Hairer Regularity Structures and Local Polynomial Reconstruction

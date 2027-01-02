@@ -6,10 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # 1D Dirichlet heat semigroup, exponential-mode uniqueness, and Lebeau–Robbiano null controllability

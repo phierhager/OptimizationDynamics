@@ -5,19 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.Analysis.RCLike.Basic
 public import OptimizationDynamics.Foundations.Analysis.Normed.CompactSelfAdjointSpectral
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Compact SVD, Polar Decomposition, Eckart–Young–Mirsky, and Weyl Perturbation

@@ -6,6 +6,13 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.DecisionProcess.Finite.AverageCostMDP
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Tests for Average-Cost MDPs, Span Contraction, and Relative Value Iteration

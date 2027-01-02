@@ -5,19 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Dynamics.Lyapunov.StabilityHierarchy
-public import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 
 /-!
 # Artstein–Sontag Control Lyapunov Functions and Brockett's Obstruction

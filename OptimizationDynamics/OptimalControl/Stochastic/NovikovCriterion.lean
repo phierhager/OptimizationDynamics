@@ -5,13 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanov
-public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovMartingale
 public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovStep
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
 /-! # Novikov's Exponential Martingale Criterion and Unbounded-Drift Girsanov Theorem
 

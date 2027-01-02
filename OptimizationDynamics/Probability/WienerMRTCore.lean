@@ -6,10 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.ItoIntegral
-public import OptimizationDynamics.Probability.WienerItoProcess
-public import OptimizationDynamics.Probability.WienerExpectations
 import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+import OptimizationDynamics.Probability.WienerExpectations
+import OptimizationDynamics.Probability.WienerItoProcess
 
 /-! # Core Functional-Analytic and Characteristic-Function Tools for Brownian MRT
 

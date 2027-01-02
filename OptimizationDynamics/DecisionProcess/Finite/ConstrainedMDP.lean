@@ -5,10 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
-public import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
-public import Mathlib.Analysis.LocallyConvex.Separation
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.DecisionProcess.Finite.Occupancy
+import Mathlib.Analysis.LocallyConvex.Separation
+import OptimizationDynamics.DecisionProcess.Finite.OccupancyGeometry
+import OptimizationDynamics.DecisionProcess.Finite.OccupancyPolicy
 
 /-!
 # Altman (1999) Constrained MDPs: Occupation Measures and Strong Lagrangian Duality

@@ -7,8 +7,6 @@ module
 
 public import OptimizationDynamics.Probability.TalagrandKKLFriedgut
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-! # Bobkov (1997) Functional & Discrete Isoperimetry and Borell–Sudakov–Tsirelson
 

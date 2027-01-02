@@ -5,11 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLaxViscosity
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax
+import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 /-!
 # Semiconcavity, superdifferential calculus, and Weak KAM critical action

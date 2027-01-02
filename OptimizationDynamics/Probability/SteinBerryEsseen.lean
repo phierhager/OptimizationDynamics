@@ -7,7 +7,6 @@ module
 
 public import OptimizationDynamics.Probability.SteinCLT
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-! # Stein Wasserstein-1 CLT & Smooth-Indicator Berry–Esseen Bounds
 

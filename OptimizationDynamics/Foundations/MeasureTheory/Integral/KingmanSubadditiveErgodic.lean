@@ -6,10 +6,14 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.BirkhoffErgodicTheorem
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Dynamics.Ergodic.Ergodic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Dynamics.Ergodic.Function
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Tactic.Positivity.Finset
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.BirkhoffErgodicTheorem
 
 /-!
 # Fekete's Lemma, Kingman's Subadditive Ergodic Theorem, and Furstenberg–Kesten Theorem

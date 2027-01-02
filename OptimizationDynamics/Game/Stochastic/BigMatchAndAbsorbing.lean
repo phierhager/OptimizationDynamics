@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.MatrixValue
 public import OptimizationDynamics.Game.Stochastic.AsymptoticValue
-public import Mathlib.Algebra.Polynomial.Roots
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Blackwell–Ferguson Big Match and Kohlberg Absorbing Games

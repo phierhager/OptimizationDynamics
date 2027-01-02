@@ -5,13 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.VI.EquilibriumProblem
-public import OptimizationDynamics.VI.StrongMonotone
-public import OptimizationDynamics.VI.Gap
-public import OptimizationDynamics.VI.NaturalResidual
-import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
 import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Prox.Projection
+import OptimizationDynamics.VI.EquilibriumProblem
+import OptimizationDynamics.VI.StrongMonotone
 
 /-!
 # Fukushima Regularized Gap, Peng D-Gap Functions, and Moudafi Hierarchical VIs

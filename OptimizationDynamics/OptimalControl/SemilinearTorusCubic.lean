@@ -5,15 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Normed.Operator.Banach
-public import OptimizationDynamics.OptimalControl.SemilinearTorusSSC
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Linear
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Topology.MetricSpace.Contracting
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import OptimizationDynamics.PDE.Elliptic.TorusSobolev
+import OptimizationDynamics.OptimalControl.SemilinearTorusSSC
 
 /-! # Concrete cubic semilinear elliptic control on `𝕋^d` (`d ≤ 3`)
 

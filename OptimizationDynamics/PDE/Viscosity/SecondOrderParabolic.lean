@@ -8,8 +8,10 @@ module
 public import OptimizationDynamics.PDE.Viscosity.SecondOrderElliptic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Complex.Order
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.RCLike.Basic
 
 /-!
 # Second-Order Parabolic Viscosity Solutions, Comparison Principle, and Black–Scholes / HJB

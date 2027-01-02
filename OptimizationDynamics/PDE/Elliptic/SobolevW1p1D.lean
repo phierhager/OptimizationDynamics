@@ -5,13 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 
 /-!
 # 1D `W^{1,p}` Sobolev Embeddings: Morrey–Hölder, Poincaré, and Rellich–Kondrachov

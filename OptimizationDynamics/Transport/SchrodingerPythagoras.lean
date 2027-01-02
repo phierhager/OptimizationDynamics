@@ -5,9 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Transport.SinkhornConvergence
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import OptimizationDynamics.Geometry.Simplex.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Csiszár I-Projection Pythagoras, IPFP Descent, and Schrödinger Bridge Decomposition

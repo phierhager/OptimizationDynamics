@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.SpecialFunctions.Bernstein
 
 /-!
 # Exact boundary observability and HUM controllability of the 1D Dirichlet wave equation

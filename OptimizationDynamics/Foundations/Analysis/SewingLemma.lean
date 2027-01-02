@@ -5,16 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Normed.Group.Basic
-public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Topology.MetricSpace.Holder
-public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.PSeries
-import Mathlib.Data.Finset.Sort
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-!
 # The Gubinelli–Feyel–de La Pradelle Sewing Lemma and Young Integration

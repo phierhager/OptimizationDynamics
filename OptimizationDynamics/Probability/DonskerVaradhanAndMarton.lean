@@ -6,13 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
-public import Mathlib.MeasureTheory.Measure.Tilted
-public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.MeasureTheory.Measure.LogLikelihoodRatio
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Convex.Deriv
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.Pi
 
 /-! # Donsker–Varadhan Duality, General Pinsker, Bobkov–Götze & Marton KL Tensorization
 

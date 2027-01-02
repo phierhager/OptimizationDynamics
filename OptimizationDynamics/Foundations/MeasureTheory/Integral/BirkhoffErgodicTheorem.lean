@@ -6,17 +6,13 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-public import Mathlib.Data.EReal.Basic
 public import Mathlib.Dynamics.BirkhoffSum.Average
-public import Mathlib.Dynamics.Ergodic.Function
 public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
-public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Dynamics.Ergodic.Ergodic
+import Mathlib.Dynamics.Ergodic.Function
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # von Neumann, Hopf–Garsia Maximal, and Birkhoff–Khinchin Ergodic Theorems

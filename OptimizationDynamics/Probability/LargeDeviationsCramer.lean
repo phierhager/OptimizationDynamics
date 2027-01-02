@@ -5,12 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Probability.Moments.Basic
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.Convex.Function
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # Cramér's Large Deviations Theorem on `ℝ`
 

@@ -5,14 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 public import OptimizationDynamics.OptimalControl.Stochastic.BSDE
-public import OptimizationDynamics.OptimalControl.Stochastic.BSDEStability
-import OptimizationDynamics.Probability.WienerItoProcess
-import OptimizationDynamics.Probability.WienerEulerIntegrals
 import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
-import OptimizationDynamics.Foundations.Probability.Ito.DriftProcessPredictable
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 
 /-! # Reflected Backward SDEs, Penalization, and Snell Envelope Optimal Stopping
 

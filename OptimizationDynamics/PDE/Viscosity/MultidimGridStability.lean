@@ -6,7 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Viscosity.Multidim
-public import OptimizationDynamics.PDE.Viscosity.MultidimComparison
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.InnerProductSpace.Calculus

@@ -5,19 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import Mathlib.Probability.Kernel.Basic
-public import Mathlib.Probability.Kernel.Composition.Comp
 public import Mathlib.Probability.Kernel.Composition.MapComap
-public import Mathlib.Probability.Kernel.MeasurableIntegral
 public import Mathlib.Topology.MetricSpace.Contracting
-public import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge
 import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableMaximum
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Probability.Kernel.Integral
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+import Mathlib.Probability.Kernel.MeasurableIntegral
+import Mathlib.Tactic.Positivity.Finset
+public import OptimizationDynamics.Foundations.MeasureTheory.MeasurableSpace.MeasurableBerge -- shake: keep
 
 /-! # General-State Discounted Borel MDPs and Zero-Sum Stochastic Games
 

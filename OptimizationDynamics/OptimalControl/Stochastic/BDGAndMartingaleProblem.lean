@@ -5,17 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Foundations.Probability.Martingale.DoobL2
 public import OptimizationDynamics.Probability.ItoFormula
 public import OptimizationDynamics.Probability.WienerItoProcess
-public import Mathlib.Probability.Distributions.Gaussian.Real
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.Probability.Martingale.OptionalStopping
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.Calculus.MeanValue
+import OptimizationDynamics.Foundations.Probability.Martingale.DoobL2
 
 /-! # Doob `Lᵖ` Maximal Inequality, BDG Inequalities, and Stroock–Varadhan Martingale Problem
 

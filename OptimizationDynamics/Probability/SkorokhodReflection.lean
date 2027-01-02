@@ -6,10 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 /-! # Skorokhod Reflection Map, Lipschitz Sharpness & Harrison–Reiman Oblique Reflection
 

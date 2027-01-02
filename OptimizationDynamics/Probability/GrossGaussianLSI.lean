@@ -8,14 +8,7 @@ module
 public import OptimizationDynamics.Probability.EntropyTensorizationAndHerbst
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-! # Hypercube & Gross (1975) Gaussian Log-Sobolev Inequality, Borell–TIS & Poincaré
 

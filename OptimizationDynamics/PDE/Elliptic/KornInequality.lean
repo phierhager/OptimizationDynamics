@@ -5,7 +5,6 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Elliptic.PoincareWirtingerBox
 public import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityBox
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul

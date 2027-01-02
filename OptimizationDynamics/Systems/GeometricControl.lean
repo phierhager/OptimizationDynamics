@@ -6,13 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Calculus.VectorField
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-public import OptimizationDynamics.Foundations.Analysis.ODE.Flow
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.ODE.ExistUnique
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
 /-!
 # Geometric Nonlinear Control: Lie Brackets, BCH Commutators, Chow–Rashevskii, and Frobenius

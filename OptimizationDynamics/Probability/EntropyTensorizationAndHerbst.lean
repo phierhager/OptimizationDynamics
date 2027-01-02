@@ -5,16 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Probability.DonskerVaradhanAndMarton
-public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
-public import Mathlib.Probability.Moments.SubGaussian
 public import Mathlib.Probability.Moments.Variance
-public import Mathlib.Probability.Kernel.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Probability.Kernel.MeasurableLIntegral
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+import Mathlib.Probability.Moments.SubGaussian
+import OptimizationDynamics.Probability.DonskerVaradhanAndMarton
 
 /-! # Data Processing, Efron–Stein, Entropy Tensorization, McDiarmid & Herbst
 

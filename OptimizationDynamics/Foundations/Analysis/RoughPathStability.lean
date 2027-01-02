@@ -5,8 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Foundations.Analysis.RoughODE
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Foundations.Analysis.YoungODE
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!
 # Rough-Path Metric, Itô–Lyons Integral Continuity, and Step-2 Signature Chen Identity

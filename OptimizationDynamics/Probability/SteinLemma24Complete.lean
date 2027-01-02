@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Probability.SteinWassersteinUncond
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.MeanValue
+import OptimizationDynamics.Probability.SteinBerryEsseen
 
 /-! # Complete Chen–Goldstein–Shao Lemma 2.4 & Hypothesis-Free Stein Wasserstein-1 CLT
 

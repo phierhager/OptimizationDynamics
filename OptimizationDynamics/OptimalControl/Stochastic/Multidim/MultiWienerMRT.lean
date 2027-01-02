@@ -5,9 +5,6 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiItoProduct
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiBSDEExistence
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDEContinuation
 public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiAdjointSMP
 import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 import OptimizationDynamics.Probability.WienerMRTCore
@@ -16,6 +13,8 @@ import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonPredictab
 import OptimizationDynamics.Foundations.Probability.Ito.Analysis.LpMulIsometry
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDE
+import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDEContinuation
 
 /-! # Multidimensional Brownian Martingale Representation on Canonical Product Wiener Space
 

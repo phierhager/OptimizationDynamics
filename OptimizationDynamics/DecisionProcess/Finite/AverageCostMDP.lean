@@ -5,12 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.Algebra.Ring.Real
+import Mathlib.Topology.Metrizable.Uniformity
 
 /-!
 # Average-Cost MDPs: Gain/Bias Optimality Equations, Span Contraction, and Relative Value Iteration

@@ -5,20 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Hyperbolic.NLSGlasseyComplete
-public import OptimizationDynamics.PDE.Hyperbolic.NLSGlasseyVirial
-public import OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityBox
 public import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityBox
-public import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityComplete
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import OptimizationDynamics.PDE.Hyperbolic.NLSGlasseyComplete
+import OptimizationDynamics.PDE.Hyperbolic.NLSGlasseyVirial
+import OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityBox
+import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityComplete
 
 /-! # End-to-end `C²` focusing NLS Glassey–Kavian blow-up theorem on star-shaped boxes
 

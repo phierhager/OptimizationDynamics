@@ -5,21 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Topology.Sion
-public import Mathlib.Analysis.Convex.StdSimplex
-public import Mathlib.Analysis.Convex.Quasiconvex
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Order.SaddlePoint
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Topology.Sion
 
 /-!
 # End-to-End Mertens–Neyman (1981) Adaptive Discount Strategies on Finite Game Trees

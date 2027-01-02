@@ -5,24 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Analysis.Normed.Operator.Extend
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
-public import Mathlib.MeasureTheory.Integral.PeakFunction
-public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.RieszThorinInterpolation
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.CategoryTheory.Category.Init
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.RieszThorinInterpolation
 
 /-!
 # Continuous Hausdorff–Young Inequality & Heisenberg–Pauli–Weyl Uncertainty Principle

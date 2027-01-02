@@ -5,15 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Probability.Martingale.Convergence
-public import Mathlib.Probability.Martingale.OptionalStopping
 public import Mathlib.Probability.Martingale.Upcrossing
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Probability.Martingale.Convergence
+import Mathlib.Probability.Martingale.OptionalStopping
 
 /-! # Doob's Upcrossing Inequality, Sharp `L^p` Maximal Inequality & Martingale Convergence
 

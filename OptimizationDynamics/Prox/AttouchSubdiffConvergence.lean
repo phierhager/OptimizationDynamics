@@ -6,18 +6,14 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Prox.MoscoEpiConvergence
-public import OptimizationDynamics.Prox.GammaConvergence
 public import OptimizationDynamics.Prox.MoreauEnvelope
-public import OptimizationDynamics.Prox.Existence
-public import OptimizationDynamics.Operator.GraphClosedness
-public import OptimizationDynamics.Operator.Minty
-public import OptimizationDynamics.Operator.NormalCone
 import OptimizationDynamics.Prox.EnvelopeRecovery
 import OptimizationDynamics.Foundations.Analysis.InnerProductSpace.WeakConvergence
 import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.Operator.Minty
+import OptimizationDynamics.Prox.Existence
 
 /-!
 # Painlevé–Kuratowski Set Convergence and Attouch's Graphical Subdifferential Theorem

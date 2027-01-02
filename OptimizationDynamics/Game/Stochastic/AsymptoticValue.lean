@@ -5,17 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.MatrixValue
 public import OptimizationDynamics.Game.Stochastic.ZeroSum
-public import OptimizationDynamics.Game.Stochastic.ZeroSumGeneral
-public import OptimizationDynamics.DecisionProcess.Finite.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.RCLike.Lemmas
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Asymptotic and Uniform Value Theory for Zero-Sum Stochastic Games

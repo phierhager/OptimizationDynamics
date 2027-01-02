@@ -7,8 +7,6 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.DaPratoZabczykComplete
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
 /-! # End-to-End Da Prato–Zabczyk (2014) Thm. 7.2: Parseval Discharge of `hhs_lip`
 

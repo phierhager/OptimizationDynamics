@@ -6,24 +6,14 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.Stochastic.MertensNeymanEndToEnd
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.RingTheory.Polynomial.Resultant.Basic
-public import Mathlib.FieldTheory.RatFunc.AsPolynomial
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Analysis.Calculus.Deriv.Polynomial
-public import Mathlib.Topology.Algebra.Polynomial
-public import Mathlib.RingTheory.PrincipalIdealDomain
-public import Mathlib.Algebra.MvPolynomial.Equiv
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.FieldTheory.RatFunc.Basic
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.Topology.Algebra.Polynomial
 
 /-!
 # Real-Algebraic Puiseux Regularity, Bounded Variation & Mertens–Neyman Uniform Value

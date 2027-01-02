@@ -6,10 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.Deriv.Comp
 
 /-! # Doss–Sussmann Transformation, Wong–Zakai Limit & Stratonovich Correction
 

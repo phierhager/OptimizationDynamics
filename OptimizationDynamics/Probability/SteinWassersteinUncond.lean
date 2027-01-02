@@ -7,7 +7,6 @@ module
 
 public import OptimizationDynamics.Probability.SteinSolRegularity
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Probability.Independence.Integration

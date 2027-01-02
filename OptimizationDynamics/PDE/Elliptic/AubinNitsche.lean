@@ -5,7 +5,6 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Elliptic.Galerkin
 public import OptimizationDynamics.PDE.Elliptic.Q1FEM2D
 import OptimizationDynamics.Meta.Provenance
 

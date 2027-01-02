@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Geometry.Simplex.Basic
-public import OptimizationDynamics.Foundations.Topology.FixedPoint.CompactImage
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Tactic.Positivity.Finset
+import OptimizationDynamics.Foundations.Topology.FixedPoint.CompactImage
 
 /-!
 # Stationary Ergodic MFGs and Major–Minor Player Mean-Field Games

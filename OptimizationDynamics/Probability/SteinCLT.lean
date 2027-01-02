@@ -8,9 +8,6 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Distributions.Poisson.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! # Stein's Method: Quantitative `O(1/√n)` CLT and Stein–Chen Poisson Approximation
 

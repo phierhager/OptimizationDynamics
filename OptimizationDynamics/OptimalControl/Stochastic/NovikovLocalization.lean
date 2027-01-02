@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.NovikovCriterion
-public import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEComparison
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.Order.IntermediateValue
+public import OptimizationDynamics.Probability.ItoIntegral
+import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEComparison
 
 /-! # Stopping-Time Localization for Novikov's Criterion & Unconditional Girsanov Equivalence
 

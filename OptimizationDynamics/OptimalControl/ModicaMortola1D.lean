@@ -8,12 +8,9 @@ module
 public import OptimizationDynamics.Prox.GammaConvergence
 public import OptimizationDynamics.PDE.Elliptic.BoxSobolev1D
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.Foundations.Analysis.BoundedVariation.Helly
 import OptimizationDynamics.Meta.Provenance

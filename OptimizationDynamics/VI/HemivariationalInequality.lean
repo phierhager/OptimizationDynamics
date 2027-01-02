@@ -6,12 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
-public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
 # Hemivariational Inequalities on Real Hilbert Spaces

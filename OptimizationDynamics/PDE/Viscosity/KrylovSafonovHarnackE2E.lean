@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.PDE.Viscosity.KrylovSafonovRegularity
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Group.Measure
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-!
 # End-to-End Krylov–Safonov Weak Harnack Inequality and Interior `C^{0,α}` Hölder Regularity

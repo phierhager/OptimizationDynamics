@@ -9,9 +9,9 @@ public import OptimizationDynamics.OptimalControl.Stochastic.MultiplicativeSPDE
 import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonLocality
 import OptimizationDynamics.Foundations.Probability.Ito.Filtered.SDEGlobal
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Analysis.Normed.Group.Tannery
+public import OptimizationDynamics.Dynamics.StochasticConvolution
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 
 /-! # Hilbert–Schmidt Multiplicative Stochastic Convolution (Da Prato–Zabczyk 2014 Thm. 7.2)
 

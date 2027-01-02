@@ -7,13 +7,10 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Normed.Ring.Units
 public import OptimizationDynamics.OptimalControl.SemilinearTorusCubic
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.OptimalControl.SemilinearTorusSSC
 
 /-! # Second derivative, Neumann invertibility, adjoint, and reduced gradient on `𝕋^d` (`d ≤ 3`)
 

@@ -7,6 +7,9 @@ module
 
 import OptimizationDynamics.OptimalControl.StateConstrainedElliptic
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-! # Tests for state-constrained elliptic optimal control with Radon measure multipliers -/
 

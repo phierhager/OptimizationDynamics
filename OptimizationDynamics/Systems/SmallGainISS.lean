@@ -5,11 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Analysis.Real.Sqrt
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.LinearAlgebra.Matrix.Defs
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! # Nonlinear ISS Small-Gain Theorem and Network Cycle Conditions
 

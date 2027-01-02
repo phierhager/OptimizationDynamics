@@ -6,16 +6,16 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Operator.Resolvent
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Operator.Minty
 import OptimizationDynamics.Operator.GraphClosedness
 import OptimizationDynamics.Foundations.Analysis.ODE.GlobalLipschitz
 import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Foundations.Analysis.Calculus.HilbertRademacher
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Unconditional Brezis–Kōmura Maximal Monotone Evolution via Yosida Approximation

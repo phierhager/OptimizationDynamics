@@ -8,7 +8,6 @@ module
 public import OptimizationDynamics.Probability.LevyKhintchine
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.NumberTheory.Real.Irrational
 
 /-! # Uniqueness of the Lévy–Khintchine Generating Triplet `(b, σ², ν)`

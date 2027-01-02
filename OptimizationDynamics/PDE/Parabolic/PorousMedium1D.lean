@@ -5,11 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # 1D Porous Medium Equation: Barenblatt–Pattle Self-Similar Solutions

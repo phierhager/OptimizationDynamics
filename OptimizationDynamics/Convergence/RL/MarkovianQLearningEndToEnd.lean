@@ -5,12 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Convergence.RL.MarkovianQLearning
 public import OptimizationDynamics.Convergence.StochasticOptimization.MarkovianSA
-public import OptimizationDynamics.Probability.FiniteIrreduciblePoisson
 public import OptimizationDynamics.Probability.FiniteKernelMatrix
-import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.Meta.Taxonomy
+public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
+public import OptimizationDynamics.Convergence.RL.FiniteTimeQLearning
+public import OptimizationDynamics.Convergence.RL.QLearningSARSA
+import OptimizationDynamics.Convergence.RL.MarkovianQLearning
+import OptimizationDynamics.Probability.FiniteIrreduciblePoisson
 
 /-!
 # End-to-End Markovian Q-Learning and Irreducible Markovian SA (`15.11`, `8.03`)

@@ -8,7 +8,10 @@ module
 public import OptimizationDynamics.PDE.Viscosity.ABPMaximumPrinciple
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.MeasureTheory.Function.Jacobian
 
 /-!
 # Pucci Extremal Operators, Drift ABP Weak Max Principle & Caffarelli–Cabré Growth Lemma

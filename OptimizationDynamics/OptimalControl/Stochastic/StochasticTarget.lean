@@ -6,9 +6,13 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Probability.ProbabilityMassFunction.Basic
-public import OptimizationDynamics.OptimalControl.Stochastic.MalliavinClarkOcone
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-! # Soner–Touzi Stochastic Target Problems, Super-Replication, and Quantile Hedging
 

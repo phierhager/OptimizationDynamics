@@ -5,17 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.MeasureTheory.Constructions.Pi
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import OptimizationDynamics.PDE.Parabolic.FursikovImanuvilovCarleman
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.Topology.Order.Compact
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Closed-form `d`-D Fursikov–Imanuvilov Carleman estimate on a box

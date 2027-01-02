@@ -6,18 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.Newton
-public import Mathlib.MeasureTheory.Function.LpSpace.Complete
-public import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Algebra.Order.Module.Field
-import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.Measurability
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.MetricSpace.Bounded
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
 /-!
 # Semismooth (Slant) Newton Methods in Banach and Function Spaces

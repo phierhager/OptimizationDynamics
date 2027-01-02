@@ -5,15 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Systems.GeometricControl
 public import Mathlib.Analysis.Fourier.AddCircle
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
 # Sub-Riemannian Heisenberg Group `ℍ³`: Geodesics, Isoperimetric Optimality & Abnormal Extremals

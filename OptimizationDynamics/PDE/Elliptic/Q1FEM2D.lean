@@ -5,15 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Elliptic.BoxSobolev
-public import OptimizationDynamics.PDE.Elliptic.BoxSobolev1D
 public import OptimizationDynamics.PDE.Elliptic.P1FEM
-public import OptimizationDynamics.PDE.Elliptic.Galerkin
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import OptimizationDynamics.Meta.Provenance
 

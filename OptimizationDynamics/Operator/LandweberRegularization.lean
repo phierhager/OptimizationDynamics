@@ -6,9 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Landweber Iterative Regularization and Morozov Discrepancy Principle

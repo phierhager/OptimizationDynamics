@@ -7,16 +7,12 @@ module
 
 public import OptimizationDynamics.Dynamics.SpectralStability
 public import OptimizationDynamics.Probability.ItoIntegral
-public import OptimizationDynamics.Probability.WienerItoProcess
-public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonIntegral
 public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessGeneral
-public import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Probability.ProductMeasure
 import OptimizationDynamics.Foundations.Probability.Ito.Filtered.SDEGlobal
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonProcessIsometry
 
 /-! # Da Prato–Zabczyk Stochastic Convolution and Semilinear SPDE Mild Solutions
 

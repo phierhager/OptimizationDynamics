@@ -6,10 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Basic.Real.Basic
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 /-!
 # Shapley–Snow (1950) Kernels, Lemke–Howson LCP Equivalence, and Odd-Parity Theorem

@@ -5,13 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.ConservationLaws.KruzkovTheoremComplete
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.PDE.ConservationLaws.KruzkovEndToEnd
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.Prod
+import OptimizationDynamics.PDE.ConservationLaws.KruzkovTheoremComplete
 
 /-!
 # Global Unconditional Kružkov L¹-Contraction, Uniqueness, and Linear-Advection Solutions

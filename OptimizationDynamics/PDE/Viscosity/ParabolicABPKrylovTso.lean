@@ -7,12 +7,9 @@ module
 
 public import OptimizationDynamics.PDE.Viscosity.ABPMaximumPrinciple
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Matrix.PosDef
 
 /-!
 # Parabolic Aleksandrov–Bakelman–Pucci–Krylov–Tso Maximum Principle

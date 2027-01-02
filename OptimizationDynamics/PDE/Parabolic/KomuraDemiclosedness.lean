@@ -5,11 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Parabolic.KomuraGradientFlow
-public import OptimizationDynamics.Foundations.Analysis.ODE.GlobalLipschitz
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import OptimizationDynamics.Operator.Resolvent
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import OptimizationDynamics.Foundations.Analysis.ODE.GlobalLipschitz
+import OptimizationDynamics.PDE.Parabolic.KomuraGradientFlow
 
 /-!
 # Monograph-Complete Brezis–Kōmura Theorem: Global Yosida ODE, Demiclosedness & Uniqueness

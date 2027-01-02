@@ -5,13 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import OptimizationDynamics.OptimalControl.InfDimControllability
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! # Weiss admissible observation/control operators, duality, and Pritchard–Salamon systems
 

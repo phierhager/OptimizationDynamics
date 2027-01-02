@@ -6,12 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Foundations.Probability.Wasserstein.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Measure-Dependent McKean–Vlasov Master Equation: `W₂`-Lipschitz & Unconditional Monotonicity

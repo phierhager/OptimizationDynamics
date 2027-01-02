@@ -6,23 +6,15 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Convex.Cone.Basic
-public import Mathlib.Analysis.Convex.Cone.Dual
-public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-public import Mathlib.Analysis.Normed.Module.Dual
-public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 public import OptimizationDynamics.Foundations.Analysis.Normed.RieszSchauderFredholm
-import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Normed.Module.RieszLemma
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Normed.Algebra.Spectrum
+public import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Analysis.Convex.Cone.Dual
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 
 /-!
 # Krein–Rutman Theorems (Weak and Strong) for Compact Positive Operators

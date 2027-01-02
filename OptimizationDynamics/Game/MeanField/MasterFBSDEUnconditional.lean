@@ -5,15 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.MeanField.ConsistentMasterEquation
 public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiWienerMRT
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDEContinuation
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiAdjointSMP
-public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 public import OptimizationDynamics.OptimalControl.Stochastic.FBSDE
-public import OptimizationDynamics.OptimalControl.Stochastic.FBSDEContraction
 public import OptimizationDynamics.OptimalControl.Stochastic.MaximumPrinciple
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.Game.MeanField.ConsistentMasterEquation
+import OptimizationDynamics.OptimalControl.Stochastic.FBSDEContraction
+import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDEContinuation
+import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
 
 /-! # Unconditional Master-Equation Characteristic FBSDEs and Stochastic Maximum Principle
 

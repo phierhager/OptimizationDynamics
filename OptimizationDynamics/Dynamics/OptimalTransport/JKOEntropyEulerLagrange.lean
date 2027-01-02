@@ -6,15 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Dynamics.OptimalTransport.FreeEnergyJKO
-public import OptimizationDynamics.Dynamics.OptimalTransport.JKOFokkerPlanckContinuum
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.MeasureTheory.Function.Jacobian
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Dynamics.OptimalTransport.MultidimContinuity
+import Mathlib.Topology.MetricSpace.Contracting
+import OptimizationDynamics.Dynamics.OptimalTransport.JKOFokkerPlanckContinuum
+import OptimizationDynamics.Dynamics.OptimalTransport.JKOFokkerPlanckLimit
 
 /-!
 # Unconditional Entropic JKO Internal Variations, Euler–Lagrange, and Fokker–Planck Limit

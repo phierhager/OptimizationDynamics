@@ -5,11 +5,17 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Real.Sqrt
+meta import Lean.Meta.Tactic.NormCast
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Blackwell (1956) Approachability Theorem and Regret-Matching Equivalence

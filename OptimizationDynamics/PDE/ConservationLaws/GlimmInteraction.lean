@@ -5,16 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.List.Basic
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Glimm Interaction Potential, Uniform BV Bounds, and the 2×2 Isentropic p-System

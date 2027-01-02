@@ -5,12 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import OptimizationDynamics.OptimalControl.SparsePDEControl
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-! # Bang-bang and directional-sparsity elliptic PDE control
 

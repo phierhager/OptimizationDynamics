@@ -7,13 +7,13 @@ module
 
 public import OptimizationDynamics.Prox.MetricRegularityCoderivative
 public import OptimizationDynamics.Nonconvex.WeaklyConvexAndMoreau
-public import OptimizationDynamics.Nonconvex.NonsmoothSecondOrder
-public import OptimizationDynamics.Prox.Nonconvex
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import OptimizationDynamics.Nonconvex.SecondOrderStationarity
 import OptimizationDynamics.Prox.Existence
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Foundations.Analysis.Calculus.LimitingSubdiff
+import OptimizationDynamics.Prox.Nonconvex
 
 /-!
 # Prox-Regularity, Second-Order Subdifferentials, and Tilt Stability

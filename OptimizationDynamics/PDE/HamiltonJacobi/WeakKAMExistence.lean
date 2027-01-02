@@ -6,12 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Topology.Compactness.Compact
-public import OptimizationDynamics.PDE.HamiltonJacobi.Semiconcavity
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.Order.MonotoneConvergence
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Fathi's Weak KAM Existence Theorem and the Mañé–CIP Critical-Value Formula

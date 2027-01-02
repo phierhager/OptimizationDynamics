@@ -5,7 +5,6 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.MeanField.CoupledHJBFokkerPlanck
 public import OptimizationDynamics.Game.MeanField.ConsistentMasterEquation
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Game.MeanField.MultidimColeHopf

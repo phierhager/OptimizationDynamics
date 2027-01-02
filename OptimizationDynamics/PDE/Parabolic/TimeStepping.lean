@@ -5,10 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Parabolic.Evolution
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.PDE.Parabolic.Variational
 
 /-!
 # Time-stepping discretization error estimates for linear parabolic evolutions

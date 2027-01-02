@@ -10,8 +10,9 @@ public import OptimizationDynamics.PDE.HamiltonJacobi.HopfLax
 public import OptimizationDynamics.PDE.Viscosity.Multidim
 public import OptimizationDynamics.Prox.FenchelConjugate
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The Hopf–Lax formula solves the Hamilton–Jacobi equation

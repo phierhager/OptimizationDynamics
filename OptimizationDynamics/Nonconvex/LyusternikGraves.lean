@@ -5,12 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
 
 /-!
 # Metric Regularity, Lyusternik–Graves Theorem & Radius of Metric Regularity

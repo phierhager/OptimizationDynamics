@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 
 /-! # Discrete-time `H∞` dynamic-game Riccati theory and disturbance attenuation
 

@@ -5,17 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityBox
 public import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityBox
-public import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityComplete
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityBox
+import OptimizationDynamics.PDE.Hyperbolic.WaveObservabilityComplete
 
 /-! # End-to-end `C²` `d`-D Schrödinger conservation laws and Machtyngier boundary observability
 

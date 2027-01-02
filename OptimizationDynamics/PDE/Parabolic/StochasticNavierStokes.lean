@@ -6,16 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Elliptic.Stokes
-public import Mathlib.Analysis.Normed.Operator.NormedSpace
-public import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 public import OptimizationDynamics.OptimalControl.Stochastic.WienerMRT
-public import OptimizationDynamics.OptimalControl.Stochastic.TanakaLocalTime
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.MetricSpace.Contracting
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 
 /-!
 # 2D Stochastic Navier–Stokes Equations: Da Prato–Debussche Shift, Global Solutions & Itô Energy

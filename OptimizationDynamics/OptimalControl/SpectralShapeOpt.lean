@@ -6,19 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Spectral Shape Optimization, Hadamard Formula, and Faber–Krahn Benchmarks

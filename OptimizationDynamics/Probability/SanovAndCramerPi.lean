@@ -9,7 +9,7 @@ public import OptimizationDynamics.Probability.LargeDeviationsCramer
 public import Mathlib.Data.Nat.Choose.Multinomial
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Topology.Semicontinuity.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # `Measure.pi` Cramér LDP & Sanov's Theorem on Finite Alphabets
 

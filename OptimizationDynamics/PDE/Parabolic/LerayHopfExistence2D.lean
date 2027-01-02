@@ -5,26 +5,18 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import OptimizationDynamics.Foundations.Analysis.ODE.GlobalLipschitz
 public import OptimizationDynamics.PDE.Elliptic.Stokes
 public import OptimizationDynamics.PDE.Parabolic.LionsMagenesTrace
-public import OptimizationDynamics.PDE.Parabolic.FaedoGalerkinEvolution
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.MetricSpace.Contracting
 import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Function.L2Space
+import OptimizationDynamics.Foundations.Analysis.ODE.GlobalLipschitz
+import OptimizationDynamics.PDE.Parabolic.FaedoGalerkinEvolution
 
 /-! # Infinite-Dimensional 2D Leray–Hopf Weak Solutions (Temam Ch. III, Thm. 3.1)
 

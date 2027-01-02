@@ -5,13 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.FieldSimp
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # Potential Mean-Field Games, Benamou–Brenier Convexity, and Anti-Monotone Non-Uniqueness

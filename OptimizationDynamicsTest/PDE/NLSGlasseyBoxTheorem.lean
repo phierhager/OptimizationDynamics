@@ -9,6 +9,8 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import OptimizationDynamics.PDE.Hyperbolic.NLSGlasseyBoxTheorem
+import OptimizationDynamics.PDE.Hyperbolic.NLSGlasseyVirial
+import OptimizationDynamics.PDE.Hyperbolic.SchrodingerObservabilityBox
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Tests for end-to-end `C²` focusing NLS Glassey–Kavian blow-up on star-shaped boxes -/

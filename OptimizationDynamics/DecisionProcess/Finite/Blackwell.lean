@@ -6,14 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.DecisionProcess.Finite.Optimality
-public import OptimizationDynamics.Probability.FiniteKernelMatrix
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Topology.Algebra.Polynomial
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.LinearAlgebra.Matrix.Stochastic
+import Mathlib.Tactic.Positivity.Finset
+import OptimizationDynamics.Probability.FiniteKernelMatrix
 
 /-!
 # Blackwell optimality and multichain average-cost finite MDPs

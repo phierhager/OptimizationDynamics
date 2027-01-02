@@ -5,17 +5,16 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.ConservationLaws.KruzkovGlobalUniqueness
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import Mathlib.MeasureTheory.Constructions.Pi
-public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.MeasureTheory.Integral.Pi
+import OptimizationDynamics.PDE.ConservationLaws.KruzkovTheoremComplete
+public import OptimizationDynamics.PDE.ConservationLaws.KruzkovGlobalUniqueness -- shake: keep
+public import Mathlib.Analysis.Calculus.ContDiff.Operations -- shake: keep
 
 /-!
 # Full `d`-Dimensional Kružkov (1970) Theorem 1 and Monolithic 1D Uniqueness

@@ -6,11 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Viscosity.SecondOrderParabolic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # Parabolic HJB Verification and Merton (1969) CRRA Portfolio–Consumption Solution

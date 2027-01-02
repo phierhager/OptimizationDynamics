@@ -6,17 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Topology.Instances.Matrix
-public import Mathlib.Analysis.Normed.Group.Basic
-public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Analysis.Asymptotics.Defs
-public import Mathlib.Topology.MetricSpace.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Order.LocalExtr
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Second-Order Degenerate-Elliptic Viscosity Solutions and Comparison Principle

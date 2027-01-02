@@ -9,7 +9,6 @@ public import OptimizationDynamics.OptimalControl.Stochastic.TanakaLocalTime
 import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 import OptimizationDynamics.OptimalControl.Stochastic.TimeDependentDynkin
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.Prod
 
 /-! # Tanaka Occupation-Time Formula & Meyer–Tanaka Piecewise-Linear Extension
 

@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import OptimizationDynamics.PDE.Parabolic.LionsMagenesTrace
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # Non-autonomous parabolic PDE optimal control, adjoint KKT, and bang-bang
 

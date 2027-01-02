@@ -5,9 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Dynamics.TrotterKato
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import OptimizationDynamics.Dynamics.SpectralStability
+import OptimizationDynamics.Dynamics.TrotterKato
 
 /-!
 # Discrete-Approximation Stability of Optimal Control via Trotter–Kato

@@ -5,11 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.KhasminskiiAndJump
-public import OptimizationDynamics.Dynamics.TrotterKato
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Probability.Distributions.Poisson.Basic
+public import OptimizationDynamics.Dynamics.SpectralStability
+import OptimizationDynamics.OptimalControl.Stochastic.KhasminskiiAndJump
 
 /-! # Chernoff Product Formula and Ethier–Kurtz Markov Semigroup Approximation
 

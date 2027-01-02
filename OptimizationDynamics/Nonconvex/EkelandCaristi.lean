@@ -5,16 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Ekeland Variational Principle, Caristi–Clarke Fixed Point, Takahashi & Borwein–Preiss

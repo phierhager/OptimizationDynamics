@@ -5,20 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.Algebra.Polynomial.BigOperators
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # GMRES Krylov Optimality, Arnoldi Relation, and Elman Field-of-Values Convergence

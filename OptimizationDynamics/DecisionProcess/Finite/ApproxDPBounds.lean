@@ -5,13 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.FieldSimp
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Approximate Dynamic Programming Bounds: AVI, Singh–Yee, and Approximate Policy Iteration

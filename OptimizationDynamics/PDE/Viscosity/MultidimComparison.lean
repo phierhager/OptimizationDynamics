@@ -10,7 +10,6 @@ public import OptimizationDynamics.PDE.Viscosity.Multidim
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Multidimensional comparison and uniqueness for first-order Hamilton–Jacobi equations

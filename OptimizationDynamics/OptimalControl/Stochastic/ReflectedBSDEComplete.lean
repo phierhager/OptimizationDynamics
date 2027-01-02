@@ -5,16 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEComparison
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 import OptimizationDynamics.OptimalControl.Stochastic.TimeDependentDynkin
 import OptimizationDynamics.Probability.WienerMaximal
-import OptimizationDynamics.Probability.WienerStopping
 import OptimizationDynamics.Foundations.Probability.Ito.Filtered.DriftContinuous
-import OptimizationDynamics.Foundations.Probability.Ito.DriftProcessPredictable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.ODE.Gronwall
+public import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEExistence
+import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEComparison -- shake: keep
 
 /-! # Reflected Wiener BSDE Complete Existence, Uniqueness & Cauchy Analysis
 

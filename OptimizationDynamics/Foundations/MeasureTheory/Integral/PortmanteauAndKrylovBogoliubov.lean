@@ -5,13 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.MeasureTheory.Measure.Portmanteau
-public import Mathlib.MeasureTheory.Measure.Prokhorov
-public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-public import Mathlib.Probability.Kernel.Composition.MeasureComp
-public import Mathlib.Probability.Kernel.Basic
-public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Measure.Tight
+public import Mathlib.Probability.Kernel.Composition.CompNotation
+import Mathlib.MeasureTheory.Measure.Portmanteau
+import Mathlib.MeasureTheory.Measure.Prokhorov
+import Mathlib.Probability.Kernel.Composition.MeasureComp
 
 /-!
 # Portmanteau Theorem, Lyapunov Tightness, and Krylov–Bogoliubov Theorem

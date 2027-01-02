@@ -6,15 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Foundations.Analysis.RoughPathStability
-public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import Mathlib.Algebra.Polynomial.Coeff
-public import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.RingTheory.PowerSeries.Exp
 public import Mathlib.RingTheory.PowerSeries.Log
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!
 # Arbitrary-Depth Truncated Tensor Algebra, `exp_N`/`log_N`, and Path Signatures

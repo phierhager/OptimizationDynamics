@@ -6,8 +6,8 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Elliptic.MixedVariational
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # Brezzi–Fortin Criterion and Mesh-Independent Saddle-Point Preconditioning

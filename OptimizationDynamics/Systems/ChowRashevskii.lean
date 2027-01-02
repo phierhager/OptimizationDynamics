@@ -6,15 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Systems.GeometricControl
-public import Mathlib.Topology.Connected.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Chow–Rashevskii Connectivity Theorem

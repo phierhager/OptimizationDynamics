@@ -6,11 +6,13 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Parabolic.ProdiSerrin3DNS
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # 3D Euler & Navier–Stokes: Vorticity Transport, Helicity Flux & Conservation on `𝕋³` and `ℝ³`

@@ -5,13 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Fourier.AddCircle
-public import Mathlib.Topology.ContinuousMap.Compact
 public import OptimizationDynamics.OptimalControl.SemilinearTorusSSC
 public import OptimizationDynamics.OptimalControl.StateConstrainedElliptic
-import Mathlib.Topology.Algebra.InfiniteSum.Module
-import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.MeasureTheory.Covering.Besicovitch
 
 /-! # Unconditional Casas (1986) state-constrained elliptic control on `𝕋^d` (`d ≤ 3`)
 

@@ -6,7 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Sublinear `G`-Expectation, `G`-Normal Distribution, and `G`-Heat / BSB Equations

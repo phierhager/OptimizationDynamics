@@ -7,8 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
 import OptimizationDynamics.Meta.Provenance
 
 /-!

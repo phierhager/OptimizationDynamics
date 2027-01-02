@@ -5,20 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Calculus.Monotone
-public import Mathlib.Analysis.MeanInequalities
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Constructions.Pi
-public import Mathlib.MeasureTheory.Function.JacobianOneDim
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import Mathlib.MeasureTheory.Measure.Stieltjes
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-import OptimizationDynamics.Foundations.MeasureTheory.Integral.PrekopaLeindlerAndBrunnMinkowski
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Analysis.Calculus.Monotone
+import Mathlib.MeasureTheory.Function.JacobianOneDim
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!
 # Borell–Brascamp–Lieb Inequality (1975/1976) & `κ`-Concave Measures

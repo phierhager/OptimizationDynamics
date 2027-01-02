@@ -6,14 +6,13 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Foundations.Analysis.ControlledRoughPath
-public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+public import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # Gubinelli Rough Differential Equations and Non-Commutative Lévy-Area Lie Brackets

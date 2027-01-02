@@ -5,12 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.NovikovCriterion
-public import OptimizationDynamics.OptimalControl.Stochastic.LevyAndStratonovich
-public import Mathlib.Probability.Distributions.Poisson.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import OptimizationDynamics.OptimalControl.Stochastic.NovikovCriterion -- shake: keep
 
 /-! # Kazamaki's Criterion, Dambis–Dubins–Schwarz Time Change & Lévy Counterexamples
 

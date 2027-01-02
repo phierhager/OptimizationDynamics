@@ -6,16 +6,14 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Systems.CLFAndBrockett
-public import OptimizationDynamics.Foundations.Analysis.ODE.Nagumo
-public import OptimizationDynamics.OptimalControl.ConstrainedViability
-public import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Monotone
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Slope
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Foundations.Analysis.Calculus.Clarke
+public import OptimizationDynamics.OptimalControl.OpenLoop
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import OptimizationDynamics.Foundations.Analysis.ODE.Nagumo
+import OptimizationDynamics.OptimalControl.ConstrainedViability
 
 /-!
 # Ames Control Barrier Functions and CLF–CBF–QP Safety Filters

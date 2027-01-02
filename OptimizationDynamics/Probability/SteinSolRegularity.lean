@@ -5,10 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Probability.SteinBerryEsseen
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import OptimizationDynamics.Probability.SteinCLT
 
 /-! # Unconditional Regularity of the Stein Equation Solution (Chen–Goldstein–Shao Lemma 2.4)
 

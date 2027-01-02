@@ -6,16 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Complex.Hadamard
-public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-public import Mathlib.Analysis.Normed.Module.HahnBanach
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
-public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Integral.MeanInequalities
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
+import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+import Mathlib.Analysis.Normed.Module.HahnBanach
 
 /-!
 # Hadamard Three-Lines Lemma, Riesz–Thorin Interpolation & Hausdorff–Young Inequality

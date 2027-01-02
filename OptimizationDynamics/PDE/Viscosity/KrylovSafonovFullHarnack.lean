@@ -7,7 +7,6 @@ module
 
 public import OptimizationDynamics.PDE.Viscosity.KrylovSafonovComplete
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Function.Jacobian
 
 /-!

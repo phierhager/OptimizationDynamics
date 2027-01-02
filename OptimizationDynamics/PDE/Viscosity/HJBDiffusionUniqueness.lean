@@ -5,8 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Viscosity.GeneralParabolicCrandallIshii
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.PDE.Viscosity.AlexandrovCrandallIshii
+public import OptimizationDynamics.PDE.Viscosity.SecondOrderParabolic
+import Mathlib.Tactic.Positivity.Finset
+import OptimizationDynamics.PDE.Viscosity.GeneralParabolicCrandallIshii
 
 /-!
 # Unconditional `d`-D Controlled-Diffusion HJB & Isaacs PDE Comparison and Uniqueness

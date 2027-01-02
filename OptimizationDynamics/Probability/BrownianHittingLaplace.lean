@@ -8,7 +8,7 @@ module
 public import OptimizationDynamics.Probability.BrownianReflectionAndLIL
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Probability.Martingale.OptionalStopping
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import OptimizationDynamics.Probability.ItoIntegral
 
 /-! # Hitting-Time Laplace Transform, Infinite Mean, Arcsine Convolution & Continuous LIL
 

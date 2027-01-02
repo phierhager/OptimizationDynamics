@@ -6,13 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.VI.Pseudomonotone
-public import OptimizationDynamics.Operator.Resolvent
-import Mathlib.Topology.Semicontinuity.Basic
 import OptimizationDynamics.Geometry.Simplex.KKM
 import OptimizationDynamics.Geometry.Simplex.KyFan
 import OptimizationDynamics.Foundations.Analysis.Normed.Module.WeakSpace
 import OptimizationDynamics.Prox.Existence
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Operator.Nonexpansive
 
 /-!
 # Blum–Oettli Equilibrium Problems `EP(f, K)`

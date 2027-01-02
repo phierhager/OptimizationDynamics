@@ -7,10 +7,11 @@ module
 
 public import OptimizationDynamics.Game.MeanField.SecondOrderHilbertLions
 public import OptimizationDynamics.Game.MeanField.CoupledHJBFokkerPlanck
-public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDEContinuation
 import OptimizationDynamics.Game.MeanField.MultidimColeHopf
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDE
+import OptimizationDynamics.OptimalControl.Stochastic.Multidim.MultiFBSDEContinuation
 
 /-!
 # Consistent Second-Order Master Equations and FBSDE Uniqueness (`arXiv:1509.02505`)

@@ -7,11 +7,7 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Distributions.Poisson.Basic
-public import Mathlib.Analysis.InnerProductSpace.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-! # Khasminskii Stochastic Lyapunov Stability and Øksendal–Sulem Jump-Diffusion Calculus
 

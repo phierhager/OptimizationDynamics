@@ -6,14 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Viscosity.AlexandrovCrandallIshii
-public import Mathlib.Analysis.Matrix.PosDef
-public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.MeasureTheory.Function.Jacobian
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.MeasureTheory.Function.Jacobian
 
 /-!
 # Alexandrov–Bakelman–Pucci (ABP) Maximum Principle on `ℝⁿ`

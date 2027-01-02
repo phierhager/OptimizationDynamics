@@ -6,10 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.ConservationLaws.Euler1DRiemann
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!
 # Second Law of Thermodynamics & Rankine–Hugoniot Shocks for 1D Ideal-Gas Euler Equations

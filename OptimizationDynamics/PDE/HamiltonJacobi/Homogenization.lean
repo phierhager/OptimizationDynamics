@@ -10,9 +10,8 @@ public import OptimizationDynamics.PDE.Viscosity.Multidim
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Periodic Homogenization of Hamilton–Jacobi Equations (LPV 1987 & Evans 1989)

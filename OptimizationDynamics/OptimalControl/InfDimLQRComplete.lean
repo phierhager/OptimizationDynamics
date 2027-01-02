@@ -6,16 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.OptimalControl.InfDimLQR
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.OptimalControl.RiccatiOperators
 
 /-!
 # Unconditional Infinite-Horizon `C₀`-Semigroup LQR Riccati Loop

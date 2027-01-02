@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Order.IntermediateValue
 import OptimizationDynamics.Meta.Provenance
 
 /-!

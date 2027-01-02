@@ -6,12 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Measure.WithDensity
 public import OptimizationDynamics.Operator.Tikhonov
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.MeanInequalities
 import OptimizationDynamics.Meta.Provenance
 
 /-!

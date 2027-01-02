@@ -6,9 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Elliptic.MixedVariational
-public import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 import Mathlib.Topology.MetricSpace.Contracting
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.Foundations.Topology.FixedPoint.FiniteDimensional
 
 /-!
 # Stationary Stokes and Navier–Stokes Weak Theory

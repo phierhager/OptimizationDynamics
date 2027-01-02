@@ -6,16 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.ConservationLaws.KruzkovMollifierLimit
-public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
 /-!
 # End-to-End Unconditional Kružkov L¹-Contraction and Uniqueness on ℝ × [0, T]

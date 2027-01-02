@@ -6,13 +6,10 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 import OptimizationDynamics.Meta.Provenance
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import OptimizationDynamics.Probability.BrownianMotion
 import Mathlib.Probability.ConditionalExpectation
-import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Probability.Martingale.OptionalStopping
+public import OptimizationDynamics.Foundations.Probability.BrownianMotion.Gaussian.BrownianMotion
+import OptimizationDynamics.Probability.BrownianMotion
 
 /-! # `d`-D Brownian Annulus Hitting Probabilities, Kakutani Polarity & Pólya Dichotomy
 

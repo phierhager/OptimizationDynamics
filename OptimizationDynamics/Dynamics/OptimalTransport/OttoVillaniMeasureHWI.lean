@@ -5,18 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Function.Jacobian
-public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
-public import OptimizationDynamics.Transport.MultidimBrenier
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import OptimizationDynamics.Foundations.Probability.Wasserstein.Two
+import OptimizationDynamics.Transport.MultidimBrenier
 
 /-!
 # Real `d`-Dimensional Measure-Space Otto–Villani HWI, Gross LSI, Talagrand `T₂`, and Poincaré

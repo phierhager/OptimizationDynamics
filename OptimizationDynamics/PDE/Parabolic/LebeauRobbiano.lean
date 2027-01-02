@@ -5,8 +5,6 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import OptimizationDynamics.Dynamics.AnalyticSemigroup
 import OptimizationDynamics.Meta.Provenance
 

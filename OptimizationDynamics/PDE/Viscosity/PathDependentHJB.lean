@@ -6,21 +6,15 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.InnerProductSpace.ProdL2
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import OptimizationDynamics.PDE.Viscosity.GeneralParabolicCrandallIshii
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.PDE.Viscosity.AlexandrovCrandallIshii
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import OptimizationDynamics.PDE.Viscosity.GeneralParabolicCrandallIshii
 
 /-! # Path-Dependent Calculus and Viscosity HJB Equations (Dupire 2009 / EKTZ 2014)
 

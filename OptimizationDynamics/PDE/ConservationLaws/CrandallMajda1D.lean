@@ -5,17 +5,18 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Data.Fin.Basic
-public import Mathlib.Data.Fintype.Fin
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Ring.Fin
 public import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Set.Lattice.Order
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Data.Fintype.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.NormNum.Abs
+import Mathlib.Tactic.NormNum.DivMod
+import Mathlib.Tactic.NormNum.OfScientific
+import Mathlib.Tactic.Ring.RingNF
 
 /-!
 # Crandall–Tartar Lemma and Crandall–Majda Monotone Conservation Schemes

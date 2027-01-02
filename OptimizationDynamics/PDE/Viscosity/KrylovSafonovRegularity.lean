@@ -5,12 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.PDE.Viscosity.ABPCaffarelliBarrier
-public import Mathlib.MeasureTheory.Covering.DensityTheorem
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import Mathlib.MeasureTheory.Covering.DensityTheorem
+public import OptimizationDynamics.PDE.Viscosity.ABPCaffarelliBarrier -- shake: keep
 
 /-!
 # Krylov–Safonov Regularity: Calderón–Zygmund Lemma, Weak Harnack & `C^{0,α}` Hölder Decay

@@ -5,9 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Foundations.MeasureTheory.Integral.SignedRieszMarkov
 public import OptimizationDynamics.OptimalControl.StateConstrainedTorus
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import OptimizationDynamics.Foundations.MeasureTheory.Integral.SignedRieszMarkov
 
 /-!
 # Borel Radon Multiplier Measure for State-Constrained Elliptic Control on `𝕋^d`

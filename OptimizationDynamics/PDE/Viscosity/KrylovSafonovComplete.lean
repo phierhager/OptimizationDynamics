@@ -8,9 +8,9 @@ module
 public import OptimizationDynamics.PDE.Viscosity.KrylovSafonovHarnackE2E
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Measure.Hausdorff
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.MeasureTheory.Function.Jacobian
 
 /-!
 # Complete Krylov–Safonov Weak Harnack & Interior `C^{0,α}` Regularity for `C²` Elliptic PDEs

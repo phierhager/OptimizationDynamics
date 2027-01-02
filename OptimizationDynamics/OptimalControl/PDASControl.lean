@@ -7,8 +7,6 @@ module
 
 public import OptimizationDynamics.Dynamics.SemismoothNewton
 public import OptimizationDynamics.OptimalControl.SobolevElliptic
-public import OptimizationDynamics.PDE.Elliptic.BoxSobolev1D
-import OptimizationDynamics.PDE.Elliptic.Variational
 import OptimizationDynamics.Meta.Provenance
 
 /-!

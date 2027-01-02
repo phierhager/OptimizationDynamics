@@ -5,9 +5,9 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Nonconvex.TiltSecondOrder
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import OptimizationDynamics.Meta.Provenance
+public import OptimizationDynamics.Nonconvex.ProxRegularityAndTilt
 
 /-!
 # Nonsmooth Tilt Stability and Second-Order Subdifferentials (Beyond C²)

@@ -7,6 +7,7 @@ module
 
 import OptimizationDynamics.PDE.Parabolic.FursikovImanuvilovCarleman
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! # Tests for `d`-dimensional Fursikov–Imanuvilov Carleman estimate -/
 

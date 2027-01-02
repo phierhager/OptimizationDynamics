@@ -7,13 +7,8 @@ module
 
 public import OptimizationDynamics.PDE.Viscosity.AlexandrovCrandallIshii
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
-public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Matrix.Block
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.Compactness.Compact
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-!
 # General Crandall–Ishii Lemma (Theorem 3.2) for u.s.c. / l.s.c. Functions on `ℝⁿ`

@@ -5,21 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import OptimizationDynamics.PDE.Elliptic.CalderonZygmundLp
-public import OptimizationDynamics.PDE.Elliptic.JohnNirenbergBMO
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Convolution
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+import Mathlib.CategoryTheory.Category.Init
+import OptimizationDynamics.PDE.Elliptic.JohnNirenbergBMO
 
 /-! # Schauder `C^{2,α}` interior estimates and variable-coefficient freezing
 

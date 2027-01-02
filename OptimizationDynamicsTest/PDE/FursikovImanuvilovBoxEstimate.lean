@@ -7,6 +7,7 @@ module
 
 import OptimizationDynamics.PDE.Parabolic.FursikovImanuvilovBoxEstimate
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-! # Tests for closed-form `d`-D Fursikov–Imanuvilov Carleman estimate on a box -/
 

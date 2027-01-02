@@ -7,8 +7,6 @@ module
 
 public import OptimizationDynamics.PDE.Viscosity.KrylovSafonovFullHarnack
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!

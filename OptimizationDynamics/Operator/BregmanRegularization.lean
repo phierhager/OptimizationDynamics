@@ -6,8 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.Normed.Module.Dual
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import OptimizationDynamics.Meta.Provenance
 
 /-!

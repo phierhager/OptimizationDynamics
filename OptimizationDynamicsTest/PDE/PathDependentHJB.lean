@@ -7,6 +7,9 @@ module
 
 import OptimizationDynamics.PDE.Viscosity.PathDependentHJB
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-! # Tests for Dupire (2009) / EKTZ (2014) Path-Dependent Calculus & HJB
 

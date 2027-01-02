@@ -6,8 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-public import Mathlib.Analysis.Convex.Function
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Explicit / multiparametric quadratic model predictive control

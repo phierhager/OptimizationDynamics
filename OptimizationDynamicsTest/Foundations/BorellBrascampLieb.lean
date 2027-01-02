@@ -7,6 +7,8 @@ module
 
 public import OptimizationDynamics.Foundations.MeasureTheory.Integral.BorellBrascampLieb
 public import Mathlib.Tactic.NormNum
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # Tests for Borell–Brascamp–Lieb Inequality & `κ`-Concave Measures

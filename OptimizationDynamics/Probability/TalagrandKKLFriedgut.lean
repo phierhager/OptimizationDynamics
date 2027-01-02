@@ -7,8 +7,6 @@ module
 
 public import OptimizationDynamics.Probability.GrossHypercontractivity
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.MeanInequalities
 
 /-! # Talagrand (1994), KKL (1988), and Friedgut (1998) Junta Theorems
 

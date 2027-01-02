@@ -6,10 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.MeanField.CDLLMasterConvergence
-public import OptimizationDynamics.Game.MeanField.ConsistentMasterEquation
-public import OptimizationDynamics.Game.MeanField.MultidimColeHopf
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Linarith
+import OptimizationDynamics.Game.MeanField.MultidimColeHopf -- shake: keep
 import OptimizationDynamics.Meta.Provenance
 
 /-!

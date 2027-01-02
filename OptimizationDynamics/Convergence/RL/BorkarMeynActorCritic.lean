@@ -8,10 +8,8 @@ module
 public import OptimizationDynamics.Convergence.RL.TwoTimescaleActorCritic
 public import OptimizationDynamics.Convergence.RL.ProjectedBellmanLFA
 public import OptimizationDynamics.Convergence.RL.ActorCritic
-public import OptimizationDynamics.Convergence.StochasticOptimization.IterateBoundedness
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import OptimizationDynamics.Meta.Provenance
-import OptimizationDynamics.Meta.Taxonomy
+import OptimizationDynamics.Convergence.StochasticOptimization.IterateBoundedness
 
 /-!
 # Borkar–Meyn Stability and End-to-End Linear-TD Actor–Critic (`15.20`–`15.21`)

@@ -13,7 +13,6 @@ import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-!
 # Multidimensional LPV Ergodic Cell Problem & `O(ε^{1/3})` Quantitative Homogenization

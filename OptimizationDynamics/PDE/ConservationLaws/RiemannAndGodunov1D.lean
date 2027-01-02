@@ -7,12 +7,8 @@ module
 
 public import OptimizationDynamics.PDE.ConservationLaws.Scalar1D
 public import OptimizationDynamics.PDE.ConservationLaws.CrandallMajda1D
-public import Mathlib.Analysis.Convex.Strict
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
 
 /-!

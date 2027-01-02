@@ -5,11 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Dynamics.StochasticConvolution
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.MetricSpace.Contracting
+public import OptimizationDynamics.Dynamics.SpectralStability
+import OptimizationDynamics.Dynamics.StochasticConvolution -- shake: keep
 
 /-! # Semilinear SPDEs with State-Dependent Multiplicative Hilbert–Schmidt Noise
 

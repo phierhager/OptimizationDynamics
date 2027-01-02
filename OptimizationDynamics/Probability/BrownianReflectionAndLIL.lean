@@ -6,15 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Probability.SteinSolRegularity
-public import OptimizationDynamics.Probability.ItoIntegral
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Probability.Martingale.OptionalStopping
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Probability.BorelCantelli
-import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Analysis.PSeries
+public import OptimizationDynamics.Probability.BrownianMotion
+import OptimizationDynamics.Probability.ItoIntegral
 
 /-! # Brownian Reflection Principle, Hitting-Time Laws, Arcsine Law & Khintchine LIL
 

@@ -5,10 +5,8 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.Learning.GeneralFTRL
 public import OptimizationDynamics.Game.Learning.LastIterateGames
 public import OptimizationDynamics.Game.MatrixValue
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import OptimizationDynamics.Meta.Provenance
 public import OptimizationDynamics.Meta.Taxonomy
 

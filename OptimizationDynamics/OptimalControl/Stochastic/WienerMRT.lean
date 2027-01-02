@@ -8,12 +8,9 @@ module
 public import OptimizationDynamics.OptimalControl.Stochastic.BSDE
 import OptimizationDynamics.OptimalControl.Stochastic.BSDEExistence
 import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
-import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
 import OptimizationDynamics.Probability.WienerMRTCore
 import OptimizationDynamics.Probability.WienerIntervals
 import OptimizationDynamics.Probability.WienerEulerIntegrals
-import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonLocality
-import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonStopping
 import OptimizationDynamics.Meta.Provenance
 
 /-! # Brownian Martingale Representation Theorem on Canonical Wiener Space

@@ -7,6 +7,7 @@ module
 
 public import OptimizationDynamics.OptimalControl.Stochastic.NovikovCriterion
 import Mathlib.Probability.Distributions.Gaussian.Real
+public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovMartingale
 
 /-! # Tests for Novikov's Exponential Martingale Criterion and Unbounded-Drift Girsanov
 

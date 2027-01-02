@@ -5,12 +5,11 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEExistence
-public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovMartingale
-import OptimizationDynamics.Foundations.Probability.Ito.Filtered.CommonContinuous
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovStep
+public import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDE
+import OptimizationDynamics.OptimalControl.Stochastic.MultidimGirsanovMartingale
+import OptimizationDynamics.OptimalControl.Stochastic.ReflectedBSDEExistence
 
 /-! # Bounded-Drift Girsanov `L^p` Moments, BSDE Linearization & Penalized `L²` Bounds
 

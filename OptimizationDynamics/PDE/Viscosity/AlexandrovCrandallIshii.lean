@@ -6,19 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.Viscosity.CrandallIshiiLemma
-public import Mathlib.Analysis.Convex.Function
-public import Mathlib.Analysis.Calculus.FDeriv.Defs
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # Alexandrov's Theorem, General Jensen Lemma & Full Crandall–Ishii Lemma on `ℝⁿ`

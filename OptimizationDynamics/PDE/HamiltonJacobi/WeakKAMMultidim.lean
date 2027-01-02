@@ -6,13 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.PDE.HamiltonJacobi.MultidimHomogenization
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import OptimizationDynamics.Meta.Provenance
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Topology.Compactness.Compact
 
 /-!
 # `d`-Dimensional Fathi Weak KAM Theory on the Flat Torus `𝕋^d`

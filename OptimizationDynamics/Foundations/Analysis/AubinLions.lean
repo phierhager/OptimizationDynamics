@@ -5,17 +5,12 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
-public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import OptimizationDynamics.Meta.Provenance
+import OptimizationDynamics.Foundations.Topology.ContinuousMap.Ascoli
 
 /-! # Ehrling's interpolation lemma and the Aubin–Lions–Simon compactness lemma
 

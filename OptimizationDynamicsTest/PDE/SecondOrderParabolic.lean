@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.PDE.Viscosity.SecondOrderParabolic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 Smoke tests for second-order parabolic viscosity solutions and comparison:

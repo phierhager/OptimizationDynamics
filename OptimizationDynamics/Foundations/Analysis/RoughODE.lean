@@ -7,7 +7,7 @@ module
 
 public import OptimizationDynamics.Foundations.Analysis.YoungODE
 import OptimizationDynamics.Meta.Provenance
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-!
 # Gubinelli Controlled Rough Path Composition and Rough Differential Equations

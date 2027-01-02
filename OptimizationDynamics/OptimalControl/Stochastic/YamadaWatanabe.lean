@@ -5,25 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-public import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 public import OptimizationDynamics.Foundations.Probability.Wasserstein.ConditionalGluing
-public import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Probability.Kernel.MeasurableIntegral
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.OptimalControl.Stochastic.BSDE
 import OptimizationDynamics.OptimalControl.Stochastic.ItoProduct
-import OptimizationDynamics.Probability.WienerMoments
 import OptimizationDynamics.Probability.WienerPathMoments
+public import OptimizationDynamics.Probability.ItoFormula
+import OptimizationDynamics.OptimalControl.Stochastic.ItoFormulaPathwiseTD
 
 /-! # Yamada–Watanabe Theorem (1971) for 1D SDEs
 

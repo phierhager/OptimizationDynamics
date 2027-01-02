@@ -5,23 +5,18 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import OptimizationDynamics.Foundations.Analysis.AubinLions
 public import OptimizationDynamics.PDE.Elliptic.BoxSobolev
-public import OptimizationDynamics.PDE.Parabolic.LionsMagenesTrace
-public import OptimizationDynamics.PDE.Parabolic.FaedoGalerkinEvolution
 public import OptimizationDynamics.PDE.Parabolic.NavierStokesEvolution
-public import OptimizationDynamics.PDE.Parabolic.LerayHopfExistence2D
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.MeasureTheory.Integral.Prod
 import OptimizationDynamics.Foundations.Analysis.Normed.Module.EberleinSmulian
 import OptimizationDynamics.Meta.Provenance
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import OptimizationDynamics.Foundations.Analysis.AubinLions
+import OptimizationDynamics.PDE.Parabolic.FaedoGalerkinEvolution
+public import OptimizationDynamics.PDE.Parabolic.LerayHopfExistence2D -- shake: keep
+public import Mathlib.Analysis.Calculus.ContDiff.Operations -- shake: keep
 
 /-! # Unconditional 2D Ladyzhenskaya Inequality on `H₀¹(Ω)` and Leray–Hopf Weak Solutions
 

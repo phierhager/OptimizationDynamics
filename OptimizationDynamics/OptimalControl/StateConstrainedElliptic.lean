@@ -5,15 +5,14 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Dual
-public import Mathlib.Analysis.InnerProductSpace.ProdL2
-public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Topology.ContinuousMap.Compact
-public import OptimizationDynamics.OptimalControl.SemilinearTorusSSC
-import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
-import Mathlib.Topology.Order.Basic
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Tactic.Positivity.Finset
 
 /-! # State-constrained elliptic optimal control with Radon measure multipliers (Casas 1986)
 

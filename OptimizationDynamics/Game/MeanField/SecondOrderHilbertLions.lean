@@ -6,12 +6,11 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import OptimizationDynamics.Game.MeanField.HilbertLions
-public import OptimizationDynamics.Game.MeanField.WassersteinDifferentiability
-public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.MeanValue
 import OptimizationDynamics.Meta.Provenance
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # Second-Order Hilbert–Lions Derivatives, Schwarz Symmetry, and Mixed Derivatives

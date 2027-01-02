@@ -4,6 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import OptimizationDynamics.PDE.HamiltonJacobi.Semiconcavity
+import OptimizationDynamics.PDE.HamiltonJacobi.HopfLaxViscosity
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 Smoke tests for Cannarsa–Sinestrari semiconcavity, Hopf–Lax regularizing effect,

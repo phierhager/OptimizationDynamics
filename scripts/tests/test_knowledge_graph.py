@@ -250,6 +250,34 @@ def test_active_registry_results_must_be_in_the_graph(
     assert not (library / "out").exists()
 
 
+def test_historical_registry_bindings_may_be_absent(
+    library: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        kg,
+        "registry_records",
+        lambda _root: {
+            "Old.name": {"lifecycle": "active", "historical": True},
+            "OptimizationDynamics.Op.bound": {
+                "id": "R1",
+                "urn": "urn:od:R1",
+                "version": 1,
+                "title": "Bound",
+                "statement": "True",
+                "assumptions": [],
+                "lifecycle": "active",
+                "status": "kernel-checked",
+                "confidence": "not_claimed",
+                "introduced": "2026-01-01",
+                "proof_commit": "a" * 40,
+                "page": "registry/R1/v1.html",
+            },
+        },
+    )
+    kg.build(library, library / "export.jsonl", library / "out")
+    assert (library / "out/meta.json").is_file()
+
+
 def test_site_section_links_the_api_and_registry(library: Path) -> None:
     site = library / "site-out"
     (library / "site/graph").mkdir(parents=True)

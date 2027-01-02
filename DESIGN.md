@@ -130,8 +130,8 @@ project history and mathematical authorship with the relevant theorem and paper.
   (for example `Game/`, `Geometry/Simplex/`, `Prox/`, `VI/`, `OptimalControl/`, `Systems/`).
 - `OptimizationDynamics/Dynamics/<Domain>/`: discrete iterations, flows, and dynamical systems.
 - `OptimizationDynamics/Convergence/<Domain>/`: convergence, rate, stability, and regret theorems.
-- `OptimizationDynamics/Foundations/`: general mathlib-eligible results with **zero upward imports**
-  into project domains (verified by `scripts/audit_formathlib_upstream.py --check`).
+- `OptimizationDynamics/Foundations/`: general standalone results with **zero upward imports**
+  into project domains.
 - `OptimizationDynamicsTest/<Domain>/`: domain-grouped regression tests (`Pinned/` stays at the
   root of `OptimizationDynamicsTest/` for `scripts/pin_statements.py`).
 - `docs/`: core handbooks, indexes, and configuration files; `docs/guides/`: topic and section

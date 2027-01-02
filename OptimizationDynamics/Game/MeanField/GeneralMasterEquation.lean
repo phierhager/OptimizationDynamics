@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 module
 
-public import OptimizationDynamics.Game.MeanField.CoupledHJBFokkerPlanck
+public import OptimizationDynamics.Game.MeanField.ConsistentMasterEquation
 import OptimizationDynamics.Meta.Provenance
 import OptimizationDynamics.Game.MeanField.MultidimColeHopf
 
@@ -914,4 +914,53 @@ theorem nonlinear_potential_master_solution {d : ℕ} {T ν ν₀ : ℝ}
 
 end NonlinearPotentialMaster
 
+section ConsistentBridge
+
+open OptimizationDynamics.ConsistentMasterEquation
+
+/-- **Bridge from `IsConsistentMasterEquationSolution` to `IsMasterEquationSolution`.**
+Supersedes raw `fderiv` and unconstrained `hessTr` in `GeneralMasterEquation`: every consistent
+master-equation solution (with verified `HasFDerivAt` witnesses `DyG`, `DxG` and coherent
+second-order Hilbert–Lions derivative `Hμμ`) induces an `IsMasterEquationSolution` whose traces
+are defined directly from `DyG`, `DxG`, and `Hμμ`. -/
+theorem IsMasterEquationSolution.of_consistent {d : ℕ} {T ν ν₀ : ℝ} {I : Set ℝ}
+    {Ham : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ}
+    {gradHam : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      EuclideanSpace ℝ (Fin d)}
+    {F : ℝ → WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → ℝ}
+    {G : WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → ℝ}
+    {U : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) → ℝ}
+    {gU : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    {DyG DxG : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    {Hμμ : ℝ → EuclideanSpace ℝ (Fin d) →
+      WassersteinTwoProbability (0 : EuclideanSpace ℝ (Fin d)) →
+      EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) →
+      (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))}
+    (hC : IsConsistentMasterEquationSolution T ν ν₀ I Ham gradHam F G U gU DyG DxG Hμμ) :
+    IsMasterEquationSolution T ν ν₀ I Ham gradHam F G U gU
+      (fun t x μ y ↦ euclTrace (DyG t x μ y))
+      (fun t x μ y ↦ euclTrace (DxG t x μ y))
+      (fun t x μ y z ↦ euclTrace (Hμμ t x μ y z)) where
+  u_contDiff := hC.u_contDiff
+  terminal := hC.terminal
+  lions_deriv := hC.lions_deriv
+  divG_eq := fun t x μ y ↦ by
+    unfold euclTrace
+    rw [(hC.gU_fderiv_y t x μ y).fderiv]
+  mixTr_eq := fun t x μ y ↦ by
+    unfold euclTrace
+    rw [(hC.gU_fderiv_x t x μ y).fderiv]
+  pde := hC.pde
+
+end ConsistentBridge
+
 end OptimizationDynamics.GeneralMasterEquation
+

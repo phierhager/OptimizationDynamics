@@ -26,7 +26,21 @@ example :
     (∀ y : ℝ, deriv (fun s ↦ u (0, s)) y = -2 * y) ∧
     deriv (fun s ↦ u (s, 0)) 0 = 0 ∧
     deriv (fun s ↦ u (0, s)) 0 = 0 :=
-  hopf_counterexample_reentrant_corner
+  hopf_counterexample_right_angle_corner
+
+-- The boundary rays (1, 1) and (1, -1) of { p | |p.2| < p.1 } are orthogonal (angle π/2),
+-- so the origin is a convex/salient right-angle corner (not re-entrant, angle > π).
+example : (1 : ℝ) * 1 + 1 * (-1) = 0 := by norm_num
+
+-- The interior sphere condition fails at (0, 0) for the wedge { p : ℝ × ℝ | |p.2| < p.1 }:
+-- no open ball centered at (a, b) with radius R > 0 touching (0, 0) lies inside the wedge.
+example (a b R : ℝ) (hR : 0 < R) (htouch : a ^ 2 + b ^ 2 = R ^ 2)
+    (hin : ∀ p : ℝ × ℝ, (p.1 - a) ^ 2 + (p.2 - b) ^ 2 < R ^ 2 → |p.2| < p.1) : False := by
+  have h1 := hin (a - 3 / 5 * R, b + 3 / 5 * R) (by nlinarith)
+  have h2 := hin (a - 3 / 5 * R, b - 3 / 5 * R) (by nlinarith)
+  have h1' := (abs_lt.mp h1).2
+  have h2' := (abs_lt.mp h2).1
+  nlinarith
 
 example (θ : ℝ) :
     (1 : ℝ) / 3 ≤ (1 - (1 / 2 : ℝ) ^ 2) / (1 - 2 * (1 / 2) * Real.cos θ + (1 / 2) ^ 2) ∧

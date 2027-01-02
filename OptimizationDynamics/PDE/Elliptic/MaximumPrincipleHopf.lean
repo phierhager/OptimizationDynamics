@@ -30,9 +30,11 @@ operators `L u = -∑ a_{ij} ∂_{ij} u + ∑ b_i ∂_i u + c u` (Evans §6.4, B
    - sharp 1D Harnack ratio for nonnegative harmonic functions on `[α, β]`;
    - exact 2D Poisson-kernel Harnack inequality
      `((1 - r)/(1 + r)) u(0) ≤ u(r, φ) ≤ ((1 + r)/(1 - r)) u(0)` for all `r ∈ [0, 1)` and `φ ∈ ℝ`.
-4. **Sharp Counterexamples** (`wmp_counterexample_neg_c`, `hopf_counterexample_reentrant_corner`):
+4. **Sharp Counterexamples** (`wmp_counterexample_neg_c`, `hopf_counterexample_right_angle_corner`):
    - `u(x) = sin(π x)` solves `-u'' - π² u = 0` (`c = -π² < 0`) with zero BCs yet `u(1/2) = 1 > 0`;
-   - harmonic wedge `u(x, y) = x² - y²` on `{ x > |y| }` satisfies `Δu = 0`, `u > 0 = u(0, 0)`
+   - harmonic wedge `u(x, y) = x² - y²` on `{ x > |y| }` (interior angle `π/2`, a convex/salient
+     right-angle corner where the interior sphere condition fails; at a re-entrant corner with
+     angle `> π`, the interior sphere condition holds) satisfies `Δu = 0`, `u > 0 = u(0, 0)`
      in the wedge, yet `∇u(0, 0) = (0, 0)` (interior sphere condition strictly indispensable).
 
 ## References
@@ -598,12 +600,15 @@ theorem wmp_counterexample_neg_c :
   · simp [u, Real.sin_pi]
   · dsimp only [u]; rw [show Real.pi * (1 / 2 : ℝ) = Real.pi / 2 by ring, Real.sin_pi_div_two]
 
-/-- **Counterexample to Hopf's lemma at a re-entrant corner** (interior sphere condition fails):
+/-- **Counterexample to Hopf's lemma at a right-angle (`π/2`) convex corner**
+(the interior sphere condition fails because the opening angle is `π/2 < π`; this is a
+convex/salient corner, not a re-entrant corner with angle `> π`, where the interior sphere
+condition holds and `r^{π/α} cos(πθ/α)` has infinite normal derivative):
 the harmonic function `u(x, y) = x² - y²` satisfies `Δu = 0` everywhere, `u(x, y) > 0 = u(0, 0)`
 on the open wedge `{ (x, y) | |y| < x }`, yet `∇u(0, 0) = (0, 0)`.
 Adapted from [evans2010]; differs from the cited statement in formalization scope. -/
 @[main_result, cite evans2010 "Section 6.4.2" (relation := adapted)]
-theorem hopf_counterexample_reentrant_corner :
+theorem hopf_counterexample_right_angle_corner :
     let u : ℝ × ℝ → ℝ := fun p ↦ p.1 ^ 2 - p.2 ^ 2
     u (0, 0) = 0 ∧
     (∀ p : ℝ × ℝ, |p.2| < p.1 → 0 < u p) ∧

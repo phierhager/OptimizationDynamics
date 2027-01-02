@@ -3361,7 +3361,7 @@
 "OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf.harnack_1d_harmonic" = "Sharp 1D Harnack inequality for nonnegative harmonic functions"
 "OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf.harnack_2d_poisson_kernel" = "2D Poisson-kernel Harnack inequality on the unit disk"
 "OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf.hopf_boundary_point_1d" = "Hopf boundary point lemma (1D analytic proof)"
-"OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf.hopf_counterexample_reentrant_corner" = "Re-entrant corner counterexample to Hopf's lemma"
+"OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf.hopf_counterexample_right_angle_corner" = "Right-angle (π/2) convex corner counterexample to Hopf's lemma"
 "OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf.hopf_radial_barrier_elliptic" = "Multi-dimensional Hopf annular radial barrier inequality"
 "OptimizationDynamics.PDE.Elliptic.MaximumPrincipleHopf.wmp_counterexample_neg_c" = "Counterexample to weak maximum principle with negative zero-order coefficient"
 "OptimizationDynamics.PDE.Elliptic.MorreySobolev.morrey_holder_le" = "Unconditional Global d-D Morrey Hölder Inequality"
